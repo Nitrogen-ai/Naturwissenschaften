@@ -280,6 +280,21 @@ details.hint[open] > summary::before { transform: rotate(90deg); }
 @keyframes rest { 0%,100% { transform: translateY(0); } 50% { transform: translateY(1px); } }
 .bob { animation: bob 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .snow, .bob { animation: none !important; display: none; } .bob { display: inline; } }
+/* ---------- Abschluss-Duftquiz ---------- */
+.dq { border: 2px solid var(--clove); }
+.dq h3 { color: var(--clove-edge); }
+.dq-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 0.6rem 0 0.9rem; }
+@media (max-width: 640px) { .dq-grid { grid-template-columns: 1fr; } }
+.dq-grid label { display: grid; gap: 0.25rem; font-size: 0.88rem; font-weight: 700; color: var(--ink-soft); }
+.dq-grid select, .dq-grid input { width: 100%; padding: 0.6rem 0.7rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; min-height: 48px; font-weight: 700; color: var(--ink); }
+.dq-grid .fix { padding: 0.6rem 0.7rem; border-radius: 12px; border: 2px dashed var(--line); background: var(--paper-2); min-height: 48px; font-weight: 700; color: var(--ink); display: flex; align-items: center; }
+.dq-timer { position: sticky; top: 3.6rem; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin: 0.4rem 0 0.6rem;
+  padding: 0.5rem 0.9rem; border-radius: 14px; background: #2b1d14; color: #f6dfc0; font-family: 'JetBrains Mono', monospace; font-weight: 700; box-shadow: 0 4px 0 #170e08; }
+.dq-timer b { font-size: 1.35rem; color: #fff; }
+.dq-timer.low b { color: #ffb4a8; }
+.dq-part { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--clove-edge); margin: 1.1rem 0 0.2rem; padding-top: 0.6rem; border-top: 1.5px dashed var(--line); }
+.dq-score { text-align: center; font-family: 'Fredoka', sans-serif; font-size: 1.4rem; font-weight: 600; color: var(--clove-edge); margin: 0.4rem 0; }
+.dq .opt[disabled] { cursor: default; }
 .fast { border: 2px solid #c9b6f5; background: linear-gradient(180deg, #f6f1ff 0%, #ece3ff 100%); }
 .fast h3 { color: #5b3bb5; display: flex; align-items: center; gap: 0.5rem; font-size: 1.12rem; }
 
@@ -1159,7 +1174,39 @@ details.hint[open] > summary::before { transform: rotate(90deg); }
     <p class="voiced"><span class="vtext"><span class="who">Rosalie Zimt:</span> „Ihr habt beide Öle gewonnen und richtig abgetrennt. <b>Orangenöl</b> (Limonen, 0,84 g/cm³) ist weniger dicht als Wasser und <b>schwimmt oben</b>. <b>Nelkenöl</b> (Eugenol, 1,06 g/cm³) ist dichter als Wasser und <b>sinkt nach unten</b>. Ob ein Öl schwimmt oder sinkt, verrät allein seine <b>Dichte</b>. Der Hauptduftstoff der Nelke ist euer letztes Lösungswort.“</span><button class="say rosalie" type="button" data-audio="lp07-img/stimme-5e61f12307.mp3" aria-label="Rosalie Zimt anhören" title="Rosalie Zimt anhören">🔊</button></p>
     <div class="solword"><span style="color:var(--clove-edge);border-color:var(--clove-edge)">EUGENOL</span></div>
   </div>
-  <div class="card cert" id="cert">
+  <div class="card dq" id="dq">
+    <h3 class="fred">📋 Rosalies Abschlussprüfung: das Duftquiz</h3>
+    <p>Bevor Rosalie euch zu Parfumeur:innen ernennt, prüft sie, was ihr in allen drei Sitzungen gelernt habt: <b>12 Fragen</b> zu Flakon, Orangenöl und Nelkenöl. Ihr antwortet <b>gemeinsam</b> und habt <b>10 Minuten</b>. Erst danach erscheint euer Zertifikat.</p>
+    <div id="dqSetup">
+      <p class="dq-part" style="border-top:0;margin-top:0.6rem">👥 Wer gehört zum Team?</p>
+      <div class="dq-grid">
+        <label>Teammitglied 1<select id="dqN0"></select></label>
+        <label>Teammitglied 2<select id="dqN1"></select></label>
+        <label>Teammitglied 3 (nur bei Dreierteams)<select id="dqN2"></select></label>
+      </div>
+      <p class="dq-part">🌿 Eure Lorbeeren aus allen Sitzungen</p>
+      <p class="small">Sitzungen, die ihr auf diesem iPad gespielt habt, zählt das Spiel selbst. Für die anderen schaut in euer <b>Duftjournal</b>.</p>
+      <div class="dq-grid" id="dqLaurel"></div>
+      <div id="dqBodyWrap" class="hidden">
+        <p class="dq-part">🧴 Euer Flakon aus Sitzung 1</p>
+        <div class="dq-grid"><label>Grundkörper eures 1-ml-Flakons<select id="dqBody"></select></label></div>
+      </div>
+      <div class="lock-row"><button class="btn acc" id="dqStart">⏱ Quiz starten (10 Minuten)</button></div>
+      <div class="check" id="dqSetupFb"></div>
+    </div>
+    <div id="dqRun" class="hidden">
+      <div class="dq-timer" id="dqTimerBox"><span id="dqTeam"></span><b id="dqTimer">10:00</b></div>
+      <p class="small">Tippt bei jeder Frage <b>eine</b> Antwort an. Ihr könnt sie bis zum Abgeben noch ändern. Wenn die Zeit um ist, wird automatisch abgegeben.</p>
+      <div id="dqQs"></div>
+      <div class="lock-row"><button class="btn green" id="dqSubmit">✅ Antworten abgeben</button><span class="small" id="dqCount"></span></div>
+      <div class="check" id="dqFb"></div>
+    </div>
+    <div id="dqDone" class="hidden">
+      <p class="dq-score" id="dqScore"></p>
+      <p class="small" style="text-align:center">Grün ist die richtige Antwort. Lest bei euren Fehlern die Erklärung. Euer Zertifikat steht jetzt darunter.</p>
+    </div>
+  </div>
+  <div class="card cert hidden" id="cert">
     <div class="snow" aria-hidden="true" id="snow"></div>
     <p class="small mono">ZERTIFIKAT</p>
     <h2>Weihnachtliche Parfumeur:innen</h2>
@@ -1180,6 +1227,7 @@ details.hint[open] > summary::before { transform: rotate(90deg); }
       <tr><td>Ausbeute Nelke</td><td class="mono" id="certA"></td></tr>
       <tr><td>Hilfen</td><td class="mono" id="certHints"></td></tr>
       <tr><td>Lorbeeren 🌿</td><td class="mono" id="certLaurel"></td></tr>
+      <tr><td>Duftquiz 📋</td><td class="mono" id="certQuiz"></td></tr>
     </table>
     <p class="gift">🎁 Euren Duftkörper mit Orangen- und Nelkenduft dürft ihr mit nach Hause nehmen!</p>
     <p class="small" style="margin-top:0.8rem">Macht ein Foto von diesem Zertifikat und zeigt es eurer Lehrperson.</p>
@@ -1224,6 +1272,7 @@ details.hint[open] > summary::before { transform: rotate(90deg); }
   <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.7rem">
     <button class="btn ghost" id="slSkip">⏭ Aktuelles Siegel öffnen</button>
     <button class="btn ghost" id="slUnlock2">🔓 Sitzungen 2 und 3 freischalten</button>
+    <button class="btn ghost" id="slDq">↺ Duftquiz dieses iPads zurücksetzen</button>
     <button class="btn ghost" id="slReset">↺ Neues Spiel (alles löschen)</button>
   </div>
 </section>
@@ -2116,6 +2165,172 @@ details.hint[open] > summary::before { transform: rotate(90deg); }
     $(L.code).addEventListener("keydown", function (e) { if (e.key === "Enter") checkLock(id, L.code, L.ok, L.msg, L.gate); });
   });
 
+  /* ---- Abschluss-Duftquiz (Leistungsanerkennung, vor dem Zertifikat) */
+  // Keine Schülernamen im (öffentlichen) Quelltext: Die Klassenliste kommt über den Klassenlink
+  // ...lp07-weihnachtliche-duefte.html#namen=Vorname1,Vorname2,... und bleibt auf diesem iPad gespeichert.
+  // Ohne Klassenliste erscheinen freie Namensfelder.
+  var DQ_NAMEN = (function () {
+    var KEYN = "nawi07-klassenliste", m = /[#&]namen=([^&]*)/.exec(location.hash), list = [];
+    try {
+      if (m) {
+        list = decodeURIComponent(m[1]).split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x; });
+        localStorage.setItem(KEYN, JSON.stringify(list));
+        history.replaceState(null, "", location.pathname + location.search);
+      } else list = JSON.parse(localStorage.getItem(KEYN) || "[]");
+    } catch (e) {}
+    return list.sort(function (a, b) { return a.localeCompare(b, "de"); });
+  })();
+  var DQ_MIN = 10;
+  var DQ_TEILE = { 1: "🧴 Sitzung 1 · Flakon", 2: "🍊 Sitzung 2 · Orangenöl", 3: "🌰 Sitzung 3 · Nelkenöl" };
+  // erste Antwort richtig, die Reihenfolge wird je iPad einmal gemischt und gespeichert
+  var DQ = [
+    { s: 1, q: "Rosalie braucht Flakons mit genau 1 ml. Wie viel ist 1 ml?", o: ["1 cm³", "10 cm³", "100 cm³", "1000 cm³"], w: "1 ml = 1 cm³ = 1000 mm³." },
+    { s: 1, q: "Ein Flakon-Hohlraum ist innen 10 mm breit. Die Wand ist überall 2 mm dick. Wie breit ist der Flakon außen?", o: ["14 mm", "12 mm", "20 mm", "10 mm"], w: "Die Wand kommt auf beiden Seiten dazu: 10 mm + 2 mm + 2 mm = 14 mm." },
+    { s: 1, q: "Wie entsteht in Tinkercad der Hohlraum im Flakon?", o: ["Die Innenform wird als Bohrung eingestellt und mit der Außenform gruppiert.", "Die Außenform wird als Bohrung eingestellt und mit der Innenform gruppiert.", "Die Innenform wird rot eingefärbt und neben die Außenform gestellt.", "Die Innenform wird als .stl exportiert und die Außenform gelöscht."], w: "Bohrung + Gruppieren schneidet die Innenform aus der Außenform heraus." },
+    { s: 2, q: "Wo steckt der Duft der Orange?", o: ["in winzigen Öldrüsen der bunten Schale", "in winzigen Saftbläschen im Fruchtfleisch", "in den harten Kernen in der Fruchtmitte", "in der weißen Haut unter der Schale"], w: "Knickt man die Schale, spritzt das Duftöl aus den Öldrüsen." },
+    { s: 2, q: "Benenne die Methode, mit der das Duftöl aus den Orangenschalen gewonnen wurde.", o: ["Destillation mit Wasserdampf", "Filtration durch Filterpapier", "Eindampfen in einer Schale", "Auspressen mit einer Saftpresse"], w: "Wasserdampfdestillation: Der Dampf nimmt das Duftöl mit, im Kühler wird alles wieder flüssig." },
+    { s: 2, q: "Begründe, warum das Orangenöl im Tropftrichter oben auf dem Wasser schwimmt.", o: ["Seine Dichte (0,84 g/cm³) ist kleiner als die von Wasser.", "Seine Dichte (0,84 g/cm³) ist größer als die von Wasser.", "Seine Masse ist kleiner als die Masse des ganzen Wassers.", "Es ist wärmer als das Wasser und steigt deshalb auf."], w: "Ein Stoff mit kleinerer Dichte als Wasser (1,00 g/cm³) schwimmt oben." },
+    { s: 2, q: "Honig (1,4 g/cm³), Orangenöl (0,84 g/cm³), Wasser (1,00 g/cm³) und Olivenöl (0,91 g/cm³) kommen vorsichtig in ein Glas. Welche Reihenfolge entsteht von oben nach unten?", o: ["Orangenöl, Olivenöl, Wasser, Honig", "Honig, Wasser, Olivenöl, Orangenöl", "Olivenöl, Orangenöl, Wasser, Honig", "Orangenöl, Wasser, Olivenöl, Honig"], w: "Oben liegt die kleinste Dichte, unten die größte." },
+    { s: 3, q: "Benenne die duftende Komponente in Nelken und Orangenschalen.", o: ["ätherische Öle", "fettige Öle", "Speiseöle", "Pflegeöle"], w: "Ätherische Öle sind die Duftstoffe der Pflanzen." },
+    { s: 3, q: "Was sind Gewürznelken?", o: ["getrocknete Blütenknospen des Gewürznelkenbaums", "getrocknete Samenkörner der Gartennelke", "getrocknete Wurzelstücke des Gewürznelkenbaums", "getrocknete Rindenstücke des Gewürznelkenbaums"], w: "Nelken sind Blütenknospen, daher der Code KNOSPE." },
+    { s: 3, q: "Nelkenöl hat die Dichte 1,06 g/cm³. Wo sammelt es sich im Tropftrichter?", o: ["unten, weil es dichter ist als Wasser", "oben, weil es dichter ist als Wasser", "unten, weil es weniger dicht ist als Wasser", "oben, weil es weniger dicht ist als Wasser"], w: "1,06 g/cm³ ist mehr als 1,00 g/cm³, deshalb sinkt Nelkenöl nach unten." },
+    { s: 3, q: "Was wird beim Nelkenöl zuerst aus dem Tropftrichter abgelassen?", o: ["zuerst das Öl, denn es liegt unten", "zuerst das Wasser, denn es liegt unten", "zuerst das Öl, denn es liegt oben", "zuerst das Wasser, denn es liegt oben"], w: "Der Hahn sitzt unten: Was unten liegt, läuft zuerst heraus." },
+    { s: 3, q: "Bewerte die Aussage: „Öl schwimmt immer oben auf dem Wasser.“", o: ["Falsch, es hängt von der Dichte des Öls im Vergleich zum Wasser ab.", "Richtig, denn jedes Öl ist leichter als die gleiche Menge Wasser.", "Richtig, denn alle Öle haben die Dichte 0,84 g/cm³.", "Falsch, denn Öle sinken immer auf den Boden des Glases."], w: "Orangenöl schwimmt (0,84), Nelkenöl sinkt (1,06): Es kommt auf die Dichte an." }
+  ];
+  var dqTimer = null;
+  function DQS() { var v = S.r[2].vals; if (!v.dq) v.dq = { ans: {}, extra: {} }; return v.dq; }
+  function dqLaurels() {
+    var d = DQS();
+    return [0, 1, 2].map(function (k) { return S.r[k].t0 ? nLaurel(k) : Number(d.extra[k] || 0); });
+  }
+  function dqOptions(sel, list, ph) {
+    sel.innerHTML = '<option value="">' + ph + "</option>" + list.map(function (n) { return '<option value="' + n + '">' + n + "</option>"; }).join("");
+  }
+  function dqLeft() { var d = DQS(); return d.t0 ? DQ_MIN * 60000 - (Date.now() - d.t0) : DQ_MIN * 60000; }
+  function renderDQ() {
+    var d = DQS();
+    $("dqSetup").classList.toggle("hidden", !!d.t0);
+    $("dqRun").classList.toggle("hidden", !d.t0);
+    $("dqDone").classList.toggle("hidden", !d.done);
+    if (!d.t0) {
+      [0, 1, 2].forEach(function (i) {
+        var sel = $("dqN" + i);
+        if (!DQ_NAMEN.length) {
+          if (sel.tagName === "SELECT") {
+            var inp = document.createElement("input");
+            inp.id = sel.id; inp.maxLength = 24; inp.autocomplete = "off"; inp.placeholder = i < 2 ? "Vorname" : "Vorname (optional)";
+            sel.parentNode.replaceChild(inp, sel); sel = inp;
+            if (i < 2 && S.names[i]) sel.value = S.names[i].trim();
+          }
+          return;
+        }
+        if (!sel.options.length) dqOptions(sel, DQ_NAMEN, i < 2 ? "– Name wählen –" : "– niemand –");
+        if (!sel.value && i < 2 && S.names[i]) {
+          var t = S.names[i].trim().toLowerCase();
+          var hit = DQ_NAMEN.filter(function (n) { return n.toLowerCase() === t; })[0] || DQ_NAMEN.filter(function (n) { return t && n.toLowerCase().indexOf(t) === 0; })[0];
+          if (hit) sel.value = hit;
+        }
+      });
+      var h = "";
+      ["🧴 Sitzung 1 · Flakon", "🍊 Sitzung 2 · Orangenöl", "🌰 Sitzung 3 · Nelkenöl"].forEach(function (t, k) {
+        h += "<label>" + t + (S.r[k].t0 ? '<span class="fix">🌿 ' + nLaurel(k) + " von 5 · auf diesem iPad</span>"
+          : '<select id="dqL' + k + '"><option value="">– aus dem Duftjournal –</option>' + [0, 1, 2, 3, 4, 5].map(function (x) { return '<option value="' + x + '">' + x + " von 5</option>"; }).join("") + "</select>") + "</label>";
+      });
+      $("dqLaurel").innerHTML = h;
+      [0, 1, 2].forEach(function (k) { var s = $("dqL" + k); if (s && d.extra[k] != null) s.value = String(d.extra[k]); });
+      var known = !!S.r[0].vals.body;
+      $("dqBodyWrap").classList.toggle("hidden", known);
+      if (!known && !$("dqBody").options.length) dqOptions($("dqBody"), ["Quader", "Zylinder", "Pyramide", "Prisma", "Kegel", "Halbkugel"], "– Körper wählen –");
+      return d;
+    }
+    $("dqTeam").textContent = "👥 " + d.team.join(" & ");
+    if (!$("dqQs").childNodes.length) {
+      var hq = "", last = 0;
+      DQ.forEach(function (q, i) {
+        if (q.s !== last) { hq += '<p class="dq-part">' + DQ_TEILE[q.s] + "</p>"; last = q.s; }
+        hq += '<div class="q" id="dq_' + i + '"></div>';
+      });
+      $("dqQs").innerHTML = hq;
+      DQ.forEach(function (q, i) {
+        mc("dq_" + i, (i + 1) + ". " + q.q, d.order[i].map(function (k) { return { t: q.o[k] }; }), function (pos, b, el) {
+          if (DQS().done) return;
+          markOnly(el, b); DQS().ans[i] = d.order[i][pos]; save(); dqCount();
+        });
+      });
+    }
+    DQ.forEach(function (q, i) {
+      var el = $("dq_" + i), pick = d.ans[i];
+      el.querySelectorAll(".opt").forEach(function (b, pos) {
+        var k = d.order[i][pos];
+        b.classList.remove("sel", "ok", "bad");
+        if (d.done) { b.disabled = true; if (k === 0) b.classList.add("ok"); else if (k === pick) b.classList.add("bad"); }
+        else if (k === pick) b.classList.add("sel");
+      });
+      var fb = el.querySelector(".fb");
+      if (d.done) { var ok = pick === 0; fb.className = "fb " + (ok ? "ok" : "bad"); fb.textContent = (ok ? "Richtig! " : (pick == null ? "Nicht beantwortet. " : "Leider nicht. ")) + q.w; }
+      else { fb.className = "fb"; fb.textContent = ""; }
+    });
+    $("dqSubmit").classList.toggle("hidden", !!d.done);
+    dqCount();
+    if (d.done) {
+      $("dqScore").textContent = "📋 " + d.score + " von " + DQ.length + " Punkten";
+      $("dqTimer").textContent = "fertig"; $("dqTimerBox").classList.remove("low");
+      if (dqTimer) { clearInterval(dqTimer); dqTimer = null; }
+    } else if (!dqTimer) { dqTimer = setInterval(dqTick, 1000); dqTick(); }
+    return d;
+  }
+  function dqCount() {
+    var d = DQS(), n = Object.keys(d.ans).length;
+    $("dqCount").textContent = d.done ? "" : n + " von " + DQ.length + " beantwortet";
+  }
+  function dqTick() {
+    var d = DQS();
+    if (d.done || !d.t0) return;
+    var left = dqLeft();
+    $("dqTimer").textContent = "⏱ " + fmt(Math.max(0, left));
+    $("dqTimerBox").classList.toggle("low", left < 60000);
+    if (left <= 0) dqSubmit(true);
+  }
+  function dqSubmit(auto) {
+    var d = DQS();
+    if (d.done) return;
+    var n = Object.keys(d.ans).length;
+    if (!auto && n < DQ.length && d.warned !== n) {
+      d.warned = n; var c = $("dqFb"); c.className = "check show warn";
+      c.textContent = "Ihr habt erst " + n + " von " + DQ.length + " Fragen beantwortet. Fehlende zählen als falsch. Tippt noch einmal auf Abgeben, wenn ihr wirklich fertig seid.";
+      return;
+    }
+    d.done = true; d.t1 = Date.now();
+    d.score = DQ.reduce(function (s, q, i) { return s + (d.ans[i] === 0 ? 1 : 0); }, 0);
+    save();
+    var c2 = $("dqFb"); c2.className = "check show " + (auto ? "warn" : "ok");
+    c2.textContent = auto ? "Die Zeit ist um, eure Antworten wurden abgegeben." : "Abgegeben! Rosalie hat eure Antworten geprüft.";
+    fillEnd();
+    $("dqDone").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("dqSubmit").addEventListener("click", function () { dqSubmit(false); });
+  $("dqStart").addEventListener("click", function () {
+    var d = DQS(), c = $("dqSetupFb");
+    var team = [0, 1, 2].map(function (i) { return $("dqN" + i).value.trim(); }).filter(function (x) { return x; });
+    if (!$("dqN0").value.trim() || !$("dqN1").value.trim()) { c.className = "check show bad"; c.textContent = "Wählt mindestens zwei Teammitglieder aus."; return; }
+    if (team.length !== new Set(team.map(function (x) { return x.toLowerCase(); })).size) { c.className = "check show bad"; c.textContent = "Jeder Name darf nur einmal vorkommen."; return; }
+    for (var k = 0; k < 3; k++) {
+      var s = $("dqL" + k);
+      if (s && s.value === "") { c.className = "check show bad"; c.textContent = "Tragt für Sitzung " + (k + 1) + " eure Lorbeeren aus dem Duftjournal ein."; return; }
+      if (s) d.extra[k] = Number(s.value);
+    }
+    if (!S.r[0].vals.body) {
+      if (!$("dqBody").value) { c.className = "check show bad"; c.textContent = "Wählt den Grundkörper eures Flakons aus."; return; }
+      d.body = $("dqBody").value;
+    }
+    d.team = team;
+    d.order = DQ.map(function (q) { var a = q.o.map(function (_, k) { return k; }); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; });
+    d.ans = {}; d.t0 = Date.now(); save();
+    c.className = "check";
+    renderDQ();
+    $("dqRun").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   /* ---- Abschluss */
   function flakonText() {
     var v = S.r[0].vals, b = BODIES[v.body];
@@ -2139,20 +2354,22 @@ details.hint[open] > summary::before { transform: rotate(90deg); }
       $("r1Laurel").textContent = nLaurel(1) + " von 5";
       $("r1Vol").textContent = r.vals.v ? deAuto(r.vals.v) + " ml aus " + deAuto(r.vals.m) + " g Schale" + (r.vals.example ? " (Beispiel)" : "") : "–";
     } else {
-      var a = S.r[1], b = S.r[2];
-      $("certNames").textContent = namesText();
+      var a = S.r[1], b = S.r[2], dq = renderDQ();
+      $("cert").classList.toggle("hidden", !dq.done);
+      $("certNames").textContent = dq.team && dq.team.length ? dq.team.join(" & ") : namesText();
       $("certO").textContent = "0,84 g/cm³ · schwimmt" + (a.vals.v ? " · " + deAuto(a.vals.v) + " ml" : "");
       $("certN").textContent = "1,06 g/cm³ · sinkt" + (b.vals.v ? " · " + deAuto(b.vals.v) + " ml" : "");
       $("certA").textContent = b.vals.a ? deAuto(b.vals.a) + " %" + (b.vals.example ? " (Beispiel)" : "") : "–";
-      $("certF").textContent = flakonText();
-      var parts = [], lsum = 0, lmax = 0;
+      $("certF").textContent = S.r[0].vals.body ? flakonText() : (dq.body ? dq.body + " · genau 1 ml" : "–");
+      var parts = [];
       [0, 1, 2].forEach(function (k) {
         var r = S.r[k];
-        if (r.t0) { parts.push("S" + (k + 1) + ": " + nHints(k)); lsum += nLaurel(k); lmax += 5; }
-        else parts.push("S" + (k + 1) + ": anderes iPad");
+        parts.push("S" + (k + 1) + ": " + (r.t0 ? nHints(k) : "anderes iPad"));
       });
       $("certHints").textContent = parts.join(" · ");
-      $("certLaurel").textContent = lsum + " von " + lmax + (lmax < 15 ? " (nur Sitzungen auf diesem iPad)" : "");
+      var ls = dqLaurels();
+      $("certLaurel").textContent = (ls[0] + ls[1] + ls[2]) + " von 15 (S1: " + ls[0] + " · S2: " + ls[1] + " · S3: " + ls[2] + ")";
+      $("certQuiz").textContent = dq.done ? dq.score + " von " + DQ.length + " Punkten" : "–";
       var sn = $("snow");
       if (!sn.childNodes.length) for (var i = 0; i < 26; i++) {
         var f = document.createElement("i");
@@ -2223,6 +2440,7 @@ details.hint[open] > summary::before { transform: rotate(90deg); }
       unlock(S.cur); goNext(S.cur);
     });
     $("slUnlock2").addEventListener("click", function () { S.unlocked1 = S.unlocked2 = true; save(); renderStart(); });
+    $("slDq").addEventListener("click", function () { delete S.r[2].vals.dq; save(); $("dqQs").innerHTML = ""; $("dqFb").className = "check"; if (dqTimer) { clearInterval(dqTimer); dqTimer = null; } if (S.cur > CH && S.run === 2) fillEnd(); });
     $("slReset").addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) {} location.href = location.pathname + "?spielleitung"; });
   }
 
