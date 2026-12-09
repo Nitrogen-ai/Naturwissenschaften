@@ -310,6 +310,14 @@ details.hint[open] > summary::before { transform: rotate(90deg); }
 }
 
 /* ---------- Ergänzungen Nahrungsmittelrallye ---------- */
+.tile { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; padding-left: 0.6rem; padding-right: 0.6rem; }
+.tile .em img { width: 58px; height: 58px; display: block; margin: 0 auto 0.2rem; }
+.ytab td img { width: 32px; height: 32px; vertical-align: middle; margin-right: 0.3rem; }
+.suchliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.5rem; margin: 0.6rem 0; }
+.suchliste figure { margin: 0; background: #fff; border: 1.5px dashed var(--orange); border-radius: 14px; padding: 0.45rem; text-align: center; font-weight: 700; font-size: 0.85rem; hyphens: auto; }
+.suchliste img { width: 72px; height: 72px; display: block; margin: 0 auto 0.2rem; }
+.info .voicebox { display: flex; align-items: flex-start; gap: 0.8rem; }
+.info .voicebox > .vtext { flex: 1; }
 :root { --acc: #e07a1f; --acc-edge: #a9560d; --acc-soft: #fde6c9; --carrot: #e07a1f; }
 body { background-image:
     radial-gradient(circle at 8% 4%, rgba(224, 122, 31, 0.16) 0%, transparent 30%),
@@ -368,28 +376,28 @@ body { background-image:
 <section class="chapter show" id="c0">
   <a href="lp10.html" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.8rem;text-decoration:none">← Lernpfad 10</a>
   <div class="hero">
-    <svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true" style="max-width:62%;height:auto">
+    <svg viewBox="0 0 270 130" width="270" height="130" aria-hidden="true" style="max-width:66%;height:auto">
       <!-- Toastscheibe, Karotte, Glas mit Sprudel -->
-      <path d="M40,118 L40,62 C26,60 22,40 38,32 C52,24 70,30 74,40 C80,30 100,26 110,36 C122,48 114,62 104,62 L104,118 Z" fill="#f6d9a6" stroke="#a9560d" stroke-width="5" stroke-linejoin="round"/>
+      <g transform="translate(-14,0)"><path d="M40,118 L40,62 C26,60 22,40 38,32 C52,24 70,30 74,40 C80,30 100,26 110,36 C122,48 114,62 104,62 L104,118 Z" fill="#f6d9a6" stroke="#a9560d" stroke-width="5" stroke-linejoin="round"/>
       <path d="M52,70 L92,70 L92,108 L52,108 Z" fill="#fbe9c6"/>
-      <path d="M58,84 C66,78 78,92 86,84" fill="none" stroke="#6b3a1c" stroke-width="6" stroke-linecap="round"/>
-      <g transform="translate(126,96) rotate(-40)">
+      <path d="M58,84 C66,78 78,92 86,84" fill="none" stroke="#6b3a1c" stroke-width="6" stroke-linecap="round"/></g>
+      <g transform="translate(120,112) rotate(-55)">
         <path d="M0,0 L56,-12 C62,-12 62,12 56,12 Z" fill="#e07a1f" stroke="#a9560d" stroke-width="4" stroke-linejoin="round"/>
         <path d="M58,-6 L76,-18 M58,0 L80,0 M58,6 L76,18" stroke="#2e7d4f" stroke-width="5" stroke-linecap="round"/>
         <path d="M20,-4 L24,4 M36,-7 L40,2" stroke="#a9560d" stroke-width="3" stroke-linecap="round"/>
       </g>
-      <path d="M172,30 L180,118 L216,118 L224,30 Z" fill="#eaf6fe" stroke="#2f2219" stroke-width="4" stroke-linejoin="round"/>
+      <g transform="translate(30,0)"><path d="M172,30 L180,118 L216,118 L224,30 Z" fill="#eaf6fe" stroke="#2f2219" stroke-width="4" stroke-linejoin="round"/>
       <path d="M176,56 L220,56 L216,116 L180,116 Z" fill="#bfe3fa"/>
       <circle cx="190" cy="98" r="3.5" fill="#fff"/><circle cx="204" cy="84" r="3" fill="#fff"/><circle cx="196" cy="70" r="2.5" fill="#fff"/>
-      <path d="M204,46 C210,40 220,42 222,48" fill="#f5e663" stroke="#b39b0e" stroke-width="3"/>
+      <path d="M204,46 C210,40 220,42 222,48" fill="#f5e663" stroke="#b39b0e" stroke-width="3"/></g>
     </svg>
     <h1>Nahrungsmittel<span class="r">rallye</span></h1>
     <p class="sub">LERNPFAD 10 · 01 LEBENSMITTEL · NATURWISSENSCHAFTEN 5/6</p>
   </div>
 
   <div class="card story-card story">
-    <p><span class="who">Berlin, Mitte Dezember.</span> Im Klassenraum duftet es nach Toast. Auf den Tischen stehen Haferflocken, Linsen, Thunfisch, Schokocremes und Getränke. Hier hat Frieda Fenchel, Lebensmittelchemikerin, ihr <b>Frühstückslabor</b> aufgebaut.</p>
-    <p><span class="who">Frieda Fenchel:</span> „Gesund oder lecker? Ich sage: am besten beides! Dafür brauche ich Lebensmittel-Detektivinnen und Lebensmittel-Detektive. Ihr lest Nährwerttabellen wie Profis, prüft Lebensmittel mit der Yuka-App, probiert ein echtes Frühstück und testet Getränke. Wer alle fünf Prüfstempel schafft, bekommt mein Lebensmittelzertifikat.“</p>
+    <p class="voiced"><span class="vtext"><span class="who">Berlin, Mitte Dezember.</span> Im Klassenraum duftet es nach Toast. Überall im Raum sind Packungen versteckt: Haferflocken, Linsen, Thunfisch, Schokocremes. Hier hat Frieda Fenchel, Lebensmittelchemikerin, ihr <b>Frühstückslabor</b> aufgebaut.</span><button class="say" type="button" data-audio="lp10-img/stimme-058fbb8b01.mp3" aria-label="Erzählung anhören" title="Erzählung anhören">🔊</button></p>
+    <p class="voiced"><span class="vtext"><span class="who">Frieda Fenchel:</span> „Gesund oder lecker? Ich sage: am besten beides! Dafür brauche ich Lebensmittel-Detektivinnen und Lebensmittel-Detektive. Ihr lest Nährwerttabellen wie Profis, prüft Lebensmittel mit der Yuka-App, probiert ein echtes Frühstück und testet Getränke. Wer alle fünf Prüfstempel schafft, bekommt mein Lebensmittelzertifikat.“</span><button class="say frieda" type="button" data-audio="lp10-img/stimme-63066a8200.mp3" aria-label="Frieda Fenchel anhören" title="Frieda Fenchel anhören">🔊</button></p>
   </div>
 
   <div class="card">
@@ -400,7 +408,7 @@ body { background-image:
       <li>Wenn ihr nicht weiterkommt: Öffnet die <b>Hilfen</b> 💡 von oben nach unten. Nehmt nur so viele, wie ihr braucht.</li>
       <li>Ihr seid schnell? Die grünen <b>Lorbeer-Aufgaben</b> 🌿 sind für echte Profis. Sie sind freiwillig.</li>
       <li>Euer <b>Lebensmitteljournal</b> auf Papier füllt ihr nebenbei aus. Das blaue Zeichen 📝 sagt euch, wann.</li>
-      <li>Das orange Zeichen 🍞 heißt: Jetzt geht ihr <b>nach vorne</b> zum Lebensmitteltisch, zum Buffet oder zur Getränkestation.</li>
+      <li>Das orange Zeichen 🍞 heißt: Jetzt <b>steht ihr auf</b>. Ihr sucht eine Station im Raum oder geht zum Buffet oder zur Getränkestation.</li>
       <li>Am Ende wartet das <b>Lebensmittelquiz</b>. Danach erscheint euer <b>Lebensmittelzertifikat</b>.</li>
     </ul>
   </div>
@@ -422,14 +430,14 @@ body { background-image:
 <section class="chapter" id="c1">
   <div class="chap-head"><div class="chap-no">1</div><div><small>PRÜFSTEMPEL 1</small><h2>Makronährstoffe kennenlernen</h2></div></div>
   <div class="card story-card story">
-    <p><span class="who">Frieda Fenchel:</span> „Jedes Lebensmittel ist eine Mischung aus Stoffen. Bevor ihr Etiketten lesen könnt, müsst ihr wissen, wonach ihr sucht. Lest meinen Steckbrief genau, dann beantwortet ihr meine fünf Fragen.“</p>
+    <p class="voiced"><span class="vtext"><span class="who">Frieda Fenchel:</span> „Jedes Lebensmittel ist eine Mischung aus Stoffen. Bevor ihr Etiketten lesen könnt, müsst ihr wissen, wonach ihr sucht. Lest meinen Steckbrief genau, dann beantwortet ihr meine fünf Fragen.“</span><button class="say frieda" type="button" data-audio="lp10-img/stimme-4206bc8ff5.mp3" aria-label="Frieda Fenchel anhören" title="Frieda Fenchel anhören">🔊</button></p>
   </div>
   <div class="card info">
     <h3 class="fred">📖 Friedas Steckbrief: Nährstoffe</h3>
-    <p>Lebensmittel liefern unserem Körper viele verschiedene Nährstoffe. Zu den <b>Makronährstoffen</b> (Hauptnährstoffen) gehören <b>Kohlenhydrate</b>, <b>Proteine</b> (Eiweiße) und <b>Fette</b>. Sie liefern Energie und werden in größeren Mengen benötigt.</p>
+    <div class="voicebox"><div class="vtext"><p>Lebensmittel liefern unserem Körper viele verschiedene Nährstoffe. Zu den <b>Makronährstoffen</b> (Hauptnährstoffen) gehören <b>Kohlenhydrate</b>, <b>Proteine</b> (Eiweiße) und <b>Fette</b>. Sie liefern Energie und werden in größeren Mengen benötigt.</p>
     <p style="margin-top:0.5rem"><b>Kohlenhydrate</b> sind die Hauptenergiequelle unseres Körpers. Dazu gehören Stärke, Traubenzucker (Glukose), Fruchtzucker (Fruktose) und Haushaltszucker (Saccharose). <b>Proteine</b> sind wichtig für den Aufbau und die Reparatur von Muskeln. <b>Fette</b> dienen als Energiespeicher und helfen bei der Aufnahme mancher Vitamine.</p>
     <p style="margin-top:0.5rem">Kohlenhydrate und Proteine liefern je etwa <b>4 kcal pro Gramm</b>, Fette etwa <b>9 kcal pro Gramm</b>. <b>Ballaststoffe</b> sind unverdauliche Pflanzenteile. Sie liefern kaum Energie, halten aber die Verdauung in Schwung und machen lange satt.</p>
-    <p style="margin-top:0.5rem"><b>Mikronährstoffe</b> (Spurennährstoffe) sind Vitamine (z. B. Vitamin C, Vitamin A) und Mineralstoffe (z. B. Calcium, Magnesium, Kalium). Sie liefern keine Energie, sind aber in kleinen Mengen unverzichtbar.</p>
+    <p style="margin-top:0.5rem"><b>Mikronährstoffe</b> (Spurennährstoffe) sind Vitamine (z. B. Vitamin C, Vitamin A) und Mineralstoffe (z. B. Calcium, Magnesium, Kalium). Sie liefern keine Energie, sind aber in kleinen Mengen unverzichtbar.</p></div><!--/vtext--><button class="say" type="button" data-audio="lp10-img/stimme-4b837ff4da.mp3" aria-label="Steckbrief anhören" title="Steckbrief anhören">🔊</button></div>
     <div class="fig" style="max-width:520px;margin:0.8rem auto 0"><img src="lp10-img/makro.jpg" alt="Milch, Öl, Reis, Mandeln, Hähnchen, Eier und Orangen auf einem Tisch"><p class="figcap">Wo stecken Kohlenhydrate, Proteine und Fette?</p></div>
   </div>
   <div class="card task">
@@ -473,15 +481,26 @@ body { background-image:
 <section class="chapter" id="c2">
   <div class="chap-head"><div class="chap-no">2</div><div><small>PRÜFSTEMPEL 2</small><h2>Hauptbestandteile in Lebensmitteln entdecken</h2></div></div>
   <div class="card story-card story">
-    <p><span class="who">Frieda Fenchel:</span> „Auf jeder Packung steht eine Nährwerttabelle. Die Werte gelten immer für 100 Gramm. Holt euch eine Packung vom Lebensmitteltisch und werdet Nährwert-Detektive!“</p>
+    <p class="voiced"><span class="vtext"><span class="who">Frieda Fenchel:</span> „Auf jeder Packung steht eine Nährwerttabelle. Die Werte gelten immer für 100 Gramm. Meine Packungen habe ich im ganzen Raum versteckt. Sucht euch eine und werdet Nährwert-Detektive!“</span><button class="say frieda" type="button" data-audio="lp10-img/stimme-693d11085d.mp3" aria-label="Frieda Fenchel anhören" title="Frieda Fenchel anhören">🔊</button></p>
   </div>
   <div class="card task">
-    <h3>🍞 Am Lebensmitteltisch</h3>
-    <div class="fig" style="max-width:560px;margin:0.4rem auto"><img src="lp10-img/lebensmitteltisch.jpg" alt="Haferflocken, Linsen, Thunfisch, Kichererbsenwaffeln und Schokocremes auf einem Tisch"></div>
+    <h3>🍞 Suchaufgabe: Friedas Stationen</h3>
+    <p>Diese Packungen sind als <b>Stationen</b> im Raum verteilt. Schaut genau hin, manche sind gut versteckt.</p>
+    <div class="suchliste">
+      <figure><img src="lp10-img/station-hafer.svg" alt="">Haferflocken</figure>
+      <figure><img src="lp10-img/station-linsen.svg" alt="">Linsen</figure>
+      <figure><img src="lp10-img/station-thun.svg" alt="">Thunfisch in Olivenöl</figure>
+      <figure><img src="lp10-img/station-waffel.svg" alt="">Kichererbsen&shy;waffeln</figure>
+      <figure><img src="lp10-img/station-oel.svg" alt="">Olivenöl</figure>
+      <figure><img src="lp10-img/station-toast.svg" alt="">Toast</figure>
+      <figure><img src="lp10-img/station-schoko.svg" alt="">Bio-Schoko&shy;creme</figure>
+      <figure><img src="lp10-img/station-nutella.svg" alt="">Nutella Plant-Based</figure>
+      <figure><img src="lp10-img/station-beluga.svg" alt="">Beluga&shy;linsen (nur ansehen)</figure>
+    </div>
     <ol>
-      <li>Wählt unten <b>eine Packung</b> aus und holt sie euch vom Lebensmitteltisch. Bringt sie danach gleich zurück.</li>
-      <li>Tragt die Werte der Nährwerttabelle <b>pro 100 g</b> ein. Fehlt ein Wert auf der Packung, tragt 0 ein.</li>
-      <li>Tippt dann die Bestandteile an, die am meisten enthalten sind.</li>
+      <li>Wählt unten <b>eine Packung</b> aus und sucht ihre Station im Raum.</li>
+      <li>Lest die Nährwerttabelle <b>an der Station</b> ab und lasst die Packung dort liegen.</li>
+      <li>Tragt die Werte <b>pro 100 g</b> ein. Fehlt ein Wert auf der Packung, tragt 0 ein. Tippt dann die Bestandteile an, die am meisten enthalten sind.</li>
     </ol>
     <div class="journal">📝 <span><b>Lebensmitteljournal, Aufgabe 3:</b> Übertragt die Werte eurer Packung in die Tabelle.</span></div>
   </div>
@@ -504,7 +523,7 @@ body { background-image:
   <div class="card">
     <h3 class="fred">Vier Lebensmittel, vier Fälle</h3>
     <div class="fig" style="max-width:520px;margin:0.4rem auto"><img src="lp10-img/linsen-hafer.jpg" alt="Rote, grüne und braune Linsen mit Haferflocken"></div>
-    <p class="small">Schaut euch dazu auch die anderen Packungen auf dem Lebensmitteltisch an.</p>
+    <p class="small">Schaut euch dazu auch die anderen Stationen im Raum an.</p>
     <div id="quiz2"></div>
   </div>
   <div class="lock hidden" id="lock2">
@@ -535,16 +554,16 @@ body { background-image:
 <section class="chapter" id="c3">
   <div class="chap-head"><div class="chap-no">3</div><div><small>PRÜFSTEMPEL 3</small><h2>Der Yuka-Check</h2></div></div>
   <div class="card story-card story">
-    <p><span class="who">Frieda Fenchel:</span> „Nährwerttabellen sind mühsam. Die Yuka-App liest die Packung für euch: Strichcode scannen, und schon gibt es eine Note von 0 bis 100. Aber Vorsicht, Detektive: Ihr sollt verstehen, wie die App rechnet, und ihr nicht blind glauben!“</p>
+    <p class="voiced"><span class="vtext"><span class="who">Frieda Fenchel:</span> „Nährwerttabellen sind mühsam. Die Yuka-App liest die Packung für euch: Strichcode scannen, und schon gibt es eine Note von 0 bis 100. Aber Vorsicht, Detektive: Ihr sollt verstehen, wie die App rechnet, und ihr nicht blind glauben!“</span><button class="say frieda" type="button" data-audio="lp10-img/stimme-a9cb4acf40.mp3" aria-label="Frieda Fenchel anhören" title="Frieda Fenchel anhören">🔊</button></p>
   </div>
   <div class="card info">
     <h3 class="fred"><img src="lp10-img/yuka.png" alt="" style="width:34px;height:34px;vertical-align:middle;margin-right:0.3rem">So bewertet Yuka Lebensmittel</h3>
-    <ul class="l">
+    <div class="voicebox"><div class="vtext"><ul class="l">
       <li><b>60 %</b> der Note: <b>Nährwerte</b> (Zucker, Salz, gesättigte Fette, Energie, aber auch Ballaststoffe, Eiweiß, Obst und Gemüse). Grundlage ist der Nutri-Score.</li>
       <li><b>30 %</b>: <b>Zusatzstoffe</b> wie Farbstoffe, Konservierungsstoffe oder Süßstoffe.</li>
       <li><b>10 %</b>: <b>Bio</b>-Siegel.</li>
       <li>Hat ein Produkt den Nutri-Score D oder E, bekommt es höchstens 49 Punkte.</li>
-    </ul>
+    </ul></div><!--/vtext--><button class="say" type="button" data-audio="lp10-img/stimme-cc1e3e4e62.mp3" aria-label="Steckbrief anhören" title="Steckbrief anhören">🔊</button></div>
     <div class="yscale">
       <div style="background:#d64541">0–24<br>schlecht</div><div style="background:#ef8c2f">25–49<br>mäßig</div><div style="background:#8cc152">50–74<br>gut</div><div style="background:#2e9b55">75–100<br>ausgezeichnet</div>
     </div>
@@ -552,7 +571,7 @@ body { background-image:
   <div class="card task">
     <h3>🍞 Scannen</h3>
     <ol>
-      <li>Öffnet die <b>Yuka-App</b> auf dem zweiten iPad und scannt am Lebensmitteltisch den Strichcode jeder Packung.</li>
+      <li>Öffnet die <b>Yuka-App</b> auf dem zweiten iPad. Sucht die Stationen im Raum und scannt den Strichcode jeder Packung.</li>
       <li>Tragt die Punkte ein. Findet Yuka ein Produkt nicht, kreuzt „nicht gefunden“ an. Ihr braucht mindestens fünf Werte.</li>
       <li>Tippt die Produkte dann der Reihe nach an: vom <b>besten</b> zum <b>schwächsten</b> Wert.</li>
     </ol>
@@ -603,14 +622,14 @@ body { background-image:
 <section class="chapter" id="c4">
   <div class="chap-head"><div class="chap-no">4</div><div><small>PRÜFSTEMPEL 4</small><h2>Das Frühstücksbuffet</h2></div></div>
   <div class="card story-card story">
-    <p><span class="who">Frieda Fenchel:</span> „Was nützt das gesündeste Frühstück, wenn es niemand essen mag? Damit wir ein Lebensmittel jeden Tag essen, muss es uns auch schmecken. Jetzt wird probiert!“</p>
+    <p class="voiced"><span class="vtext"><span class="who">Frieda Fenchel:</span> „Was nützt das gesündeste Frühstück, wenn es niemand essen mag? Damit wir ein Lebensmittel jeden Tag essen, muss es uns auch schmecken. Jetzt wird probiert!“</span><button class="say frieda" type="button" data-audio="lp10-img/stimme-d21aee3804.mp3" aria-label="Frieda Fenchel anhören" title="Frieda Fenchel anhören">🔊</button></p>
   </div>
   <div class="card info">
     <h3 class="fred">👅 So schmecken wir</h3>
     <div class="two">
       <div>
-        <p>Unsere Zunge erkennt fünf Geschmacksrichtungen: <b>süß, sauer, salzig, bitter</b> und <b>umami</b> (herzhaft). Süß zeigt Energie durch Zucker an, salzig wichtige Mineralstoffe. Sauer warnt vor Verdorbenem, bitter vor manchen Giftstoffen. Umami steht oft für eiweißreiche Lebensmittel.</p>
-        <p style="margin-top:0.5rem">Viele Aromen nehmen wir aber über die <b>Nase</b> wahr. Auch Konsistenz (knusprig, cremig) und Aussehen beeinflussen, ob uns etwas schmeckt.</p>
+        <div class="voicebox"><div class="vtext"><p>Unsere Zunge erkennt fünf Geschmacksrichtungen: <b>süß, sauer, salzig, bitter</b> und <b>umami</b> (herzhaft). Süß zeigt Energie durch Zucker an, salzig wichtige Mineralstoffe. Sauer warnt vor Verdorbenem, bitter vor manchen Giftstoffen. Umami steht oft für eiweißreiche Lebensmittel.</p>
+        <p style="margin-top:0.5rem">Viele Aromen nehmen wir aber über die <b>Nase</b> wahr. Auch Konsistenz (knusprig, cremig) und Aussehen beeinflussen, ob uns etwas schmeckt.</p></div><!--/vtext--><button class="say" type="button" data-audio="lp10-img/stimme-9b41df9811.mp3" aria-label="Steckbrief anhören" title="Steckbrief anhören">🔊</button></div>
       </div>
       <div class="fig" style="margin:0"><img src="lp10-img/aromen.jpg" alt="Ein Mensch riecht an einem Getränk"></div>
     </div>
@@ -663,14 +682,14 @@ body { background-image:
 <section class="chapter" id="c5">
   <div class="chap-head"><div class="chap-no">5</div><div><small>PRÜFSTEMPEL 5</small><h2>Erfrischungsgetränke</h2></div></div>
   <div class="card story-card story">
-    <p><span class="who">Frieda Fenchel:</span> „Zum Frühstück gehört ein Getränk. Kohlensäure prickelt und macht Getränke lebendig. Schon vor über 2000 Jahren dachten Menschen, sprudelndes Wasser sei Medizin. Aber was steckt sonst noch in Limo und Cola?“</p>
+    <p class="voiced"><span class="vtext"><span class="who">Frieda Fenchel:</span> „Zum Frühstück gehört ein Getränk. Kohlensäure prickelt und macht Getränke lebendig. Schon vor über 2000 Jahren dachten Menschen, sprudelndes Wasser sei Medizin. Aber was steckt sonst noch in Limo und Cola?“</span><button class="say frieda" type="button" data-audio="lp10-img/stimme-996b5d68f7.mp3" aria-label="Frieda Fenchel anhören" title="Frieda Fenchel anhören">🔊</button></p>
   </div>
   <div class="card info">
     <h3 class="fred">🫧 Was steckt in Erfrischungsgetränken?</h3>
     <div class="two">
       <div>
-        <p>Kohlensäure sorgt für das Prickeln im Mund. Der Geschmack ist leicht säuerlich und verstärkt die Aromen. Viele Erfrischungsgetränke enthalten aber Stoffe, die bei großen Mengen schaden: <b>Zucker</b> fördert Karies und Übergewicht, <b>Säuren</b> wie Zitronensäure greifen den Zahnschmelz an, einige <b>Süßstoffe</b> und <b>Phosphate</b> sind umstritten.</p>
-        <p style="margin-top:0.5rem">Unbedenklich ist dagegen der Bestandteil, den unser Körper immer braucht: <b>Wasser</b>.</p>
+        <div class="voicebox"><div class="vtext"><p>Kohlensäure sorgt für das Prickeln im Mund. Der Geschmack ist leicht säuerlich und verstärkt die Aromen. Viele Erfrischungsgetränke enthalten aber Stoffe, die bei großen Mengen schaden: Vor allem <b>Zucker</b> fördert Karies und Übergewicht. Einige <b>Süßstoffe</b> und <b>Phosphate</b> sind umstritten.</p>
+        <p style="margin-top:0.5rem">Unbedenklich ist dagegen der Bestandteil, den unser Körper immer braucht: <b>Wasser</b>.</p></div><!--/vtext--><button class="say" type="button" data-audio="lp10-img/stimme-85677dedd4.mp3" aria-label="Steckbrief anhören" title="Steckbrief anhören">🔊</button></div>
       </div>
       <div class="fig" style="margin:0"><img src="lp10-img/getraenke.jpg" alt="Verschiedene Flaschen mit Erfrischungsgetränken"></div>
     </div>
@@ -707,7 +726,7 @@ body { background-image:
     <details class="hint" data-h="c5b"><summary>Impuls 2 · Werkzeug · Zucker zählen</summary><div class="hint-body">
       <p>Cola enthält etwa 10 g Zucker pro 100 ml, gut verdünnte Apfelschorle etwa 2 bis 3 g, Wasser mit Zitrone fast keinen. Nach Saurem schmeckt Süßes noch süßer.</p>
       <details class="hint" data-h="c5c"><summary>Impuls 3 · Lösungsweg</summary><div class="hint-body">
-        <p>Bedenklich: Zucker, Süßstoffe in Übermaßen, Phosphate, Säuren. Reihenfolge: Wasser mit Zitrone → Apfelschorle → Cola. Vermutung: Die Zitrone schmeckt sauer und frisch (duftende Zitrusöle). Danach wirkt die Schorle angenehm süß, weil der Kontrast den süßen Geschmack verstärkt. Die Cola mit viel Zucker schmeckt zuletzt besonders intensiv. Umgekehrt schmeckt nach der Cola alles andere fade. Der Code steht auf der Getränkekarte.</p>
+        <p>Bedenklich: Zucker, Süßstoffe in Übermaßen, Phosphate. Reihenfolge: Wasser mit Zitrone → Apfelschorle → Cola. Vermutung: Die Zitrone schmeckt sauer und frisch (duftende Zitrusöle). Danach wirkt die Schorle angenehm süß, weil der Kontrast den süßen Geschmack verstärkt. Die Cola mit viel Zucker schmeckt zuletzt besonders intensiv. Umgekehrt schmeckt nach der Cola alles andere fade. Der Code steht auf der Getränkekarte.</p>
       </div></details>
     </div></details>
   </div></details>
@@ -723,7 +742,7 @@ body { background-image:
 <section class="chapter" id="cend">
   <div class="card story-card story" style="margin-top:1.4rem">
     <p class="fred" style="font-size:1.6rem;color:var(--pine-edge);text-align:center;font-weight:700">Alle fünf Stempel! 🥕</p>
-    <p><span class="who">Frieda Fenchel:</span> „Ihr habt Nährstoffe sortiert, Nährwerttabellen gelesen, Yuka durchschaut, probiert und Getränke geprüft. Mein Geheimnis für ein gutes Frühstück: wenig verarbeitet, wenig Zucker, Salz und gesättigte Fette, viele Ballaststoffe, und es muss schmecken. Gesund und lecker zusammen, das ist euer Lösungswort.“</p>
+    <p class="voiced"><span class="vtext"><span class="who">Frieda Fenchel:</span> „Ihr habt Nährstoffe sortiert, Nährwerttabellen gelesen, Yuka durchschaut, probiert und Getränke geprüft. Mein Geheimnis für ein gutes Frühstück: wenig verarbeitet, wenig Zucker, Salz und gesättigte Fette, viele Ballaststoffe, und es muss schmecken. Gesund und lecker zusammen, das ist euer Lösungswort.“</span><button class="say frieda" type="button" data-audio="lp10-img/stimme-e7e68418e0.mp3" aria-label="Frieda Fenchel anhören" title="Frieda Fenchel anhören">🔊</button></p>
     <div class="solword"><span style="color:var(--pine-edge);border-color:var(--pine-edge)">GENUSS</span></div>
   </div>
   <div class="card lq" id="lq">
@@ -771,10 +790,6 @@ body { background-image:
     <p class="small" style="margin-top:0.5rem">Im Teilen-Menü auf <b>AirDrop</b> tippen und das <b>MacBook Air</b> eurer Lehrperson wählen.</p>
     <p class="small" id="certPdfMsg" style="font-weight:700"></p>
   </div>
-  <div class="card live">
-    <h3 class="fred">📡 Zum Schluss: Live-Abfrage</h3>
-    <p>Vorne startet die Lehrperson die Live-Abfrage. Löst jede Frage <b>erst selbst</b> (die nummerierten Teile), dann hebt ihr eure <b>Abstimmkarte</b> mit dem Buchstaben eurer Antwort nach oben.</p>
-  </div>
   <div class="card task">
     <h3>📝 Zum Schluss: Euer Lebensmitteljournal</h3>
     <ul>
@@ -785,7 +800,7 @@ body { background-image:
   </div>
   <div class="card fast">
     <h3>⚡ Schnellläufer:innen: Fun Facts</h3>
-    <p>Holt euch bei der Lehrperson eine Karte aus dem <b>Pocket Quiz „Verrückte Natur“</b> und stellt sie dem Nachbarteam. Oder knackt diese drei Fragen:</p>
+    <p>Knackt diese drei Fragen. Sie zählen nicht, machen aber schlau.</p>
     <div id="fun"></div>
   </div>
 </section>
@@ -969,18 +984,19 @@ body { background-image:
       { l: "W", t: "ein Hauptnährstoff, also ein Makronährstoff" }, { l: "G", t: "ein Ballaststoff, also ein unverdaulicher Stoff" }, { l: "O", t: "ein Mineralstoff, also ein Mikronährstoff" }] }
   ]);
   laurelMC("1", [
-    { t: "Die Haut kann sich leicht orange färben.", ok: 1, fb: "Genau! Zu viel Beta-Carotin lagert sich in der Haut ab, vor allem an Handflächen und Fußsohlen. Das ist harmlos und verschwindet wieder." },
     { t: "Man bekommt eine Super-Sehkraft im Dunkeln.", fb: "Vitamin A braucht das Auge zwar, aber mehr Karotten machen keine Super-Augen." },
-    { t: "Die Muskeln werden besonders stark.", fb: "Für Muskeln braucht der Körper vor allem Proteine, Karotten liefern davon wenig." }
+    { t: "Die Muskeln werden besonders stark.", fb: "Für Muskeln braucht der Körper vor allem Proteine, Karotten liefern davon wenig." },
+    { t: "Die Haut kann sich leicht orange färben.", ok: 1, fb: "Genau! Zu viel Beta-Carotin lagert sich in der Haut ab, vor allem an Handflächen und Fußsohlen. Das ist harmlos und verschwindet wieder." }
   ]);
 
   /* ==================================================== 2 Hauptbestandteile */
+  function IMG(k) { return '<img src="lp10-img/station-' + k + '.svg" alt="">'; }
   var PRODUCTS2 = [
-    { k: "hafer", n: "Haferflocken", em: "🌾", top: 3, chk: ["kh", 45, 75] },
-    { k: "linsen", n: "Linsen", em: "🫘", top: 3, chk: ["eiw", 15, 32] },
-    { k: "thun", n: "Thunfisch in Olivenöl", em: "🐟", top: 2, chk: ["eiw", 15, 35] },
-    { k: "waffel", n: "Kichererbsenwaffeln", em: "🍘", top: 3, chk: ["kh", 50, 85] },
-    { k: "oel", n: "Olivenöl", em: "🫒", top: 1, chk: ["fett", 85, 100] }
+    { k: "hafer", n: "Haferflocken", em: IMG("hafer"), top: 3, chk: ["kh", 45, 75] },
+    { k: "linsen", n: "Linsen", em: IMG("linsen"), top: 3, chk: ["eiw", 15, 32] },
+    { k: "thun", n: "Thunfisch in Olivenöl", em: IMG("thun"), top: 2, chk: ["eiw", 15, 35] },
+    { k: "waffel", n: "Kichererbsen\u00adwaffeln", em: IMG("waffel"), top: 3, chk: ["kh", 50, 85] },
+    { k: "oel", n: "Olivenöl", em: IMG("oel"), top: 1, chk: ["fett", 85, 100] }
   ];
   var FIELDS = [["fett", "Fett"], ["kh", "Kohlenhydrate"], ["zucker", "davon Zucker"], ["ball", "Ballaststoffe"], ["eiw", "Eiweiß (Proteine)"], ["salz", "Salz"]];
   var PARTS = [["fett", "Fett", "#e8b931"], ["kh", "Kohlenhydrate", "#e07a1f"], ["ball", "Ballaststoffe", "#2e7d4f"], ["eiw", "Eiweiß", "#b3262e"], ["salz", "Salz", "#8a8f99"]];
@@ -1067,10 +1083,10 @@ body { background-image:
 
   /* ==================================================== 3 Yuka */
   var YUKA = [
-    { k: "hafer", n: "Haferflocken", em: "🌾" }, { k: "linsen", n: "Linsen", em: "🫘" },
-    { k: "waffel", n: "Kichererbsenwaffeln", em: "🍘" }, { k: "thun", n: "Thunfisch in Olivenöl", em: "🐟" },
-    { k: "oel", n: "Olivenöl", em: "🫒" }, { k: "toast", n: "Toast", em: "🍞" },
-    { k: "schoko", n: "Bio-Schokocreme Nuss-Nougat", em: "🍫" }, { k: "nutella", n: "Nutella Plant-Based", em: "🌱" }
+    { k: "hafer", n: "Haferflocken", em: IMG("hafer") }, { k: "linsen", n: "Linsen", em: IMG("linsen") },
+    { k: "waffel", n: "Kichererbsen\u00adwaffeln", em: IMG("waffel") }, { k: "thun", n: "Thunfisch in Olivenöl", em: IMG("thun") },
+    { k: "oel", n: "Olivenöl", em: IMG("oel") }, { k: "toast", n: "Toast", em: IMG("toast") },
+    { k: "schoko", n: "Bio-Schokocreme Nuss-Nougat", em: IMG("schoko") }, { k: "nutella", n: "Nutella Plant-Based", em: IMG("nutella") }
   ];
   function ycol(s) { return s < 25 ? ["#d64541", "schlecht"] : s < 50 ? ["#ef8c2f", "mäßig"] : s < 75 ? ["#8cc152", "gut"] : ["#2e9b55", "ausgezeichnet"]; }
   function renderYtab() {
@@ -1133,16 +1149,16 @@ body { background-image:
       { l: "N", t: "Die Linsen haben die beste Nährwert-Stufe von A bis E." }] }
   ]);
   laurelMC("3", [
-    { t: "Beide bestehen zum größten Teil aus Zucker und Fett. Bio oder pflanzlich ändert an diesen Nährwerten wenig.", ok: 1, fb: "Genau! Bio bringt höchstens 10 Punkte. Mit Nutri-Score D oder E ist bei 49 Punkten Schluss." },
     { t: "Beide sind in Gläsern verpackt. Glas zieht bei Yuka immer viele Punkte ab.", fb: "Die Verpackung spielt für die Lebensmittelnote keine Rolle." },
+    { t: "Beide bestehen zum größten Teil aus Zucker und Fett. Bio oder pflanzlich ändert an diesen Nährwerten wenig.", ok: 1, fb: "Genau! Bio bringt höchstens 10 Punkte. Mit Nutri-Score D oder E ist bei 49 Punkten Schluss." },
     { t: "Beide sind zu teuer. Teure Produkte bekommen bei Yuka weniger Punkte.", fb: "Der Preis fließt nicht in die Yuka-Note ein." }
   ]);
 
   /* ==================================================== 4 Frühstück */
   judgedMC("q4taste", "Was zeigt der Geschmack „bitter“ an?", [
-    { t: "Er kann vor giftigen Stoffen warnen.", ok: 1, fb: "Richtig! Viele giftige Pflanzenstoffe schmecken bitter. Deshalb mögen kleine Kinder Bitteres oft nicht." },
     { t: "Er zeigt viel Energie durch Zucker an.", fb: "Das ist der Geschmack süß." },
-    { t: "Er zeigt wichtige Mineralstoffe an.", fb: "Das ist der Geschmack salzig." }
+    { t: "Er zeigt wichtige Mineralstoffe an.", fb: "Das ist der Geschmack salzig." },
+    { t: "Er kann vor giftigen Stoffen warnen.", ok: 1, fb: "Richtig! Viele giftige Pflanzenstoffe schmecken bitter. Deshalb mögen kleine Kinder Bitteres oft nicht." }
   ]);
   var SAFE4 = [
     { em: "🧼", t: "Vorher Hände waschen", ok: 1 },
@@ -1156,8 +1172,8 @@ body { background-image:
   var FAV = [
     { em: "🍫", t: "Toast mit Nutella Plant-Based", y: ["toast", "nutella"] },
     { em: "🍫", t: "Toast mit Bio-Schokocreme", y: ["toast", "schoko"] },
-    { em: "🫒", t: "Kichererbsenwaffel mit Olivenöl und Salz", y: ["waffel", "oel"] },
-    { em: "🐟", t: "Kichererbsenwaffel mit Thunfisch", y: ["waffel", "thun"] },
+    { em: "🫒", t: "Kichererbsen\u00adwaffel mit Olivenöl und Salz", y: ["waffel", "oel"] },
+    { em: "🐟", t: "Kichererbsen\u00adwaffel mit Thunfisch", y: ["waffel", "thun"] },
     { em: "🐟", t: "Toast mit Thunfisch", y: ["toast", "thun"] },
     { em: "🌾", t: "Haferflocken pur", y: ["hafer"] }];
   var fav4sel = multiTiles("fav4", FAV);
@@ -1167,8 +1183,8 @@ body { background-image:
     f.forEach(function (i) { fav4sel[i] = true; var b = $("fav4").querySelector('[data-i="' + i + '"]'); if (b) b.classList.add("sel"); });
     var y = S.vals.yuka || {}, parts = [];
     f.forEach(function (i) { FAV[i].y.forEach(function (k) { if (typeof y[k] === "number" && parts.indexOf(k) < 0) parts.push(k); }); });
-    chk("fav4fb", "ok", "Gespeichert: " + f.map(function (i) { return FAV[i].t; }).join(" · ") +
-      (parts.length ? "<br>Yuka-Werte der Zutaten: " + parts.map(function (k) { return yName(k) + " " + y[k]; }).join(" · ") + ". Passt euer Geschmack zu den Punkten? Schreibt es ins Journal." : ""));
+    chk("fav4fb", "ok", "Gespeichert: " + f.map(function (i) { return FAV[i].t.replace(/\u00ad/g, ""); }).join(" · ") +
+      (parts.length ? "<br>Yuka-Werte der Zutaten: " + parts.map(function (k) { return yName(k).replace(/\u00ad/g, "") + " " + y[k]; }).join(" · ") + ". Passt euer Geschmack zu den Punkten? Schreibt es ins Journal." : ""));
   }
   $("fav4save").addEventListener("click", function () {
     var f = FAV.map(function (_, i) { return i; }).filter(function (i) { return fav4sel[i]; });
@@ -1176,18 +1192,18 @@ body { background-image:
     S.vals.fav = f; save(); renderFavInfo();
   });
   laurelMC("4", [
-    { t: "Viele Aromen riechen wir mit der Nase. Ist sie zu, bleiben nur süß, sauer, salzig, bitter und umami.", ok: 1, fb: "Genau! Ein großer Teil des „Geschmacks“ ist eigentlich Geruch." },
     { t: "Die Zunge wird kalt, wenn die Nase zu ist. Kalte Zungen schmecken weniger.", fb: "Die Zunge bleibt gleich warm. Es fehlt der Geruch." },
+    { t: "Viele Aromen riechen wir mit der Nase. Ist sie zu, bleiben nur süß, sauer, salzig, bitter und umami.", ok: 1, fb: "Genau! Ein großer Teil des „Geschmacks“ ist eigentlich Geruch." },
     { t: "Ohne Luft durch die Nase schluckt man schneller. Das Essen bleibt zu kurz im Mund.", fb: "Das ist nicht der Grund. Es fehlen die Aromen, die wir riechen." }
   ]);
 
   /* ==================================================== 5 Getränke */
   var BAD5 = [
     { em: "🍬", t: "hoher Zuckergehalt", ok: 1 }, { em: "💧", t: "hoher Wasseranteil" },
-    { em: "🧪", t: "einige künstliche Süßstoffe in Übermaßen", ok: 1 }, { em: "⚗️", t: "Phosphate als Zusatzstoffe", ok: 1 },
-    { em: "🍋", t: "säurehaltige Inhaltsstoffe (z. B. Zitronensäure)", ok: 1 }, { em: "🫧", t: "aufsteigendes Kohlenstoffdioxidgas" }];
+    { em: "🧪", t: "einige künstliche Süß\u00adstoffe in Übermaßen", ok: 1 }, { em: "⚗️", t: "Phosphate als Zusatzstoffe", ok: 1 },
+    { em: "🫧", t: "aufsteigendes Kohlen\u00adstoff\u00addioxid\u00adgas" }];
   var bad5sel = multiTiles("bad5", BAD5);
-  $("bad5check").addEventListener("click", function () { checkTiles("bad5", BAD5, bad5sel, "bad5fb", "bad5", "Richtig! Wasser braucht der Körper, und das Kohlenstoffdioxid entweicht einfach. Zucker, Säuren, manche Süßstoffe und Phosphate sind bei großen Mengen bedenklich."); });
+  $("bad5check").addEventListener("click", function () { checkTiles("bad5", BAD5, bad5sel, "bad5fb", "bad5", "Richtig! Wasser braucht der Körper, und das Kohlenstoffdioxid entweicht einfach. Zucker, manche Süßstoffe und Phosphate sind bei großen Mengen bedenklich."); });
   var ORD5 = [{ em: "🥤", t: "Cola" }, { em: "🍋", t: "Mineralwasser mit Zitronenscheibe" }, { em: "🍏", t: "gut verdünnte Apfelschorle" }];
   var ord5 = { order: [] }, drawO5 = orderTiles("ord5", ORD5, ord5);
   $("ord5reset").addEventListener("click", function () { ord5.order = []; drawO5(); $("ord5fb").className = "check"; });
@@ -1355,9 +1371,9 @@ body { background-image:
   /* ---- Fun Facts (Schnellläufer:innen, zählen nicht) */
   (function () {
     var F = [
-      { q: "Welches Getränk wurde 1886 von einem Apotheker als Medizin erfunden?", o: [{ t: "Cola", ok: 1, fb: "Richtig! Der Apotheker John Pemberton verkaufte Cola zuerst als Mittel gegen Kopfschmerzen und Müdigkeit." }, { t: "Apfelschorle", fb: "Leider nicht. Es war die Cola." }, { t: "Kakao", fb: "Leider nicht. Es war die Cola." }] },
-      { q: "Was passiert, wenn man eine reife Banane mit UV-Licht beleuchtet?", o: [{ t: "Sie leuchtet leicht blau.", ok: 1, fb: "Richtig! Beim Reifen entstehen in der Schale Stoffe, die im UV-Licht blau leuchten." }, { t: "Sie schrumpft sofort ein.", fb: "Leider nicht. Sie leuchtet leicht blau." }, { t: "Sie wird grün wie früher.", fb: "Leider nicht. Sie leuchtet leicht blau." }] },
-      { q: "Was ist besonders an getrockneten Sojabohnen?", o: [{ t: "Sie enthalten mehr Protein als viele Fleischsorten.", ok: 1, fb: "Richtig! Etwa 35 g Eiweiß in 100 g, Rindfleisch hat etwa 20 g." }, { t: "Sie wachsen nur bei Vollmond.", fb: "Leider nicht. Sie enthalten sehr viel Eiweiß." }, { t: "Sie sind von Natur aus rosa.", fb: "Leider nicht. Sie enthalten sehr viel Eiweiß." }] }
+      { q: "Welches Getränk wurde 1886 von einem Apotheker als Medizin erfunden?", o: [{ t: "Apfelschorle", fb: "Leider nicht. Es war die Cola." }, { t: "Kakao", fb: "Leider nicht. Es war die Cola." }, { t: "Cola", ok: 1, fb: "Richtig! Der Apotheker John Pemberton verkaufte Cola zuerst als Mittel gegen Kopfschmerzen und Müdigkeit." }] },
+      { q: "Was passiert, wenn man eine reife Banane mit UV-Licht beleuchtet?", o: [{ t: "Sie schrumpft sofort ein.", fb: "Leider nicht. Sie leuchtet leicht blau." }, { t: "Sie leuchtet leicht blau.", ok: 1, fb: "Richtig! Beim Reifen entstehen in der Schale Stoffe, die im UV-Licht blau leuchten." }, { t: "Sie wird grün wie früher.", fb: "Leider nicht. Sie leuchtet leicht blau." }] },
+      { q: "Was ist besonders an getrockneten Sojabohnen?", o: [{ t: "Sie wachsen nur bei Vollmond.", fb: "Leider nicht. Sie enthalten sehr viel Eiweiß." }, { t: "Sie sind von Natur aus rosa.", fb: "Leider nicht. Sie enthalten sehr viel Eiweiß." }, { t: "Sie enthalten mehr Protein als viele Fleischsorten.", ok: 1, fb: "Richtig! Etwa 35 g Eiweiß in 100 g, Rindfleisch hat etwa 20 g." }] }
     ];
     var h = ""; F.forEach(function (_, i) { h += '<div class="q" id="fun' + i + '"></div>'; }); $("fun").innerHTML = h;
     F.forEach(function (f, i) { judgedMC("fun" + i, f.q, f.o); });
@@ -1545,9 +1561,9 @@ body { background-image:
   function certTeam() { var d = S.vals.lq; return d && d.team && d.team.length ? d.team.slice() : S.names.filter(function (x) { return x; }); }
   function aufzDe(l) { return l.length < 2 ? (l[0] || "Unser Team") : l.slice(0, -1).join(", ") + " und " + l[l.length - 1]; }
   var LEAF = P2D("M0 -2.1 C1.6 -1 1.6 1 0 2.1 C-1.6 1 -1.6 -1 0 -2.1 Z");
-  function labText() { var l = S.vals.lab2; if (!l) return "–"; var p = prodOf(l.k); return p.n + ": " + (S.vals.top2 || []).join(", "); }
-  function yukaBest() { var y = S.vals.yuka || {}, l = yList().slice().sort(function (a, b) { return y[b.k] - y[a.k]; }); return l.length ? l[0].n + " · " + y[l[0].k] + " von 100" : "–"; }
-  function favText() { var f = S.vals.fav; return f && f.length ? f.map(function (i) { return FAV[i].t; }).join(" · ") : "–"; }
+  function labText() { var l = S.vals.lab2; if (!l) return "–"; var p = prodOf(l.k); return p.n.replace(/\u00ad/g, "") + ": " + (S.vals.top2 || []).join(", "); }
+  function yukaBest() { var y = S.vals.yuka || {}, l = yList().slice().sort(function (a, b) { return y[b.k] - y[a.k]; }); return l.length ? l[0].n.replace(/\u00ad/g, "") + " · " + y[l[0].k] + " von 100" : "–"; }
+  function favText() { var f = S.vals.fav; return f && f.length ? f.map(function (i) { return FAV[i].t.replace(/\u00ad/g, ""); }).join(" · ") : "–"; }
   function drawCert(cv) {
     var c = cv.getContext("2d"), u = cv.width / 297, team = certTeam(), d = S.vals.lq || {}, nl = nLaurel();
     var GRUEN = "#2e7d4f", ORA = "#e07a1f", ZART = "#f3dcc0", TINTE = "#2f2219", TW = "#6a5444";
@@ -1559,12 +1575,12 @@ body { background-image:
     rr(10, 10, 277, 190, 5); c.strokeStyle = GRUEN; c.lineWidth = 0.56; c.stroke();
     rr(11.8, 11.8, 273.4, 186.4, 3.5); c.strokeStyle = ORA; c.lineWidth = 0.22; c.stroke();
     // Toast, Karotte, Glas
-    rr(132, 19, 13, 14, 3); c.fillStyle = "#fdf0d8"; c.fill(); c.strokeStyle = "#a9560d"; c.lineWidth = 0.5; c.stroke();
-    c.save(); c.translate(150, 31); c.rotate(-0.7);
+    rr(124, 19, 13, 14, 3); c.fillStyle = "#fdf0d8"; c.fill(); c.strokeStyle = "#a9560d"; c.lineWidth = 0.5; c.stroke();
+    c.save(); c.translate(145, 33.5); c.rotate(-0.95);
     c.beginPath(); c.moveTo(0, 0); c.lineTo(13, -2.6); c.lineTo(13, 2.6); c.closePath(); c.fillStyle = "#fde6c9"; c.fill(); c.strokeStyle = ORA; c.lineWidth = 0.5; c.stroke();
     c.beginPath(); c.moveTo(13.5, -1.4); c.lineTo(17, -3.6); c.moveTo(13.5, 0); c.lineTo(17.8, 0); c.moveTo(13.5, 1.4); c.lineTo(17, 3.6); c.strokeStyle = GRUEN; c.stroke();
     c.restore();
-    c.beginPath(); c.moveTo(160, 19); c.lineTo(161.5, 33); c.lineTo(167.5, 33); c.lineTo(169, 19); c.closePath(); c.fillStyle = "#eaf6fe"; c.fill(); c.strokeStyle = TINTE; c.lineWidth = 0.45; c.stroke();
+    c.beginPath(); c.moveTo(164, 19); c.lineTo(165.5, 33); c.lineTo(171.5, 33); c.lineTo(173, 19); c.closePath(); c.fillStyle = "#eaf6fe"; c.fill(); c.strokeStyle = TINTE; c.lineWidth = 0.45; c.stroke();
     c.save(); c.letterSpacing = "1px"; T("LEBENSMITTELZERTIFIKAT", 148.5, 44, 3.5, TW, MONO, "center", "bold"); c.restore();
     T("Lebensmittel-Detektiv:innen", 148.5, 56, 10.5, GRUEN, SANS, "center", "bold");
     var wer = aufzDe(team), fs = 9; c.font = "bold " + fs + "px " + SANS;

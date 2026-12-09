@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="30" y="16" width="60" height="16" rx="4" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<path d="M32 32 L88 32 Q96 40 96 52 L96 98 Q96 106 88 106 L32 106 Q24 106 24 98 L24 52 Q24 40 32 32 Z" fill="#5a3218" stroke="#333" stroke-width="2.5"/>
+<rect x="24" y="52" width="72" height="38" fill="#f3e6d3"/>
+<text x="60" y="68" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.5" fill="#5a3218">NUSS-</text>
+<text x="60" y="81" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="8" fill="#5a3218">NOUGAT</text><circle cx="34" cy="44" r="7" fill="#8cc152"/><text x="34" y="46.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="6" fill="#fff">Bio</text></svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M30 14 L90 14 L96 106 Q60 112 24 106 Z" fill="#f4e7b5" stroke="#6b4a1e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M27 74 L93 74 L96 106 Q60 112 24 106 Z" fill="#7d1f2f"/>
+<path d="M30 14 L90 14 L90 22 L30 22 Z" fill="#e8d79a" stroke="#6b4a1e" stroke-width="2"/>
+<circle cx="60" cy="33" r="6" fill="#2e7d4f"/><path d="M56 33 L60 28 L64 33" stroke="#fff" stroke-width="1.6" fill="none"/>
+<text x="60" y="52" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#5a3a14">Hafer</text>
+<text x="60" y="66" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#5a3a14">flocken</text>
+<ellipse cx="44" cy="88" rx="4" ry="2.4" fill="#f4e7b5"/><ellipse cx="56" cy="92" rx="4" ry="2.4" fill="#f4e7b5"/><ellipse cx="70" cy="87" rx="4" ry="2.4" fill="#f4e7b5"/><ellipse cx="80" cy="94" rx="4" ry="2.4" fill="#f4e7b5"/></svg>

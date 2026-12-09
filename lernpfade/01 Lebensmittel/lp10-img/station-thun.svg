@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M16 46 L60 30 L104 46 L104 86 L60 102 L16 86 Z" fill="#c8814a" stroke="#7a4a22" stroke-width="3" stroke-linejoin="round"/>
+<path d="M16 46 L60 30 L104 46 L60 62 Z" fill="#e0a46e" stroke="#7a4a22" stroke-width="2" stroke-linejoin="round"/>
+<path d="M30 46 L60 36 L90 46 L60 56 Z" fill="#fff"/>
+<ellipse cx="60" cy="47" rx="17" ry="6.5" fill="#f1b6a3" stroke="#c97d68" stroke-width="1.5"/>
+<path d="M50 47 Q60 43 70 47" stroke="#c97d68" stroke-width="1.2" fill="none"/>
+<text x="38" y="80" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="7" fill="#fff" transform="rotate(20 38 80)">THUNFISCH</text>
+<circle cx="86" cy="72" r="6" fill="#2f6fb3"/><path d="M83 72 Q86 68 89 72 Q86 76 83 72" fill="#fff"/></svg>
