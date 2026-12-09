@@ -467,6 +467,36 @@ CSS_LP07 = """
 @media (max-width: 600px) { .df-card { flex-direction: column; } }
 """
 
+SEC_LP10_GAME = (
+    '<section class="lp-sec"><div class="nm-card">'
+    '<div class="nm-ico" aria-hidden="true">🥕</div>'
+    '<div><h2 class="nm-h">Lernpfad: Nahrungsmittelrallye im Frühstückslabor</h2>'
+    '<p>Frieda Fenchel, Lebensmittelchemikerin, braucht Lebensmittel-Detektive. Lest Nährwerttabellen auf echten Packungen, prüft Lebensmittel mit der <b>Yuka-App</b>, '
+    'probiert ein Frühstück und testet Getränke. Fünf Prüfstempel, dann das Lebensmittelquiz und am Ende euer <b>Lebensmittelzertifikat</b>.</p>'
+    '<a class="nm-btn" href="lp10-nahrungsmittelrallye.html">🥕 Frühstückslabor öffnen</a></div>'
+    '</div></section>')
+
+SEC_LP10_LIVE = (
+    '<section class="lp-sec"><div class="nm-card nm-live">'
+    '<div class="nm-ico" aria-hidden="true">📡</div>'
+    '<div><h2 class="nm-h">Live-Abfrage mit Abstimmkarten</h2>'
+    '<p>Zum Einstieg und zur Sicherung beantwortet ihr vorne am Beamer 12 Aufgaben mit euren <b>Abstimmkarten</b>: erst die nummerierten Teile selbst lösen, dann den Buchstaben nach oben halten. '
+    'Alle Aufgaben stehen unten zum Nachholen.</p>'
+    '<a class="nm-btn" href="lp10-live-abfrage.html">📡 Live-Abfrage öffnen (Beamer)</a></div>'
+    '</div></section>')
+
+CSS_LP10 = """
+.nm-card { display: flex; gap: 1.1rem; align-items: flex-start; background: linear-gradient(180deg, #fff8ef 0%, #fde6c9 100%); border: 2px solid #f3b77a; border-radius: 18px; padding: 1.1rem 1.2rem; }
+.nm-card.nm-live { background: linear-gradient(180deg, #f0f8ff 0%, #e2f0fd 100%); border-color: #9cc9f0; }
+.nm-ico { font-size: 2.6rem; line-height: 1; }
+.nm-h { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; margin: 0 0 0.4rem; }
+.nm-card p { margin: 0 0 0.8rem; }
+.nm-btn { display: inline-block; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.05rem; text-decoration: none; background: #e07a1f; color: #fff; padding: 0.65rem 1.15rem; border-radius: 14px; box-shadow: 0 4px 0 #a9560d; }
+.nm-live .nm-btn { background: #2f8fe0; box-shadow: 0 4px 0 #1f6fb8; }
+.nm-btn:active { transform: translateY(2px); }
+@media (max-width: 600px) { .nm-card { flex-direction: column; } }
+"""
+
 # ---------------------------------------------------------------- Kursinhalt
 # Jedes LP: no, sjw, title, goal, tasks[], tools[keys], fast, tags[], solution[], kind, quiz(optional), vorwissen(optional)
 UNITS = [
@@ -964,34 +994,91 @@ UNITS = [
       key="#ff8a3d", key2="#d96a1f", tint="rgba(255,138,61,0.10)",
       lps=[
         dict(no=10, sjw=11, kind="lernpfad", title="Nahrungsmittelrallye",
-             goal="Du lernst die drei Hauptnährstoffe (Fette, Proteine, Kohlenhydrate) und die Mikronährstoffe (Vitamine, Mineralstoffe) kennen und ordnest sie echten Lebensmitteln zu.",
-             tasks=["Ordne an Stationen verschiedene Lebensmittel den Hauptnährstoffen zu, die in ihnen überwiegen.",
-                    "Unterscheide Makronährstoffe (Fette, Proteine, Kohlenhydrate) von Mikronährstoffen (z. B. Vitamin C, Kalium, Calcium).",
-                    "Vergleiche drei Erfrischungsgetränke und bewerte sie nach gesundheitlichen Gesichtspunkten (Zucker, Säure, Zusatzstoffe)."],
-             tools=[], fast="Erstelle eine Woche-Speiseplan-Idee, die alle drei Hauptnährstoffe ausgewogen berücksichtigt.",
-             tags=["Ernährung"],
+             goal="Du unterscheidest Makronährstoffe, Mikronährstoffe und Ballaststoffe, liest Nährwerttabellen auf echten Packungen, prüfst Lebensmittel mit der Yuka-App und begründest, was ein Frühstück gesund und lecker macht.",
+             tasks=["Öffnet das Frühstückslabor (Knopf oben) und spielt zu zweit oder zu dritt. Auf einem zweiten iPad öffnet ihr die Yuka-App.",
+                    "Prüfstempel 1: Lest Friedas Steckbrief und unterscheidet Makronährstoffe, Mikronährstoffe und Ballaststoffe.",
+                    "Prüfstempel 2: Holt eine Packung vom Lebensmitteltisch, tragt die Nährwerte pro 100 g ein und bestimmt die Hauptbestandteile.",
+                    "Prüfstempel 3: Scannt die Lebensmittel mit Yuka, sortiert eure Punkte und erklärt, wie die App bewertet (60 % Nährwerte, 30 % Zusatzstoffe, 10 % Bio).",
+                    "Prüfstempel 4: Probiert am Frühstücksbuffet (Hygieneregeln beachten) und notiert eure Favoriten mit Geschmacksrichtung.",
+                    "Prüfstempel 5: Bewertet drei Erfrischungsgetränke und probiert sie in der richtigen Reihenfolge.",
+                    "Abschluss: Beantwortet im Team das Lebensmittelquiz (11 Fragen, 8 Minuten). Danach sendet ihr euer Lebensmittelzertifikat per AirDrop.",
+                    "Füllt parallel euer Lebensmitteljournal aus. Zum Schluss beantwortet ihr die Live-Abfrage mit euren Abstimmkarten."],
+             tools=[],
+             fast="Lorbeer-Aufgaben im Spiel: Karotten und Beta-Carotin, Energie aus den eigenen Packungswerten berechnen, warum Bio-Schokocreme trotzdem schwach abschneidet, Nase zuhalten beim Probieren, Würfelzucker in einer Cola-Dose. Danach: Fun Facts und das Pocket Quiz „Verrückte Natur“.",
+             tags=["Ernährung", "Nährwerte", "Medienkompetenz"],
+             extra_css=CSS_LP10,
+             pre_sections=[SEC_LP10_GAME, SEC_LP10_LIVE],
              quiz=[
-               dict(q="Welcher Begriff gehört NICHT zu den Makronährstoffen (Hauptnährstoffen)?", done="Richtig — Ballaststoffe zählen nicht zu den klassischen Makronährstoffen.",
-                    opts=[("Ballaststoffe", True, None), ("Fette", False, "Fette sind einer der drei Hauptnährstoffe."), ("Eiweiße/Proteine", False, "Proteine sind einer der drei Hauptnährstoffe."), ("Kohlenhydrate/Zucker", False, "Kohlenhydrate sind einer der drei Hauptnährstoffe.")]),
-               dict(q="Welcher Begriff gehört NICHT zu den Spurennährstoffen (Mikronährstoffen)?", done="Richtig — Proteine sind ein Makronährstoff.",
-                    opts=[("Proteine", True, None), ("Vitamin C", False, "Vitamin C ist ein klassischer Mikronährstoff."), ("Kalium", False, "Kalium ist ein Mineralstoff (Mikronährstoff)."), ("Calcium", False, "Calcium ist ein Mineralstoff (Mikronährstoff).")]),
-               dict(q="Nenne den am meisten enthaltenen Nährstoff in Kürbiskernöl.", done="Richtig — Fette.",
-                    opts=[("Fette", True, None), ("Proteine", False, "Öle bestehen überwiegend aus Fett, nicht aus Eiweiß."), ("Kohlenhydrate", False, "Öle enthalten praktisch keine Kohlenhydrate."), ("Ballaststoffe", False, "Ballaststoffe stecken in Pflanzenfasern, nicht in Öl.")]),
-               dict(q="Haferflocken und Linsen — welcher Nährstoff ist darin NICHT besonders stark vertreten?", done="Richtig — Fette sind hier eher gering vertreten.",
-                    opts=[("Fette", True, None), ("Kohlenhydrate", False, "Beide sind reich an Kohlenhydraten."), ("Ballaststoffe", False, "Beide sind sehr ballaststoffreich."), ("Proteine", False, "Beide liefern auch nennenswert Eiweiß.")]),
-               dict(q="In Öl eingelegter Thunfisch — welcher Nährstoff ist darin NICHT besonders stark vertreten?", done="Richtig — Kohlenhydrate stecken kaum in Fisch und Öl.",
-                    opts=[("Kohlenhydrate", True, None), ("Fette", False, "Durch das Öl ist reichlich Fett enthalten."), ("Proteine", False, "Fisch liefert viel Eiweiß.")]),
-               dict(q="Welche Aussage über Nährstoffe und Kalorien ist richtig?", done="Richtig — beide liefern etwa 4 kcal pro Gramm.",
-                    opts=[("Kohlenhydrate und Proteine liefern pro Gramm etwa gleich viele Kalorien.", True, None),
-                          ("Proteine sind hauptsächlich in Pflanzenölen enthalten.", False, "Pflanzenöle bestehen fast nur aus Fett."),
-                          ("Fette liefern genauso viele Kalorien pro Gramm wie Kohlenhydrate.", False, "Fett liefert mit ca. 9 kcal/g mehr als doppelt so viel wie Kohlenhydrate."),
-                          ("Ballaststoffe enthalten viele Kalorien.", False, "Ballaststoffe liefern kaum verwertbare Kalorien.")]),
-               dict(q="Was ist ein gesundheitlich bedenklicher Aspekt vieler Erfrischungsgetränke?", done="Richtig — säurehaltige Inhaltsstoffe greifen den Zahnschmelz an.",
-                    opts=[("säurehaltige Inhaltsstoffe (z. B. Zitronensäure)", True, None), ("aufsteigendes Kohlenstoffdioxidgas", False, "Die Kohlensäure-Bläschen selbst sind kaum bedenklich."), ("hoher Wasseranteil", False, "Ein hoher Wasseranteil ist eher positiv zu bewerten.")]),
+               dict(q="Welche drei Stoffe sind Makronährstoffe?", done="Richtig, sie liefern Energie und werden in großen Mengen gebraucht.",
+                    opts=[("Vitamine, Mineralstoffe und Fette", False, "Vitamine und Mineralstoffe sind Mikronährstoffe."),
+                          ("Kohlenhydrate, Proteine und Fette", True, None),
+                          ("Kohlenhydrate, Vitamine und Kalium", False, "Vitamine und Kalium liefern keine Energie.")]),
+               dict(q="Wie viel Energie liefert 1 g Fett ungefähr?", done="Richtig, etwa 9 kcal, mehr als doppelt so viel wie Kohlenhydrate oder Eiweiß.",
+                    opts=[("etwa 4 kcal", False, "4 kcal liefern Kohlenhydrate und Proteine."), ("etwa 2 kcal", False, "So wenig liefern Ballaststoffe."),
+                          ("etwa 9 kcal", True, None)]),
+               dict(q="Was stimmt über Ballaststoffe?", done="Richtig, sie sind unverdaulich, halten die Verdauung in Schwung und machen satt.",
+                    opts=[("Sie liefern kaum Energie und halten die Verdauung in Schwung.", True, None),
+                          ("Sie liefern viel Energie und bauen vor allem Muskeln auf.", False, "Muskeln baut der Körper aus Proteinen auf."),
+                          ("Sie liefern kaum Energie und dienen als Energiespeicher.", False, "Energiespeicher sind die Fette.")]),
+               dict(q="In der Nährwerttabelle steht „davon Zucker“. Was bedeutet das?", done="Richtig, Zucker ist ein Teil der Kohlenhydrate.",
+                    opts=[("Zucker ist ein eigener vierter Hauptnährstoff.", False, "Zucker gehört zu den Kohlenhydraten."),
+                          ("Zucker ist ein Teil der Fette in der Packung.", False, "Schaut, unter welcher Zeile „davon Zucker“ steht."),
+                          ("Zucker ist ein Teil der Kohlenhydrate.", True, None)]),
+               dict(q="Ein Produkt hat Nutri-Score E. Wie viele Yuka-Punkte kann es höchstens bekommen?", done="Richtig, bei Nutri-Score D oder E ist bei 49 Punkten Schluss.",
+                    opts=[("höchstens 49 Punkte", True, None), ("höchstens 74 Punkte", False, "Das wäre noch „gut“."), ("höchstens 24 Punkte", False, "So streng ist Yuka nicht.")]),
+               dict(q="Warum schmecken Speisen bei Schnupfen fade?", done="Richtig, viele Aromen nehmen wir über die Nase wahr.",
+                    opts=[("Die Zunge erkennt bei Schnupfen kein Salz mehr.", False, "Die Zunge schmeckt weiter süß, sauer, salzig, bitter, umami."),
+                          ("Viele Aromen nehmen wir über die Nase wahr.", True, None),
+                          ("Bei Schnupfen werden alle Speisen etwas kälter.", False, "Die Temperatur ändert sich nicht.")]),
              ],
-             solution=["Makronährstoffe: Fette, Proteine, Kohlenhydrate — liefern Energie (Kalorien).",
-                       "Mikronährstoffe: Vitamine, Mineralstoffe — liefern kaum Energie, sind aber lebensnotwendig.",
-                       "Fett liefert ca. 9 kcal/g, Kohlenhydrate und Proteine je ca. 4 kcal/g."]),
+             catchup_title="Live-Abfrage: die Plickers-Aufgaben zum Nachholen",
+             catchup_intro="Diese Aufgaben habt ihr in der Stunde mit euren Abstimmkarten beantwortet (Q1 bis Q3 zum Einstieg, Q4 bis Q12 zur Sicherung). Löst erst selbst, dann tippt die passende Antwort an.",
+             catchup=[
+               dict(q="Q1 · Welche Stoffe sind Makronährstoffe? Kohlenhydrate, Vitamin C, Proteine, Calcium, Fette, Kalium", done="Richtig: Kohlenhydrate, Proteine und Fette.",
+                    opts=[("Kohlenhydrate, Proteine, Calcium", False, "Calcium ist ein Mineralstoff."), ("Kohlenhydrate, Proteine, Fette", True, None),
+                          ("Kohlenhydrate, Vitamin C, Fette", False, "Vitamin C liefert keine Energie."), ("Kohlenhydrate, Proteine, Fette, Kalium", False, "Kalium ist ein Mikronährstoff.")]),
+               dict(q="Q2 · Vorhersage: Was steckt in 100 g trockenen Linsen am meisten?", done="Richtig: Kohlenhydrate (etwa 50 g), Eiweiß nur etwa 24 g.",
+                    opts=[("Fett", False, "Linsen enthalten kaum Fett."), ("Eiweiß", False, "Viel, aber nicht am meisten."), ("Kohlenhydrate", True, None), ("Wasser", False, "Trockene Linsen enthalten kaum Wasser.")]),
+               dict(q="Q3 · Welche Farbe zeigt Yuka bei welcher Punktzahl?", done="Richtig: rot 0–24, orange 25–49, hellgrün 50–74, dunkelgrün 75–100.",
+                    opts=[("rot 0–24 · orange 25–49 · hellgrün 50–74 · dunkelgrün 75–100", True, None),
+                          ("rot 0–24 · orange 50–74 · hellgrün 25–49 · dunkelgrün 75–100", False, "Orange liegt unter Grün."),
+                          ("rot 25–49 · orange 0–24 · hellgrün 50–74 · dunkelgrün 75–100", False, "Rot ist die schlechteste Farbe."),
+                          ("rot 0–24 · orange 25–49 · hellgrün 75–100 · dunkelgrün 50–74", False, "Dunkelgrün ist die beste Farbe.")]),
+               dict(q="Q4 · Wie viel Energie liefert je 1 g Fett, Kohlenhydrate und Eiweiß?", done="Richtig: 9 kcal, 4 kcal, 4 kcal.",
+                    opts=[("4 kcal · 9 kcal · 4 kcal", False, "Fett liefert am meisten."), ("9 kcal · 4 kcal · 9 kcal", False, "Eiweiß liefert so viel wie Kohlenhydrate."),
+                          ("9 kcal · 2 kcal · 4 kcal", False, "2 kcal liefern Ballaststoffe."), ("9 kcal · 4 kcal · 4 kcal", True, None)]),
+               dict(q="Q5 · Haferflocken pro 100 g: Fett 7,0 g · Kohlenhydrate 58,7 g · davon Zucker 0,7 g · Ballaststoffe 10 g · Eiweiß 13,5 g. Die drei größten Bestandteile, vom größten zum kleinsten?", done="Richtig: Kohlenhydrate, Eiweiß, Ballaststoffe.",
+                    opts=[("Kohlenhydrate – Eiweiß – Ballaststoffe", True, None), ("Kohlenhydrate – Ballaststoffe – Eiweiß", False, "Vergleicht 10 g und 13,5 g."),
+                          ("Kohlenhydrate – Eiweiß – Fett", False, "Fett ist mit 7 g kleiner als die Ballaststoffe."), ("Kohlenhydrate – Zucker – Eiweiß", False, "Zucker ist ein Teil der Kohlenhydrate.")]),
+               dict(q="Q6 · 100 g Thunfisch in Öl: 26 g Eiweiß und 10 g Fett. Energie aus Eiweiß, aus Fett, zusammen?", done="Richtig: 104 kcal + 90 kcal = 194 kcal.",
+                    opts=[("104 kcal · 40 kcal · 144 kcal", False, "Fett liefert 9 kcal pro Gramm."), ("104 kcal · 90 kcal · 194 kcal", True, None),
+                          ("234 kcal · 40 kcal · 274 kcal", False, "Eiweiß liefert 4 kcal, Fett 9 kcal pro Gramm."), ("104 kcal · 90 kcal · 184 kcal", False, "Rechnet die Summe nach.")]),
+               dict(q="Q7 · Wie setzt sich die Yuka-Note zusammen: Nährwerte, Zusatzstoffe, Bio-Siegel?", done="Richtig: 60 %, 30 %, 10 %.",
+                    opts=[("30 % · 60 % · 10 %", False, "Die Nährwerte zählen am meisten."), ("60 % · 10 % · 30 %", False, "Bio zählt am wenigsten."),
+                          ("60 % · 30 % · 10 %", True, None), ("50 % · 40 % · 10 %", False, "Die Nährwerte zählen mehr als die Hälfte.")]),
+               dict(q="Q8 · Welche Merkmale führen bei Yuka zu einer schwachen Bewertung? viele Ballaststoffe, viel Zucker, wenig verarbeitet, viele gesättigte Fette, viel Salz, Bio-Siegel", done="Richtig: viel Zucker, viele gesättigte Fette, viel Salz.",
+                    opts=[("viel Zucker, viele gesättigte Fette", False, "Es fehlt noch ein Merkmal."), ("viel Zucker, wenig verarbeitet, viel Salz", False, "Wenig verarbeitet ist gut."),
+                          ("viel Zucker, gesättigte Fette, viel Salz, Bio-Siegel", False, "Das Bio-Siegel bringt Punkte."), ("viel Zucker, viele gesättigte Fette, viel Salz", True, None)]),
+               dict(q="Q9 · Welche Bestandteile von Erfrischungsgetränken gelten bei hohem Konsum als bedenklich? hoher Zuckergehalt, hoher Wasseranteil, Phosphate, Süßstoffe in Übermaßen", done="Richtig: Zucker, Phosphate und Süßstoffe in Übermaßen.",
+                    opts=[("Zucker, Phosphate, Süßstoffe in Übermaßen", True, None), ("Zucker, Wasseranteil, Phosphate", False, "Wasser braucht der Körper."),
+                          ("Zucker, Phosphate", False, "Es fehlt noch ein Bestandteil."), ("Wasseranteil, Phosphate, Süßstoffe", False, "Wasser ist unbedenklich.")]),
+               dict(q="Q10 · In welcher Reihenfolge probiert, schmecken alle drei Getränke gut?", done="Richtig: Wasser mit Zitrone, Apfelschorle, Cola.",
+                    opts=[("Cola – Apfelschorle – Wasser mit Zitrone", False, "Nach der Cola schmeckt alles andere fade."), ("Wasser mit Zitrone – Apfelschorle – Cola", True, None),
+                          ("Apfelschorle – Wasser mit Zitrone – Cola", False, "Beginnt mit dem Getränk mit dem wenigsten Zucker."), ("Wasser mit Zitrone – Cola – Apfelschorle", False, "Nach der Cola wirkt die Schorle fade.")]),
+               dict(q="Q11 · Cola enthält 10,6 g Zucker pro 100 ml, ein Würfelzucker wiegt 3 g. Zucker in einer Dose (330 ml) und Anzahl Würfel?", done="Richtig: etwa 35 g, also fast 12 Würfel.",
+                    opts=[("35 g · 35 Würfel", False, "Teilt die Zuckermasse durch 3 g."), ("106 g · 35 Würfel", False, "Rechnet mit 3,3 statt mit 10."),
+                          ("35 g · 12 Würfel", True, None), ("3,5 g · 1 Würfel", False, "Eine Dose hat 330 ml, nicht 33 ml.")]),
+               dict(q="Q12 · Worauf weisen bitter, süß, sauer und salzig hin?", done="Richtig: bitter Giftstoffe, süß Energie, sauer Verdorbenes, salzig Mineralstoffe.",
+                    opts=[("bitter Giftstoffe · süß Energie · sauer Mineralstoffe · salzig Verdorbenes", False, "Salz liefert Mineralstoffe."),
+                          ("bitter Giftstoffe · süß Mineralstoffe · sauer Verdorbenes · salzig Energie", False, "Zucker liefert Energie."),
+                          ("bitter Verdorbenes · süß Energie · sauer Giftstoffe · salzig Mineralstoffe", False, "Sauer warnt vor Verdorbenem."),
+                          ("bitter Giftstoffe · süß Energie · sauer Verdorbenes · salzig Mineralstoffe", True, None)]),
+             ],
+             solution=["Makronährstoffe (Kohlenhydrate, Proteine, Fette) liefern Energie: Fett etwa 9 kcal/g, Kohlenhydrate und Proteine je etwa 4 kcal/g. Mikronährstoffe (Vitamine, Mineralstoffe wie Calcium, Magnesium, Kalium) liefern keine Energie, sind aber unverzichtbar. Ballaststoffe sind unverdaulich, liefern kaum Energie und halten die Verdauung in Schwung.",
+                       "Hauptbestandteile: Haferflocken und Linsen vor allem Kohlenhydrate, dazu Eiweiß und Ballaststoffe; Thunfisch in Öl Proteine und Fette; Olivenöl fast nur Fett.",
+                       "Yuka bewertet 60 % Nährwerte (Nutri-Score), 30 % Zusatzstoffe, 10 % Bio. Bei Nutri-Score D oder E höchstens 49 Punkte. Gut bewertet: wenig verarbeitet, wenig Zucker, Salz und gesättigte Fette, viele Ballaststoffe. Schokocremes schneiden auch in Bio oder pflanzlich schwach ab.",
+                       "Getränke: Zucker, Säuren, Phosphate und Süßstoffe in Übermaßen sind bedenklich, Wasser und Kohlenstoffdioxid nicht. Reihenfolge Wasser mit Zitrone → Apfelschorle → Cola, weil nach Saurem Süßes süßer wirkt und nach viel Zucker alles andere fade schmeckt. Eine Dose Cola enthält etwa 35 g Zucker (fast 12 Würfel).",
+                       "Schlussfolgerung: Ein Frühstück ist gesund und lecker, wenn es wenig verarbeitet ist, wenig Zucker, Salz und gesättigte Fette, aber viele Ballaststoffe enthält und trotzdem schmeckt."]),
         dict(no=11, sjw=12, kind="lernpfad", title="Interessantes zu Fetten",
              goal="Du unterscheidest gesunde von weniger gesunden Fetten und lernst eine chemische Nachweisprobe für Fette kennen.",
              tasks=["Ordne Fette und Öle korrekt als Makronährstoff ein und nenne Beispiele aus dem Alltag.",
