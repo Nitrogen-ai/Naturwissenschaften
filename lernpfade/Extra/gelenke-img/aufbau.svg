@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 0 220 320" width="220" height="320">
+<path d="M146,84 C104,96 96,176 120,222 L240,222 C264,176 256,96 214,84 Z" fill="#fff4b8"/>
+<path d="M148,322 L148,268 C148,240 128,226 128,181.9 A61,61 0 0,0 232,181.9 C232,226 212,240 212,268 L212,322 Z" fill="#f6eedc" stroke="#7a6448" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M152,-4 L152,106.2 A52,52 0 1,0 208,106.2 L208,-4 Z" fill="#f6eedc" stroke="#7a6448" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="170" cy="40" r="4" fill="none" stroke="#d8c7a2" stroke-width="1.2"/>
+<circle cx="188" cy="62" r="3" fill="none" stroke="#d8c7a2" stroke-width="1.2"/>
+<circle cx="176" cy="92" r="3.5" fill="none" stroke="#d8c7a2" stroke-width="1.2"/>
+<circle cx="192" cy="118" r="3" fill="none" stroke="#d8c7a2" stroke-width="1.2"/>
+<circle cx="166" cy="128" r="2.6" fill="none" stroke="#d8c7a2" stroke-width="1.2"/>
+<circle cx="174" cy="278" r="4" fill="none" stroke="#d8c7a2" stroke-width="1.2"/>
+<circle cx="190" cy="300" r="3" fill="none" stroke="#d8c7a2" stroke-width="1.2"/>
+<circle cx="184" cy="254" r="3" fill="none" stroke="#d8c7a2" stroke-width="1.2"/>
+<path d="M131.1,167.8 A52,52 0 0,0 228.9,167.8 L222.3,165.4 A45,45 0 0,1 137.7,165.4 Z" fill="#9fd3f2" stroke="#4f97c4" stroke-width="1.2"/>
+<path d="M122.3,186 A68,68 0 0,0 237.7,186 L231.7,182.3 A61,61 0 0,1 128.3,182.3 Z" fill="#9fd3f2" stroke="#4f97c4" stroke-width="1.2"/>
+<path d="M150,86 C104,96 96,176 128,218" fill="none" stroke="#8a5cf0" stroke-width="4" stroke-linecap="round"/>
+<path d="M210,86 C256,96 264,176 232,218" fill="none" stroke="#8a5cf0" stroke-width="4" stroke-linecap="round"/>
+<path d="M152,62 C86,96 82,198 148,248" fill="none" stroke="#c9902c" stroke-width="9" stroke-linecap="round"/>
+<path d="M152,62 C86,96 82,198 148,248" fill="none" stroke="#f0c46a" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 4"/>
+<path d="M208,62 C274,96 278,198 212,248" fill="none" stroke="#c9902c" stroke-width="9" stroke-linecap="round"/>
+<path d="M208,62 C274,96 278,198 212,248" fill="none" stroke="#f0c46a" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 4"/>
+</svg>

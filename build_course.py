@@ -1431,6 +1431,22 @@ def build_index():
             (" active" if i == 0 else ""), i, u["num"], esc(u["title"]),
             len(lps), de(d1), de(d2), render_unit(u))
 
+    extras = '''
+<section class="section classroom extras">
+  <div class="wrap">
+    <h2 style="text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.5rem,3.2vw,2.1rem);margin-bottom:0.4rem;">Extra-Lernpfade</h2>
+    <p class="sub" style="text-align:center;">// Zusatzstunden außerhalb der drei Reihen</p>
+    <div class="classroom-grid">
+      <a class="classroom-tile" href="lernpfade/Extra/gelenk-sprechstunde.html" style="background:#138a8a;box-shadow:0 6px 0 #0b5f60;max-width:440px;">
+        <span class="ct-id">🦴 KÖRPER UND BEWEGUNG · 45 MIN</span>
+        <span class="ct-title">Gelenk-Sprechstunde <span class="ex">→</span></span>
+        <span style="font-size:0.92rem;line-height:1.4;opacity:0.92;">Gelenke am Skelett finden, Gelenktypen, Aufbau eines Gelenks, Sprechstunde mit Gelenkquiz und Medizinzertifikat</span>
+      </a>
+    </div>
+  </div>
+</section>
+'''
+
     classroom = '''
 <section class="section classroom">
   <div class="wrap">
@@ -1473,6 +1489,7 @@ def build_index():
         + FONTS + '\n<style>\n' + THEME_CSS + '\n</style>\n</head>\n<body>\n'
         + hero + why + guide + selector
         + sections
+        + extras
         + classroom
         + footer
         + '\n<script>\n' + THEME_JS + '\n</script>\n</body>\n</html>\n'

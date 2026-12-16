@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gelenk-Sprechstunde · Extra-Lernpfad — Naturwissenschaften Klasse 5 und 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!--
+  Extra-Lernpfad Gelenk-Sprechstunde (Naturwissenschaften 5/6, Körper und Bewegung), eine Sitzung (45 Minuten)
+  Master: iCloud …/Naturwissenschaften/Extra/Gelenke-Sprechstunde/Digital/gelenk-sprechstunde.html (+ gelenke-img/, Grafiken aus grafiken.py)
+  Kopie im Repo: lernpfade/Extra/gelenk-sprechstunde.html (+ gelenke-img/)
+  Vier Befunde: KNIE (Röntgenbild + Klassenskelett) · DREH (Gelenktypen) · BAND (Aufbau) · FIT (Sprechstunde) → Lösungswort BEWEGUNG,
+  danach Gelenkquiz (10 Fragen, 6 Minuten) und Medizinzertifikat (Vektor-PDF per AirDrop).
+  Spielleitung: ?spielleitung, PIN KNOCHEN · Klassenliste für das Quiz: #namen=Vorname1,Vorname2,… (QR in der QR-Link-Übersicht, nur iCloud)
+-->
+<style>
+:root {
+  --bg: #f7f1e6;
+  --paper: #fffbf3;
+  --paper-2: #f2e6d0;
+  --ink: #2f2219;
+  --ink-soft: #6a5444;
+  --line: rgba(47, 34, 25, 0.16);
+  --red: #b3262e;
+  --red-edge: #7f1a20;
+  --red-soft: #f9dcdc;
+  --pine: #2e7d4f;
+  --pine-edge: #1e5a37;
+  --pine-soft: #dff1e5;
+  --orange: #ec8a24;
+  --orange-edge: #b35f0e;
+  --orange-soft: #fde6c9;
+  --clove: #8a4b2a;
+  --clove-edge: #5e2f17;
+  --clove-soft: #f0dccd;
+  --gold: #d9a441;
+  --gold-edge: #a3771f;
+  --sky: #2f8fe0;
+  --water: #bfe3fa;
+  --violet: #8a5cf0;
+  --shadow: rgba(70, 40, 20, 0.15);
+  --acc: var(--orange);
+  --acc-edge: var(--orange-edge);
+  --acc-soft: var(--orange-soft);
+}
+body.run0 { --acc: var(--pine); --acc-edge: var(--pine-edge); --acc-soft: var(--pine-soft); }
+body.run2 { --acc: var(--clove); --acc-edge: var(--clove-edge); --acc-soft: var(--clove-soft); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Nunito', system-ui, sans-serif; color: var(--ink); line-height: 1.55; font-size: 17px;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 8% 4%, rgba(236, 138, 36, 0.16) 0%, transparent 30%),
+    radial-gradient(circle at 94% 26%, rgba(46, 125, 79, 0.10) 0%, transparent 28%),
+    radial-gradient(circle at 50% 100%, rgba(179, 38, 46, 0.07) 0%, transparent 40%);
+  min-height: 100vh;
+}
+h1, h2, h3, .fred { font-family: 'Fredoka', 'Nunito', sans-serif; }
+a { color: var(--pine-edge); }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 1.2rem 16px 5rem; }
+
+/* ---------- Kopfleiste ---------- */
+.topbar { position: sticky; top: 0; z-index: 20; background: rgba(247, 241, 230, 0.94); backdrop-filter: blur(6px); border-bottom: 1.5px solid var(--line); }
+.topbar-in { max-width: 900px; margin: 0 auto; padding: 0.5rem 16px; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+.tb-title { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1rem; display: flex; align-items: center; gap: 0.4rem; }
+.run-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--acc-soft); color: var(--acc-edge); }
+.seals { display: flex; gap: 0.35rem; margin-left: auto; }
+.seal { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 0.95rem;
+  background: #e9dfcc; color: #a08b70; border: 2px solid #d9c9ad; cursor: default; }
+.seal.open { background: var(--acc); color: #fff; border-color: var(--acc-edge); box-shadow: 0 3px 0 var(--acc-edge); cursor: pointer; }
+.seal.now { background: #fff; color: var(--acc-edge); border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); cursor: pointer; }
+.stat { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); display: flex; gap: 0.7rem; }
+.stat span { white-space: nowrap; }
+
+/* ---------- Karten ---------- */
+.card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px; padding: 1.2rem 1.25rem; margin: 1rem 0; box-shadow: 0 6px 0 var(--shadow); }
+.story-card { background: linear-gradient(180deg, #fffaf0 0%, #fbeedd 100%); border: 2px solid #e8d2b0; }
+.chap-head { display: flex; align-items: center; gap: 0.9rem; margin: 1.6rem 0 0.4rem; }
+.chap-no { width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; font-family: 'Fredoka', sans-serif;
+  font-weight: 700; font-size: 1.9rem; color: #fff; background: var(--acc); box-shadow: 0 5px 0 var(--acc-edge); }
+.chap-head h2 { font-size: clamp(1.35rem, 3.6vw, 1.85rem); line-height: 1.15; }
+.chap-head small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--ink-soft); letter-spacing: 0.04em; }
+.story p { margin: 0 0 0.7rem; }
+.story p:last-child { margin-bottom: 0; }
+/* Vorlese-Knöpfe im Einstieg */
+.story p.voiced { display: flex; align-items: flex-start; gap: 0.8rem; }
+.story p.voiced > span.vtext { flex: 1; }
+.say { flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 2px solid #e8d2b0; background: var(--paper);
+  font-size: 1.3rem; line-height: 1; cursor: pointer; display: grid; place-items: center; box-shadow: 0 2px 6px var(--shadow);
+  -webkit-tap-highlight-color: transparent; }
+.say.rosalie { border-color: var(--red); }
+.say:active { transform: scale(0.95); }
+.say.playing { background: var(--red); border-color: var(--red); color: #fff; }
+.who { font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--red); }
+.task { border-left: 6px solid var(--sky); }
+.task h3 { font-size: 1.15rem; margin-bottom: 0.4rem; display: flex; gap: 0.5rem; align-items: center; }
+.task ol, .task ul, .card ul.l, .card ol.l { padding-left: 1.3rem; }
+.task li, .card li { margin: 0.25rem 0; }
+.journal { display: flex; gap: 0.6rem; align-items: flex-start; background: #eef6ff; border: 1.5px dashed #8dbbe8; border-radius: 14px; padding: 0.7rem 0.9rem; margin-top: 0.8rem; font-size: 0.95rem; }
+.journal b { color: #1f6fb8; }
+.front { display: flex; gap: 0.6rem; align-items: flex-start; background: #fff3e0; border: 1.5px dashed var(--orange); border-radius: 14px; padding: 0.7rem 0.9rem; margin-top: 0.8rem; font-size: 0.95rem; }
+.safety { display: flex; gap: 0.6rem; align-items: flex-start; background: var(--red-soft); border: 1.5px solid #e8a4a4; border-radius: 14px; padding: 0.7rem 0.9rem; margin-top: 0.8rem; font-size: 0.95rem; }
+
+/* ---------- Auswahlfragen ---------- */
+.q { margin: 0.9rem 0 1.1rem; }
+.q > p { font-weight: 700; margin-bottom: 0.45rem; }
+.opts { display: grid; gap: 0.5rem; }
+.opt { display: flex; align-items: center; gap: 0.7rem; text-align: left; width: 100%; padding: 0.7rem 0.9rem; border-radius: 14px; border: 2px solid var(--line);
+  background: #fff; cursor: pointer; min-height: 52px; transition: transform 0.08s ease; }
+.opt:active { transform: scale(0.99); }
+.opt .lt { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; background: var(--paper-2); color: var(--ink-soft); }
+.opt.sel { border-color: var(--acc); background: #fff6ea; }
+.opt.sel .lt { background: var(--acc); color: #fff; }
+.opt.ok { border-color: var(--pine); background: var(--pine-soft); }
+.opt.ok .lt { background: var(--pine); color: #fff; }
+.opt.bad { border-color: var(--red); background: var(--red-soft); }
+.fb { font-size: 0.92rem; margin-top: 0.35rem; min-height: 1.2em; }
+.fb.ok { color: var(--pine-edge); font-weight: 700; }
+.fb.bad { color: var(--red); font-weight: 700; }
+
+/* ---------- Schloss ---------- */
+.lock { background: #2b1d14; color: #f6dfc0; border-radius: 20px; padding: 1.1rem 1.2rem; margin: 1rem 0; box-shadow: 0 6px 0 #170e08; }
+.lock h3 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.15rem; color: #fff; margin-bottom: 0.3rem; }
+.lock p { font-size: 0.95rem; color: #ead2b0; }
+.lock-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.7rem; }
+.lock input { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.22em;
+  width: 11ch; padding: 0.55rem 0.7rem; border-radius: 12px; border: 3px solid var(--gold); background: #fffaf0; color: var(--ink); text-align: center; }
+.btn { display: inline-flex; align-items: center; gap: 0.45rem; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.05rem;
+  padding: 0.65rem 1.15rem; border-radius: 14px; border: none; cursor: pointer; background: var(--gold); color: #2f2219; box-shadow: 0 4px 0 var(--gold-edge); min-height: 48px; }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--gold-edge); }
+.btn.green { background: var(--pine); color: #fff; box-shadow: 0 4px 0 var(--pine-edge); }
+.btn.blue { background: var(--sky); color: #fff; box-shadow: 0 4px 0 #1f6fb8; }
+.btn.red { background: var(--red); color: #fff; box-shadow: 0 4px 0 var(--red-edge); }
+.btn.acc { background: var(--acc); color: #fff; box-shadow: 0 4px 0 var(--acc-edge); }
+.btn.ghost { background: #fff; color: var(--ink); box-shadow: 0 4px 0 var(--line); border: 1.5px solid var(--line); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.lock .q > p { color: #fff; margin-top: 0.7rem; }
+.lock .opt { color: var(--ink); }
+.lock-msg { margin-top: 0.6rem; font-weight: 700; min-height: 1.3em; }
+.lock-msg.bad { color: #ffb3a6; }
+.lock-msg.ok { color: #a6f0c2; }
+.sealword { display: inline-block; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: 0.2em; background: #fffaf0; color: var(--ink); border: 3px solid var(--gold); border-radius: 12px; padding: 0.3rem 0.8rem; margin-top: 0.4rem; }
+.shake { animation: shake 0.4s; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+
+/* ---------- Hilfen ---------- */
+details.hint { margin-top: 0.7rem; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; }
+details.hint > summary { cursor: pointer; list-style: none; padding: 0.65rem 0.9rem; font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--gold-edge);
+  display: flex; align-items: center; gap: 0.5rem; min-height: 46px; }
+details.hint > summary::-webkit-details-marker { display: none; }
+details.hint > summary::before { content: "▸"; transition: transform 0.15s ease; }
+details.hint[open] > summary::before { transform: rotate(90deg); }
+.hint-body { padding: 0 0.9rem 0.75rem; }
+.hint-body > details.hint { margin: 0.6rem -0.9rem -0.75rem; border-left: none; border-right: none; border-bottom: none; border-radius: 0 0 14px 14px; }
+.hints-title { font-family: 'Fredoka', sans-serif; font-weight: 600; margin-top: 1rem; color: var(--ink-soft); font-size: 0.95rem; }
+
+/* ---------- Lorbeer ---------- */
+.laurel { border: 2px solid #b9d8a6; background: linear-gradient(180deg, #f4fbef 0%, #e6f4dc 100%); }
+.laurel h3 { color: #3f7a24; display: flex; align-items: center; gap: 0.5rem; font-size: 1.12rem; }
+.laurel.done { border-color: var(--pine); }
+.laurel.done h3::after { content: "✓ gelöst"; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; background: var(--pine); color: #fff; border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: auto; }
+.stars { color: var(--gold-edge); letter-spacing: 0.1em; }
+.small { font-size: 0.88rem; color: var(--ink-soft); }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.inl { font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 700; padding: 0.45rem 0.6rem; border-radius: 12px; border: 2px solid var(--line); width: 9ch; background: #fff; color: var(--ink); }
+
+/* ---------- Grafiken ---------- */
+.fig { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 0.6rem; margin: 0.8rem 0; }
+.fig svg, .fig img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.figcap { font-size: 0.85rem; color: var(--ink-soft); text-align: center; margin-top: 0.3rem; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; align-items: start; }
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+.lab-ctrl { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin: 0.6rem 0 0.2rem; }
+
+/* ---------- Apparatur ---------- */
+.app-fig { max-width: 420px; margin: 0.8rem auto; }
+.labels { display: grid; gap: 0.5rem; }
+.lab { display: grid; grid-template-columns: 44px 1fr; gap: 0.5rem; align-items: center; }
+.lab .nr { width: 40px; height: 40px; border-radius: 10px; background: #fbf3c8; border: 2px solid #e2cf73; display: grid; place-items: center; font-family: 'Fredoka', sans-serif; font-weight: 700; }
+.lab select { width: 100%; padding: 0.6rem 0.7rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; min-height: 48px; font-weight: 700; }
+.lab.ok select { border-color: var(--pine); background: var(--pine-soft); }
+.lab.bad select { border-color: var(--red); background: var(--red-soft); }
+.lab .why { grid-column: 2; font-size: 0.86rem; color: var(--pine-edge); }
+.numpad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.45rem; max-width: 420px; margin: 0.6rem auto; }
+.numpad button { min-height: 52px; border-radius: 12px; border: 2px solid #e2cf73; background: #fbf3c8; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.2rem; cursor: pointer; }
+.numpad button.used { opacity: 0.35; }
+.pathline { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; justify-content: center; min-height: 52px; font-family: 'Fredoka', sans-serif; font-weight: 700; }
+.pathline .pn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--acc); color: #fff; }
+.pathline .ar { color: var(--ink-soft); }
+
+/* ---------- Kacheln / Reihenfolge ---------- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.55rem; }
+.tile { border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 0.7rem 0.5rem; text-align: center; cursor: pointer; font-weight: 700; min-height: 84px; }
+.tile .em { font-size: 1.6rem; display: block; line-height: 1.2; }
+.tile.sel { border-color: var(--acc); background: #fff6ea; }
+.tile.ok { border-color: var(--pine); background: var(--pine-soft); }
+.tile.bad { border-color: var(--red); background: var(--red-soft); }
+.tile.body img { display: block; margin-bottom: 0.3rem; }
+.tile .ord { display: block; font-family: 'JetBrains Mono', monospace; color: var(--acc-edge); min-height: 1.2em; }
+
+/* ---------- Dichtekarten ---------- */
+.rho-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin: 0.6rem 0; }
+.rho-card { border-radius: 16px; padding: 0.7rem; text-align: center; border: 2px solid var(--line); background: #fff; }
+.rho-card .em { font-size: 1.8rem; line-height: 1.1; }
+.rho-card b { display: block; font-family: 'Fredoka', sans-serif; }
+.rho-card .v { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.05rem; }
+.rho-card.water { background: #eaf6fe; border-color: #9fd3f5; }
+.rho-card.limo { background: #fff4dc; border-color: #f5c46b; }
+.rho-card.eug { background: #f5e6da; border-color: #c99a78; }
+
+/* ---------- Tropftrichter ---------- */
+.funnel-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem; align-items: center; }
+@media (max-width: 640px) { .funnel-wrap { grid-template-columns: 1fr; } }
+.funnel-ctrl { display: grid; gap: 0.55rem; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; }
+.seg button { border: none; background: #fff; padding: 0.6rem 0.4rem; font-weight: 700; cursor: pointer; min-height: 48px; }
+.seg button.on { background: var(--acc); color: #fff; }
+.meter { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 0.5rem 0.7rem; }
+
+/* ---------- Messen ---------- */
+.mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+@media (max-width: 640px) { .mgrid { grid-template-columns: 1fr 1fr; } }
+.mfield { display: flex; flex-direction: column; gap: 0.2rem; font-weight: 700; font-size: 0.92rem; }
+.mfield input { font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; font-weight: 700; padding: 0.5rem 0.6rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; width: 100%; color: var(--ink); }
+.mfield input:focus { border-color: var(--acc); outline: none; }
+.mfield .unit { font-weight: 600; color: var(--ink-soft); font-size: 0.8rem; }
+.check { margin-top: 0.8rem; border-radius: 14px; padding: 0.7rem 0.9rem; font-weight: 700; display: none; }
+.check.show { display: block; }
+.check.ok { background: var(--pine-soft); color: var(--pine-edge); }
+.check.bad { background: var(--red-soft); color: #8f1f1f; }
+.check.warn { background: #fff3cf; color: #8a5a00; }
+
+/* ---------- Abschnitte ---------- */
+.chapter { display: none; }
+.chapter.show { display: block; animation: rise 0.35s ease; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.hidden { display: none !important; }
+
+/* ---------- Start ---------- */
+.hero { text-align: center; padding: 1.4rem 0 0.4rem; }
+.hero h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.05; }
+.hero h1 .r { color: var(--red); }
+.hero .sub { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.5rem; }
+.team { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.8rem 0; }
+@media (max-width: 520px) { .team { grid-template-columns: 1fr; } }
+.team input { font: inherit; font-weight: 700; padding: 0.7rem 0.8rem; border: 2px solid var(--line); border-radius: 12px; background: #fff; width: 100%; }
+.sessions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.4rem; }
+@media (max-width: 640px) { .sessions { grid-template-columns: 1fr; } }
+.sess { border-radius: 18px; padding: 1rem; border: 2px solid var(--line); background: #fff; }
+.sess h3 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.15rem; margin-bottom: 0.3rem; }
+.sessions.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .sessions.three { grid-template-columns: 1fr; } }
+.sess.s0 { border-color: #9cc58c; background: linear-gradient(180deg, #f7fcf4, #e6f4dc); }
+.sess.s1 { border-color: #f5c46b; background: linear-gradient(180deg, #fffaf0, #fff0d8); }
+.sess.s2 { border-color: #c99a78; background: linear-gradient(180deg, #fffaf5, #f5e6da); }
+.sess .state { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; color: var(--pine-edge); min-height: 1.1em; }
+.sess .lock-row input { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.15em; width: 10ch;
+  padding: 0.5rem 0.6rem; border-radius: 12px; border: 3px solid var(--gold); background: #fffaf0; text-align: center; }
+
+/* ---------- Finale ---------- */
+.solword { text-align: center; margin: 0.6rem 0; }
+.solword span { display: inline-block; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: clamp(1.6rem, 6vw, 2.4rem); letter-spacing: 0.3em; padding: 0.4rem 0.9rem 0.4rem 1.2rem;
+  border: 4px double var(--acc-edge); border-radius: 16px; background: #fff; color: var(--acc-edge); }
+.cert { text-align: center; background: radial-gradient(circle at 50% 0%, #fffaf0 0%, #fbeedd 70%); border: 3px double var(--red); position: relative; overflow: hidden; }
+.cert h2 { font-size: clamp(1.45rem, 5vw, 2.1rem); color: var(--red); }
+.cert .names { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; font-weight: 600; margin: 0.5rem 0; }
+.cert table { margin: 0.8rem auto 0; border-collapse: collapse; font-size: 0.95rem; }
+.cert td { padding: 0.25rem 0.7rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cert .gift { margin-top: 0.9rem; padding: 0.6rem 0.8rem; border-radius: 14px; background: #fff3e0; border: 2px dashed var(--orange); font-weight: 700; }
+.cert-glass { width: 150px; height: auto; display: block; margin: 0.4rem auto 0; }
+.snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.cert > *:not(.snow) { position: relative; z-index: 1; }
+.snow i { position: absolute; top: -12px; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(179,38,46,0.15); animation: fall linear infinite; opacity: 0.9; }
+@keyframes fall { to { transform: translateY(560px) translateX(20px); } }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes rest { 0%,100% { transform: translateY(0); } 50% { transform: translateY(1px); } }
+.bob { animation: bob 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .snow, .bob { animation: none !important; display: none; } .bob { display: inline; } }
+/* ---------- Abschluss-Duftquiz ---------- */
+.dq { border: 2px solid var(--clove); }
+.dq h3 { color: var(--clove-edge); }
+.dq-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 0.6rem 0 0.9rem; }
+@media (max-width: 640px) { .dq-grid { grid-template-columns: 1fr; } }
+.dq-grid label { display: grid; gap: 0.25rem; font-size: 0.88rem; font-weight: 700; color: var(--ink-soft); }
+.dq-grid select, .dq-grid input { width: 100%; padding: 0.6rem 0.7rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; min-height: 48px; font-weight: 700; color: var(--ink); }
+.dq-grid .fix { padding: 0.6rem 0.7rem; border-radius: 12px; border: 2px dashed var(--line); background: var(--paper-2); min-height: 48px; font-weight: 700; color: var(--ink); display: flex; align-items: center; }
+.dq-timer { position: sticky; top: 3.6rem; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin: 0.4rem 0 0.6rem;
+  padding: 0.5rem 0.9rem; border-radius: 14px; background: #2b1d14; color: #f6dfc0; font-family: 'JetBrains Mono', monospace; font-weight: 700; box-shadow: 0 4px 0 #170e08; }
+.dq-timer b { font-size: 1.35rem; color: #fff; }
+.dq-timer.low b { color: #ffb4a8; }
+.dq-part { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--clove-edge); margin: 1.1rem 0 0.2rem; padding-top: 0.6rem; border-top: 1.5px dashed var(--line); }
+.dq-score { text-align: center; font-family: 'Fredoka', sans-serif; font-size: 1.4rem; font-weight: 600; color: var(--clove-edge); margin: 0.4rem 0; }
+.dq .opt[disabled] { cursor: default; }
+.fast { border: 2px solid #c9b6f5; background: linear-gradient(180deg, #f6f1ff 0%, #ece3ff 100%); }
+.fast h3 { color: #5b3bb5; display: flex; align-items: center; gap: 0.5rem; font-size: 1.12rem; }
+
+/* ---------- Spielleitung ---------- */
+.sl { border: 2px dashed var(--violet); background: #f3eefe; }
+.sl h3 { color: var(--violet); }
+.sl table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.5rem; }
+.sl td, .sl th { border-bottom: 1px solid rgba(138,92,240,0.25); padding: 0.3rem 0.4rem; text-align: left; vertical-align: top; }
+
+@media print {
+  .topbar, .lock, details.hint, .btn, .laurel, .sl { display: none !important; }
+  .chapter { display: block !important; }
+  body { background: #fff; }
+}
+
+
+/* ---------- Ergänzungen Gelenk-Sprechstunde ---------- */
+:root { --acc: #138a8a; --acc-edge: #0b5f60; --acc-soft: #d5f0ef; --teal: #138a8a; --teal-edge: #0b5f60; --teal-soft: #d5f0ef; }
+body { background: #f2f6f4; background-image:
+    radial-gradient(circle at 8% 4%, rgba(19, 138, 138, 0.14) 0%, transparent 30%),
+    radial-gradient(circle at 94% 26%, rgba(47, 143, 224, 0.10) 0%, transparent 28%),
+    radial-gradient(circle at 50% 100%, rgba(179, 38, 46, 0.06) 0%, transparent 40%); }
+.topbar { background: rgba(242, 246, 244, 0.94); }
+.story-card { background: linear-gradient(180deg, #f8fdfc 0%, #e3f3f1 100%); border-color: #a9d8d3; }
+.who { color: var(--teal-edge); }
+.say { border-color: #a9d8d3; }
+.say.greta { border-color: var(--teal); }
+.say.playing { background: var(--teal); border-color: var(--teal); }
+.hero h1 .r { color: var(--teal); }
+.opt.sel { background: #effaf9; }
+.tile { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+.tile.sel { background: #effaf9; }
+.info { border-left: 6px solid var(--teal); }
+.info h3 { color: var(--teal-edge); margin-bottom: 0.35rem; }
+.info .voicebox { display: flex; align-items: flex-start; gap: 0.8rem; }
+.info .voicebox > .vtext { flex: 1; }
+.skel { display: flex; gap: 0.6rem; align-items: flex-start; background: #fff1f1; border: 1.5px dashed #d77a7a; border-radius: 14px; padding: 0.7rem 0.9rem; margin-top: 0.8rem; font-size: 0.95rem; }
+.cert { border-color: var(--teal); background: radial-gradient(circle at 50% 0%, #fbfffe 0%, #ddf1ee 70%); }
+.cert h2 { color: var(--teal-edge); }
+.cert .gift { background: #fff; border-color: var(--teal); }
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.cert > *:not(.confetti) { position: relative; z-index: 1; }
+.confetti i { position: absolute; top: -14px; width: 8px; height: 12px; border-radius: 3px; animation: fall linear infinite; opacity: 0.85; }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+.lq { border: 2px solid var(--teal); }
+.lq h3 { color: var(--teal-edge); }
+.lq-part { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--teal-edge); margin: 1.1rem 0 0.2rem; padding-top: 0.6rem; border-top: 1.5px dashed var(--line); }
+.chap-head small .min { background: var(--teal-soft); color: var(--teal-edge); border-radius: 999px; padding: 0 0.45rem; margin-left: 0.35rem; }
+
+/* Röntgenbild mit Nummern */
+.xray { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1rem; align-items: start; }
+@media (max-width: 680px) { .xray { grid-template-columns: 1fr; } }
+.pic { position: relative; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 0.5rem; }
+.pic.dark { background: #16313a; border-color: #0d2026; }
+.pic img { display: block; width: 100%; height: auto; }
+.pic.dark img { filter: drop-shadow(0 0 6px rgba(200, 240, 255, 0.35)); }
+.pic .pin { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid #fff;
+  background: var(--red); color: #fff; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 0.95rem; display: grid; place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); cursor: pointer; padding: 0; }
+.pic .pin.ok { background: var(--pine); }
+.pic .pin.hl { outline: 4px solid #ffd54a; outline-offset: 1px; }
+.pic .pinbox { position: absolute; inset: 0.5rem; }
+.lab.hl select { border-color: #e0b400; box-shadow: 0 0 0 3px #fff2b3; }
+.typen { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.7rem; margin-top: 0.7rem; }
+.typ { border: 2px solid var(--line); border-radius: 16px; background: #fff; padding: 0.6rem 0.75rem 0.75rem; font-size: 0.92rem; }
+.typ img { display: block; width: 100%; max-width: 170px; height: auto; margin: 0 auto 0.2rem; }
+.typ h4 { font-family: 'Fredoka', sans-serif; font-size: 1.12rem; margin-bottom: 0.25rem; }
+.typ p { margin: 0.15rem 0; }
+.typ .k { font-weight: 800; color: var(--ink-soft); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.typ.kugel { border-color: #8cc3f0; } .typ.kugel h4 { color: #1f6fb8; }
+.typ.scharnier { border-color: #f2b77d; } .typ.scharnier h4 { color: #a9560d; }
+.typ.sattel { border-color: #9cc58c; } .typ.sattel h4 { color: #1e5a37; }
+.typ.dreh { border-color: #c2a8f7; } .typ.dreh h4 { color: #5b3bb5; }
+.typ.ei { border-color: #e8a4a4; } .typ.ei h4 { color: #7f1a20; }
+.rekorde { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.6rem; margin-top: 0.6rem; }
+.rekord { background: #fff; border: 2px solid #a9d8d3; border-radius: 16px; padding: 0.6rem 0.75rem; font-size: 0.92rem; }
+.rekord b.z { display: block; font-family: 'Fredoka', sans-serif; font-size: 1.45rem; color: var(--teal-edge); line-height: 1.15; }
+.patient { display: grid; grid-template-columns: 64px 1fr; gap: 0.8rem; align-items: start; }
+.patient .av { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 2.1rem; background: var(--teal-soft); border: 2px solid #a9d8d3; }
+.patient h3 { font-size: 1.1rem; margin-bottom: 0.2rem; }
+@media (max-width: 520px) { .patient { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar" hidden>
+  <div class="topbar-in">
+    <span class="tb-title">🦴 Gelenk-Sprechstunde <span class="run-badge" id="runBadge">Sportklinik</span></span>
+    <span class="stat"><span id="st-time">⏱ 00:00</span><span id="st-hints">💡 0</span><span id="st-laurel">🌿 0</span></span>
+    <nav class="seals" id="seals" aria-label="Befunde"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- =============================================================== START -->
+<section class="chapter show" id="c0">
+  <a href="../../index.html" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.8rem;text-decoration:none">← Kursübersicht</a>
+  <div class="hero">
+    <svg viewBox="0 0 280 130" width="280" height="130" aria-hidden="true" style="max-width:70%;height:auto">
+      <!-- Knochen mit Gelenkkugel, Herzschlaglinie, Röntgenrahmen -->
+      <rect x="6" y="8" width="118" height="114" rx="14" fill="#16313a" stroke="#0d2026" stroke-width="4"/>
+      <path d="M40,108 L40,82 C40,74 46,70 52,70 L54,70 A14,14 0 0,0 82,70 L84,70 C90,70 96,74 96,82 L96,108 Z" fill="#e9f6fb" stroke="#9fd3f2" stroke-width="3"/>
+      <path d="M68,62 L86,22" stroke="#9fd3f2" stroke-width="15" stroke-linecap="round"/><path d="M68,62 L86,22" stroke="#e9f6fb" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="68" cy="70" r="12" fill="#e9f6fb" stroke="#9fd3f2" stroke-width="3"/>
+      <path d="M140,74 L168,74 L176,52 L188,98 L198,40 L208,86 L216,74 L272,74" fill="none" stroke="#138a8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="244" cy="40" r="20" fill="#d5f0ef" stroke="#0b5f60" stroke-width="4"/>
+      <path d="M244,30 L244,50 M234,40 L254,40" stroke="#b3262e" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <h1>Gelenk-<span class="r">Sprechstunde</span></h1>
+    <p class="sub">EXTRA-LERNPFAD · KÖRPER UND BEWEGUNG · NATURWISSENSCHAFTEN 5/6</p>
+  </div>
+
+  <div class="card story-card story">
+    <p class="voiced"><span class="vtext"><span class="who">Berlin, Montagmorgen, 8 Uhr.</span> Das Wartezimmer der Sportklinik ist voll: Ein Fußballer humpelt, eine Großmutter wartet auf ihre neue Hüfte, ein Mädchen lässt ständig ihre Finger knacken. Hier arbeitet Dr. Greta Gelenkig, Orthopädin. Das ist eine Ärztin für Knochen, Gelenke und Muskeln.</span></p>
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Greta Gelenkig:</span> „Ohne Gelenke wärt ihr steif wie ein Brett: kein Laufen, kein Werfen, kein Schreiben. Heute brauche ich euch als Assistenzärztinnen und Assistenzärzte. Ihr untersucht unser Skelett, lernt die Gelenktypen kennen, schaut in ein Gelenk hinein und helft mir in der Sprechstunde. Wer alle vier Befunde schafft, bekommt mein Medizinzertifikat.“</span></p>
+  </div>
+
+  <div class="card">
+    <h3 class="fred" style="margin-bottom:0.3rem">So arbeitet ihr</h3>
+    <ul class="l">
+      <li>Ihr arbeitet zu zweit oder zu dritt an <b>einem iPad</b>. Ihr habt etwa <b>45 Minuten</b>.</li>
+      <li>Es gibt <b>vier Befunde</b>. Jeden Befund schließt ihr mit dem richtigen Code ab.</li>
+      <li>Wenn ihr nicht weiterkommt: Öffnet die <b>Hilfen</b> 💡 von oben nach unten. Nehmt nur so viele, wie ihr braucht.</li>
+      <li>Ihr seid schnell? Die grünen <b>Lorbeer-Aufgaben</b> 🌿 sind für echte Profis. Sie sind freiwillig.</li>
+      <li>Euer <b>Medizinjournal</b> auf Papier füllt ihr nebenbei aus. Das blaue Zeichen 📝 sagt euch, wann.</li>
+      <li>Das rote Zeichen 🦴 heißt: Jetzt <b>geht ihr zum Klassenskelett</b>. Bewegt es nur <b>langsam und vorsichtig</b>, zieht nicht an den Knochen und nehmt nichts ab.</li>
+      <li>Am Ende wartet das <b>Gelenkquiz</b>. Danach erscheint euer <b>Medizinzertifikat</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 class="fred">Wer arbeitet heute in der Sprechstunde?</h3>
+    <div class="team" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <input id="name1" placeholder="Vorname 1" autocomplete="off" maxlength="24">
+      <input id="name2" placeholder="Vorname 2" autocomplete="off" maxlength="24">
+      <input id="name3" placeholder="Vorname 3 (optional)" autocomplete="off" maxlength="24">
+    </div>
+    <p class="state small" id="s0state" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--teal-edge)"></p>
+    <div class="lock-row"><button class="btn acc" id="start0">🩺 Sprechstunde starten</button></div>
+    <p class="small" style="margin-top:0.6rem">📝 Notiert jeden Code in der Befundleiste eures Medizinjournals.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------ 1 Gelenke am Skelett -->
+<section class="chapter" id="c1">
+  <div class="chap-head"><div class="chap-no">1</div><div><small>BEFUND 1 <span class="min">⏱ etwa 10 Minuten</span></small><h2>Gelenke am Skelett finden</h2></div></div>
+  <div class="card story-card story">
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Greta Gelenkig:</span> „Ein Erwachsener hat 206 Knochen. Überall, wo Knochen beweglich miteinander verbunden sind, sitzt ein Gelenk. Bevor ihr Patientinnen und Patienten untersucht, müsst ihr die wichtigsten Gelenke blind finden. Hier ist unser Röntgenbild.“</span></p>
+  </div>
+  <div class="card info">
+    <h3 class="fred">📖 Gretas Steckbrief: Was ist ein Gelenk?</h3>
+    <div class="voicebox"><div class="vtext"><p>Ein <b>Gelenk</b> ist eine <b>bewegliche Verbindung</b> zwischen zwei oder mehr Knochen. Die <b>Knochen</b> geben dem Körper Halt, die <b>Muskeln</b> ziehen an den Knochen, und die <b>Gelenke</b> machen die Bewegung erst möglich.</p>
+    <p style="margin-top:0.5rem">Nicht jede Knochenverbindung ist beweglich: Die Knochen des Schädels sind fest miteinander verwachsen. Sie schützen das Gehirn wie ein Helm.</p></div><!--/vtext--></div>
+  </div>
+  <div class="card">
+    <h3 class="fred">🩻 Röntgenbild: sieben Gelenke</h3>
+    <p class="small">Tippt auf eine rote Nummer, dann wählt rechts den passenden Namen. Die Nummern liegen mal auf der linken, mal auf der rechten Körperseite.</p>
+    <div class="xray" style="margin-top:0.6rem">
+      <div class="pic dark" style="max-width:340px;width:100%;margin:0 auto"><img src="gelenke-img/skelett.svg" alt="Skelett eines Menschen von vorn mit sieben nummerierten Gelenken"><div class="pinbox" id="pins1"></div></div>
+      <div>
+        <div class="labels" id="labs1"></div>
+        <div class="lock-row"><button class="btn blue" id="check1">🔎 Prüfen</button></div>
+        <div class="check" id="fb1"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card task">
+    <h3>🦴 Untersuchung am Klassenskelett</h3>
+    <div class="skel">🦴 <span>Geht zum <b>Klassenskelett</b>. Sucht dort die sieben Gelenke und bewegt sie <b>langsam</b>. Beantwortet dabei die vier Fragen. Jede Antwort hat einen <b>Buchstaben</b>, die vier Buchstaben ergeben der Reihe nach den Code.</span></div>
+    <div class="journal">📝 <span><b>Medizinjournal, Aufgabe 1:</b> Beschriftet die sieben Gelenke am Skelett.</span></div>
+  </div>
+  <div class="card" id="quiz1"></div>
+  <div class="lock hidden" id="lock1">
+    <h3>🔒 Befund 1</h3>
+    <p>Tippt die vier Buchstaben eurer Antworten ein (Frage 1 bis 4).</p>
+    <div class="lock-row"><input id="code1" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code Befund 1"><button class="btn" data-lock="1">Abschließen</button></div>
+    <div class="lock-msg" id="msg1"></div>
+  </div>
+  <p class="hints-title">💡 Hilfen · Journal Aufgabe 1 <span class="small">(Impuls für Impuls öffnen, im Journal ankreuzen)</span></p>
+  <details class="hint" data-h="c1a"><summary>Impuls 1 · Denkanstoß · Euer eigener Körper</summary><div class="hint-body">
+    <p>Bewegt euch selbst: Wo knickt euer Arm ein, wo euer Bein? Wo dreht sich euer Kopf? Genau an diesen Stellen sitzen auch am Skelett die Gelenke.</p>
+    <details class="hint" data-h="c1b"><summary>Impuls 2 · Werkzeug · Von oben nach unten</summary><div class="hint-body">
+      <p>Geht das Skelett von oben nach unten durch: Kopf und Hals, Schulter, Ellenbogen, Hand, Daumen, Hüfte, Knie. Das Ellenbogengelenk verbindet drei Knochen: den Oberarmknochen, die Elle und die Speiche.</p>
+      <details class="hint" data-h="c1c"><summary>Impuls 3 · Lösungsweg</summary><div class="hint-body">
+        <p>1 Kopfgelenk · 2 Schultergelenk · 3 Ellenbogengelenk · 4 Handgelenk · 5 Daumensattelgelenk · 6 Hüftgelenk · 7 Kniegelenk. Fragen: nur beugen und strecken · in alle Richtungen · drei Knochen · Hüfte. Code: <b>K N I E</b>.</p>
+      </div></details>
+    </div></details>
+  </div></details>
+  <div class="card laurel" id="lc1">
+    <h3>🌿 Lorbeer-Aufgabe <span class="stars">★★</span></h3>
+    <p>Die Kugel des Hüftgelenks steckt tief in ihrer Pfanne, die Kugel des Schultergelenks liegt nur flach an. Was folgt daraus?</p>
+    <div id="l1"></div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------ 2 Gelenktypen -->
+<section class="chapter" id="c2">
+  <div class="chap-head"><div class="chap-no">2</div><div><small>BEFUND 2 <span class="min">⏱ etwa 8 Minuten</span></small><h2>Fünf Gelenktypen</h2></div></div>
+  <div class="card story-card story">
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Greta Gelenkig:</span> „Die Form der Gelenkflächen bestimmt, wie sich ein Gelenk bewegen kann. Technikerinnen und Techniker haben sich das abgeschaut: Türen, Joysticks und Anhängerkupplungen funktionieren wie eure Gelenke. Kennt ihr die fünf Gelenktypen?“</span></p>
+  </div>
+  <div class="card info">
+    <h3 class="fred">📖 Gretas Steckbrief: Gelenktypen</h3>
+    <div class="typen">
+      <div class="typ kugel"><img src="gelenke-img/typ-kugel.svg" alt="Modell Kugelgelenk"><h4>Kugelgelenk</h4>
+        <p>Eine <b>Kugel</b> sitzt in einer <b>Pfanne</b>. Bewegung in <b>alle Richtungen</b>, auch kreisen.</p>
+        <p><span class="k">Im Körper:</span> Schulter, Hüfte</p><p><span class="k">In der Technik:</span> Joystick, Anhängerkupplung</p></div>
+      <div class="typ scharnier"><img src="gelenke-img/typ-scharnier.svg" alt="Modell Scharniergelenk"><h4>Scharniergelenk</h4>
+        <p>Eine <b>Walze</b> liegt in einer <b>Rinne</b>. Nur <b>beugen und strecken</b>, wie eine Tür.</p>
+        <p><span class="k">Im Körper:</span> Ellenbogen, Knie, Finger</p><p><span class="k">In der Technik:</span> Türscharnier, Laptopdeckel</p></div>
+      <div class="typ sattel"><img src="gelenke-img/typ-sattel.svg" alt="Modell Sattelgelenk"><h4>Sattelgelenk</h4>
+        <p>Zwei <b>sattelförmige</b> Flächen liegen gekreuzt aufeinander. Bewegung in <b>zwei Richtungen</b>.</p>
+        <p><span class="k">Im Körper:</span> Daumen (an der Handwurzel)</p><p><span class="k">Vergleich:</span> Reiter im Sattel</p></div>
+      <div class="typ dreh"><img src="gelenke-img/typ-dreh.svg" alt="Modell Drehgelenk"><h4>Drehgelenk</h4>
+        <p>Ein <b>Zapfen</b> dreht sich in einem <b>Ring</b>. Nur <b>drehen</b>.</p>
+        <p><span class="k">Im Körper:</span> Kopfgelenk zwischen 1. und 2. Halswirbel, zwischen Elle und Speiche</p><p><span class="k">In der Technik:</span> Drehstuhl</p></div>
+      <div class="typ ei"><img src="gelenke-img/typ-ei.svg" alt="Modell Eigelenk"><h4>Eigelenk</h4>
+        <p>Ein <b>ovaler</b> Gelenkkopf liegt in einer <b>ovalen</b> Pfanne. Bewegung in <b>zwei Richtungen</b>, aber nicht drehen.</p>
+        <p><span class="k">Im Körper:</span> Handgelenk</p><p><span class="k">Vergleich:</span> Ei im Eierbecher</p></div>
+    </div>
+    <p class="small" style="margin-top:0.6rem">Genau genommen kann sich das Knie bei gebeugtem Bein auch ein wenig drehen. Für die Sprechstunde zählt es zu den Scharniergelenken.</p>
+  </div>
+  <div class="card">
+    <h3 class="fred">🩻 Welcher Typ steckt in welchem Gelenk?</h3>
+    <p class="small">Ordnet jedem Gelenk vom Röntgenbild seinen Gelenktyp zu. Probiert die Bewegung an eurem eigenen Körper aus.</p>
+    <div class="xray" style="margin-top:0.6rem">
+      <div class="pic dark" style="max-width:300px;width:100%;margin:0 auto"><img src="gelenke-img/skelett.svg" alt="Skelett mit den sieben Gelenken"><div class="pinbox" id="pins2"></div></div>
+      <div>
+        <div class="labels" id="labs2"></div>
+        <div class="lock-row"><button class="btn blue" id="check2">🔎 Prüfen</button></div>
+        <div class="check" id="fb2"></div>
+      </div>
+    </div>
+    <div class="journal">📝 <span><b>Medizinjournal, Aufgabe 2:</b> Füllt die Tabelle zu den fünf Gelenktypen aus.</span></div>
+  </div>
+  <div class="card" id="quiz2"></div>
+  <div class="lock hidden" id="lock2">
+    <h3>🔒 Befund 2</h3>
+    <p>Tippt die vier Buchstaben eurer Antworten ein (Frage 1 bis 4).</p>
+    <div class="lock-row"><input id="code2" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code Befund 2"><button class="btn" data-lock="2">Abschließen</button></div>
+    <div class="lock-msg" id="msg2"></div>
+  </div>
+  <p class="hints-title">💡 Hilfen · Journal Aufgabe 2 <span class="small">(Impuls für Impuls öffnen, im Journal ankreuzen)</span></p>
+  <details class="hint" data-h="c2a"><summary>Impuls 1 · Denkanstoß · Ausprobieren</summary><div class="hint-body">
+    <p>Kreist mit dem ganzen Arm. Beugt den Unterarm. Schüttelt den Kopf für „Nein“. Kippt die Hand nach oben, unten und zur Seite. Wo geht alles, wo nur eine Richtung, wo nur drehen?</p>
+    <details class="hint" data-h="c2b"><summary>Impuls 2 · Werkzeug · Zählt die Richtungen</summary><div class="hint-body">
+      <p>Alle Richtungen und kreisen: Kugelgelenk. Eine Richtung (beugen und strecken): Scharniergelenk. Nur drehen: Drehgelenk. Zwei Richtungen: Sattelgelenk (Daumen) oder Eigelenk (Handgelenk).</p>
+      <details class="hint" data-h="c2c"><summary>Impuls 3 · Lösungsweg</summary><div class="hint-body">
+        <p>Kopf: Drehgelenk · Schulter und Hüfte: Kugelgelenk · Ellenbogen und Knie: Scharniergelenk · Hand: Eigelenk · Daumen: Sattelgelenk. Fragen: Drehgelenk · zwei Richtungen · Joystick · Scharniergelenk. Code: <b>D R E H</b>.</p>
+      </div></details>
+    </div></details>
+  </div></details>
+  <div class="card laurel" id="lc2">
+    <h3>🌿 Lorbeer-Aufgabe <span class="stars">★★</span></h3>
+    <p>Bei einer Anhängerkupplung sitzt am Auto eine Kugel, und am Anhänger ist eine Pfanne darübergestülpt. Warum baut man sie so?</p>
+    <div id="l2"></div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------ 3 Aufbau -->
+<section class="chapter" id="c3">
+  <div class="chap-head"><div class="chap-no">3</div><div><small>BEFUND 3 <span class="min">⏱ etwa 9 Minuten</span></small><h2>Ein Blick ins Gelenk</h2></div></div>
+  <div class="card story-card story">
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Greta Gelenkig:</span> „Auf dem Röntgenbild sieht man nur die Knochen. Ein echtes Gelenk ist aber eine kleine Maschine: mit Kugel und Pfanne, mit Polstern, mit Schmiermittel und mit festen Gurten. Schaut mit mir hinein!“</span></p>
+  </div>
+  <div class="card info">
+    <h3 class="fred">📖 Gretas Steckbrief: So ist ein Gelenk gebaut</h3>
+    <div class="voicebox"><div class="vtext"><ul class="l">
+      <li>Der gewölbte <b>Gelenkkopf</b> passt genau in die nach innen gewölbte <b>Gelenkpfanne</b>.</li>
+      <li>Beide sind mit <b>Gelenkknorpel</b> überzogen. Er ist glatt und elastisch wie ein Radiergummi und <b>dämpft Stöße</b>. Er ist nur 2 bis 4 Millimeter dick und hat <b>keine Blutgefäße</b>.</li>
+      <li>Dazwischen liegt der <b>Gelenkspalt</b>. Er ist mit <b>Gelenkschmiere</b> gefüllt. Sie ist zähflüssig wie rohes Eiklar, <b>verringert die Reibung</b> und <b>ernährt den Knorpel</b>.</li>
+      <li>Die <b>Gelenkkapsel</b> umschließt das Gelenk wie ein Schlauch und hält die Gelenkschmiere drinnen.</li>
+      <li><b>Bänder</b> aus festem Gewebe <b>verbinden Knochen mit Knochen</b> und halten das Gelenk stabil. Bewegt wird es von Muskeln.</li>
+    </ul></div><!--/vtext--></div>
+  </div>
+  <div class="card">
+    <h3 class="fred">🔬 Schnitt durch ein Gelenk</h3>
+    <p class="small">Tippt auf eine Nummer und wählt den passenden Begriff.</p>
+    <div class="xray" style="margin-top:0.6rem">
+      <div class="pic" style="max-width:300px;width:100%;margin:0 auto"><img src="gelenke-img/aufbau.svg" alt="Schnitt durch ein Gelenk mit sechs nummerierten Teilen"><div class="pinbox" id="pins3"></div></div>
+      <div>
+        <div class="labels" id="labs3"></div>
+        <div class="lock-row"><button class="btn blue" id="check3">🔎 Prüfen</button></div>
+        <div class="check" id="fb3"></div>
+      </div>
+    </div>
+    <div class="journal">📝 <span><b>Medizinjournal, Aufgabe 3:</b> Beschriftet den Schnitt und notiert die Aufgaben von Knorpel, Gelenkschmiere und Bändern.</span></div>
+  </div>
+  <div class="card task">
+    <h3>🦴 Modell und Wirklichkeit</h3>
+    <div class="skel">🦴 <span>Schaut euch am <b>Klassenskelett</b> das Knie oder den Ellenbogen ganz genau an. Was hält dort die Knochen zusammen? Was fehlt im Vergleich zu einem echten Gelenk? Dann beantwortet die vier Fragen.</span></div>
+  </div>
+  <div class="card" id="quiz3"></div>
+  <div class="lock hidden" id="lock3">
+    <h3>🔒 Befund 3</h3>
+    <p>Tippt die vier Buchstaben eurer Antworten ein (Frage 1 bis 4).</p>
+    <div class="lock-row"><input id="code3" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code Befund 3"><button class="btn" data-lock="3">Abschließen</button></div>
+    <div class="lock-msg" id="msg3"></div>
+  </div>
+  <p class="hints-title">💡 Hilfen · Journal Aufgabe 3 <span class="small">(Impuls für Impuls öffnen, im Journal ankreuzen)</span></p>
+  <details class="hint" data-h="c3a"><summary>Impuls 1 · Denkanstoß · Eine Maschine</summary><div class="hint-body">
+    <p>Denkt an eine Fahrradkette: Sie braucht glatte Teile, Öl gegen Reibung und feste Schrauben, die alles zusammenhalten. Welcher Teil des Gelenks entspricht dem Öl, welcher den Schrauben?</p>
+    <details class="hint" data-h="c3b"><summary>Impuls 2 · Werkzeug · Von innen nach außen</summary><div class="hint-body">
+      <p>Von innen nach außen: Gelenkkopf (oben, gewölbt) und Gelenkpfanne (unten, Mulde), darauf der blaue Knorpel, dazwischen der gelbe Spalt mit Schmiere, darum die violette Kapsel, ganz außen die gestreiften Bänder.</p>
+      <details class="hint" data-h="c3c"><summary>Impuls 3 · Lösungsweg</summary><div class="hint-body">
+        <p>1 Gelenkkopf · 2 Gelenkpfanne · 3 Gelenkknorpel · 4 Gelenkspalt mit Gelenkschmiere · 5 Gelenkkapsel · 6 Band. Fragen: Stöße dämpfen · Reibung verringern · Knochen mit Knochen · Bänder und Kapsel. Code: <b>B A N D</b>.</p>
+      </div></details>
+    </div></details>
+  </div></details>
+  <div class="card laurel" id="lc3">
+    <h3>🌿 Lorbeer-Aufgabe <span class="stars">★★★</span></h3>
+    <p>Knorpel hat keine Blutgefäße. Wie bekommt er trotzdem Nährstoffe?</p>
+    <div id="l3"></div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------ 4 Sprechstunde -->
+<section class="chapter" id="c4">
+  <div class="chap-head"><div class="chap-no">4</div><div><small>BEFUND 4 <span class="min">⏱ etwa 8 Minuten</span></small><h2>Die Sprechstunde</h2></div></div>
+  <div class="card story-card story">
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Greta Gelenkig:</span> „Jetzt seid ihr bereit. Drei Menschen warten draußen. Lest zuerst meine Rekordliste, dann ruft die Patientinnen und Patienten herein und stellt eure Diagnose.“</span></p>
+  </div>
+  <div class="card info">
+    <h3 class="fred">📖 Gretas Rekordliste: Gelenke in Zahlen</h3>
+    <div class="rekorde">
+      <div class="rekord"><b class="z">größtes Gelenk</b>Das <b>Kniegelenk</b> ist das größte Gelenk des Körpers. Zwei Knorpelscheiben, die <b>Menisken</b>, polstern es zusätzlich.</div>
+      <div class="rekord"><b class="z">4 bis 5 cm</b>So groß ist die Kugel des <b>Hüftgelenks</b>, etwa wie ein Golfball.</div>
+      <div class="rekord"><b class="z">2 bis 4 mm</b>So dünn ist der <b>Gelenkknorpel</b> meist. Am dicksten ist er hinter der Kniescheibe.</div>
+      <div class="rekord"><b class="z">weniger als 1 Teelöffel</b>So wenig <b>Gelenkschmiere</b> steckt in einem gesunden Kniegelenk: nur wenige Milliliter.</div>
+      <div class="rekord"><b class="z">glatter als Eis</b>Knorpel auf Knorpel mit Gelenkschmiere gleitet leichter als ein Schlittschuh auf dem Eis.</div>
+      <div class="rekord"><b class="z">3- bis 4-fach</b>So viel wie das 3- bis 4-Fache des Körpergewichts trägt das <b>Knie</b> beim Treppabgehen. Beim Gehen ist es etwa das 2- bis 3-Fache.</div>
+    </div>
+  </div>
+  <div class="card task">
+    <h3>🩺 Drei Patient:innen</h3>
+    <p>Lest jeden Fall und wählt die passende Diagnose. Jede Antwort hat einen <b>Buchstaben</b>, die drei Buchstaben ergeben der Reihe nach den Code.</p>
+    <div class="journal">📝 <span><b>Medizinjournal, Aufgabe 4:</b> Notiert zu jedem Fall Diagnose und Rat sowie drei Rekorde.</span></div>
+  </div>
+  <div class="card"><div class="patient"><div class="av" aria-hidden="true">⚽</div><div>
+    <h3 class="fred">Fall 1: Leon, 12 Jahre</h3>
+    <p>Beim Fußball hat Leon abrupt abgebremst, dabei hat sich sein Knie verdreht. Jetzt fühlt sich das Knie wackelig an, als würde es nicht mehr richtig zusammenhalten.</p>
+    <div id="p1"></div></div></div></div>
+  <div class="card"><div class="patient"><div class="av" aria-hidden="true">👵</div><div>
+    <h3 class="fred">Fall 2: Ilse, 74 Jahre</h3>
+    <p>Der Knorpel in Ilses Hüftgelenk ist nach vielen Jahren abgenutzt. Knochen reibt auf Knochen, jeder Schritt tut weh. Das nennt man <b>Arthrose</b>. Ilse bekommt ein <b>künstliches Hüftgelenk</b>.</p>
+    <div id="p2"></div></div></div></div>
+  <div class="card"><div class="patient"><div class="av" aria-hidden="true">🤞</div><div>
+    <h3 class="fred">Fall 3: Mia, 11 Jahre</h3>
+    <p>Mia zieht an ihren Fingern, und es knackt laut. Ihr Bruder sagt: „Hör auf, sonst gehen deine Gelenke kaputt!“ Mia ist verunsichert.</p>
+    <div id="p3"></div></div></div></div>
+  <div class="lock hidden" id="lock4">
+    <h3>🔒 Befund 4</h3>
+    <p>Tippt die drei Buchstaben eurer Diagnosen ein (Fall 1 bis 3).</p>
+    <div class="lock-row"><input id="code4" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code Befund 4"><button class="btn" data-lock="4">Abschließen</button></div>
+    <div class="lock-msg" id="msg4"></div>
+  </div>
+  <p class="hints-title">💡 Hilfen · Journal Aufgabe 4 <span class="small">(Impuls für Impuls öffnen, im Journal ankreuzen)</span></p>
+  <details class="hint" data-h="c4a"><summary>Impuls 1 · Denkanstoß · Was hält, was gleitet?</summary><div class="hint-body">
+    <p>Erinnert euch an Befund 3: Welche Teile halten ein Gelenk zusammen? Welche Teile sorgen dafür, dass es gleitet? Und welche Form hat ein Hüftgelenk?</p>
+    <details class="hint" data-h="c4b"><summary>Impuls 2 · Werkzeug · Gretas Spickzettel</summary><div class="hint-body">
+      <p>Wackelt ein Gelenk, sind oft die Bänder verletzt. Im Knie liegen innen zwei gekreuzte Bänder, die Kreuzbänder. Ein Ersatzgelenk muss die Form des echten Gelenks nachbauen. Und beim Knacken entsteht in der Gelenkschmiere schlagartig ein Gasbläschen.</p>
+      <details class="hint" data-h="c4c"><summary>Impuls 3 · Lösungsweg</summary><div class="hint-body">
+        <p>Leon: Band verletzt, zum Beispiel ein Kreuzband · Ilse: Kugel in einer Pfanne · Mia: Gasbläschen, meist harmlos. Code: <b>F I T</b>.</p>
+      </div></details>
+    </div></details>
+  </div></details>
+  <div class="card laurel" id="lc4">
+    <h3>🌿 Lorbeer-Aufgabe <span class="stars">★★★</span></h3>
+    <p>Ein Erwachsener wiegt 75 kg. Beim Treppabgehen trägt sein Kniegelenk etwa das <b>4-Fache</b> seines Körpergewichts. Wie viele Kilogramm wären das?</p>
+    <div class="lock-row"><input class="inl" id="l4in" inputmode="decimal" autocomplete="off"> <span>kg</span><button class="btn green" id="l4check">Prüfen</button></div>
+    <div class="fb" id="lmsg4"></div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------ Finale -->
+<section class="chapter" id="cend">
+  <div class="card story-card story" style="margin-top:1.4rem">
+    <p class="fred" style="font-size:1.6rem;color:var(--teal-edge);text-align:center;font-weight:700">Alle vier Befunde! 🩺</p>
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Greta Gelenkig:</span> „Ihr habt Gelenke am Skelett gefunden, Gelenktypen erkannt, in ein Gelenk hineingeschaut und drei Menschen geholfen. Mein wichtigster Rat für gesunde Gelenke: Der Knorpel wird nur dann gut versorgt, wenn ihr euch bewegt. Das ist euer Lösungswort.“</span></p>
+    <div class="solword"><span style="color:var(--teal-edge);border-color:var(--teal-edge)">BEWEGUNG</span></div>
+  </div>
+  <div class="card lq" id="lq">
+    <h3 class="fred">📋 Gretas Abschlussprüfung: das Gelenkquiz</h3>
+    <p>Bevor Greta euch das Medizinzertifikat ausstellt, prüft sie, was ihr gelernt habt: <b>10 Fragen</b>. Ihr antwortet <b>gemeinsam</b> und habt <b>6 Minuten</b>. Erst danach erscheint euer Zertifikat.</p>
+    <div id="lqSetup">
+      <p class="lq-part" style="border-top:0;margin-top:0.6rem">👥 Wer gehört zum Team?</p>
+      <div class="dq-grid">
+        <label>Teammitglied 1<select id="lqN0"></select></label>
+        <label>Teammitglied 2<select id="lqN1"></select></label>
+        <label>Teammitglied 3 (nur bei Dreierteams)<select id="lqN2"></select></label>
+      </div>
+      <div class="lock-row"><button class="btn acc" id="lqStart">⏱ Quiz starten (6 Minuten)</button></div>
+      <div class="check" id="lqSetupFb"></div>
+    </div>
+    <div id="lqRun" class="hidden">
+      <div class="dq-timer" id="lqTimerBox"><span id="lqTeam"></span><b id="lqTimer">06:00</b></div>
+      <p class="small">Tippt bei jeder Frage <b>eine</b> Antwort an. Ihr könnt sie bis zum Abgeben noch ändern. Wenn die Zeit um ist, wird automatisch abgegeben.</p>
+      <div id="lqQs"></div>
+      <div class="lock-row"><button class="btn green" id="lqSubmit">✅ Antworten abgeben</button><span class="small" id="lqCount"></span></div>
+      <div class="check" id="lqFb"></div>
+    </div>
+    <div id="lqDone" class="hidden">
+      <p class="dq-score" id="lqScore" style="color:var(--teal-edge)"></p>
+      <p class="small" style="text-align:center">Grün ist die richtige Antwort. Lest bei euren Fehlern die Erklärung. Euer Zertifikat steht jetzt darunter.</p>
+    </div>
+  </div>
+  <div class="card cert hidden" id="cert">
+    <div class="confetti" aria-hidden="true" id="confetti"></div>
+    <p class="small mono">MEDIZINZERTIFIKAT</p>
+    <h2>Gelenk-Expert:innen</h2>
+    <p class="names" id="certNames">…</p>
+    <p>haben Gelenke am Skelett gefunden, Gelenktypen unterschieden, den Aufbau eines Gelenks erklärt und in der Sprechstunde drei Diagnosen gestellt.</p>
+    <table>
+      <tr><td>Röntgenbild</td><td class="mono" id="certMap">–</td></tr>
+      <tr><td>Gelenktypen</td><td class="mono" id="certTyp">–</td></tr>
+      <tr><td>Blick ins Gelenk</td><td class="mono" id="certAuf">–</td></tr>
+      <tr><td>Sprechstunde</td><td class="mono" id="certFall">–</td></tr>
+      <tr><td>Hilfen</td><td class="mono" id="certHints"></td></tr>
+      <tr><td>Lorbeeren 🌿</td><td class="mono" id="certLaurel"></td></tr>
+      <tr><td>Gelenkquiz 📋</td><td class="mono" id="certQuiz"></td></tr>
+    </table>
+    <p class="gift">🦴 Merksatz: Gelenke lieben Bewegung. Knorpel dämpft, Gelenkschmiere schmiert, Bänder halten zusammen.</p>
+    <div class="lock-row" style="justify-content:center;margin-top:0.9rem"><button class="btn green" id="certPdf" type="button">📄 Zertifikat als PDF senden</button></div>
+    <p class="small" style="margin-top:0.5rem">Im Teilen-Menü auf <b>AirDrop</b> tippen und das <b>MacBook Air</b> eurer Lehrperson wählen.</p>
+    <p class="small" id="certPdfMsg" style="font-weight:700"></p>
+  </div>
+  <div class="card task">
+    <h3>📝 Zum Schluss: Euer Medizinjournal</h3>
+    <ul>
+      <li><b>Schlussfolgerung:</b> Gelenke bleiben gesund, wenn …</li>
+      <li>Tragt eure Quizpunkte und Lorbeeren ins Journal ein.</li>
+      <li>Noch Zeit? Löst die Lorbeer-Aufgaben, die ihr ausgelassen habt. Über die Befund-Knöpfe oben springt ihr zurück.</li>
+    </ul>
+  </div>
+  <div class="card fast">
+    <h3>⚡ Schnellläufer:innen: Fun Facts</h3>
+    <p>Knackt diese drei Fragen. Sie zählen nicht, machen aber schlau.</p>
+    <div id="fun"></div>
+  </div>
+</section>
+
+<!-- =============================================================== SPIELLEITUNG -->
+<section class="card sl hidden" id="slPanel">
+  <h3 class="fred">🎓 Spielleitung</h3>
+  <p class="small">Nur für die Lehrperson. Geöffnet über <span class="mono">?spielleitung</span> und PIN.</p>
+  <table>
+    <tr><th>Befund</th><th>Inhalt</th><th>Code</th></tr>
+    <tr><td>1</td><td>7 Gelenke im Röntgenbild benennen, 4 Fragen am Klassenskelett</td><td class="mono">KNIE</td></tr>
+    <tr><td>2</td><td>Gelenktypen zuordnen, 4 Fragen</td><td class="mono">DREH</td></tr>
+    <tr><td>3</td><td>Schnitt beschriften (6 Teile), 4 Fragen</td><td class="mono">BAND</td></tr>
+    <tr><td>4</td><td>3 Patientenfälle</td><td class="mono">FIT</td></tr>
+    <tr><td>Wort</td><td>danach Gelenkquiz (10 Fragen, 6 min) und Zertifikat</td><td class="mono">BEWEGUNG</td></tr>
+  </table>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.7rem">
+    <button class="btn ghost" id="slSkip">⏭ Aktuellen Befund öffnen</button>
+    <button class="btn ghost" id="slLq">↺ Gelenkquiz dieses iPads zurücksetzen</button>
+    <button class="btn ghost" id="slReset">↺ Neues Spiel (alles löschen)</button>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "nawi-extra-gelenke-v1";
+  function fresh() { return { names: ["", "", ""], cur: 0, open: 0, end: false, t0: 0, t1: 0, hints: {}, laurel: {}, vals: {} }; }
+  var S = fresh();
+  function load() { try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.vals) { S = o; return true; } } } catch (e) {} return false; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  var LOADED = load();
+  function num(s) {
+    s = String(s == null ? "" : s).replace(/\s/g, "").replace(",", ".").replace(/[^0-9.\-]/g, "");
+    if (s === "" || s === "." || s === "-") return NaN;
+    return parseFloat(s);
+  }
+  function norm(s) { return String(s || "").toUpperCase().replace(/[^A-ZÄÖÜ]/g, ""); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var CH = 4;
+
+  /* ---------------------------------------------------- Navigation */
+  function chapterId(n) { return n === 0 ? "c0" : (n > CH ? "cend" : "c" + n); }
+  function show(n) {
+    document.querySelectorAll(".chapter").forEach(function (c) { c.classList.remove("show"); });
+    $(chapterId(n)).classList.add("show");
+    S.cur = n; save();
+    $("topbar").hidden = (n === 0);
+    renderSeals(); tick();
+    if (n > CH) fillEnd();
+    restore(n);
+    window.scrollTo(0, 0);
+  }
+  var GATE = { 1: "map1", 2: "typ2", 3: "auf3" };
+  function restore(n) {
+    if (GATE[n] && (S.vals[GATE[n]] || S.open >= n)) $("lock" + n).classList.remove("hidden");
+    if (n === 4) $("lock4").classList.remove("hidden");
+  }
+  function renderSeals() {
+    var h = "";
+    for (var i = 1; i <= CH; i++) {
+      var cls = i <= S.open ? "open" : (i === S.open + 1 ? "now" : "");
+      if (i === S.cur) cls = "now";
+      h += '<button class="seal ' + cls + '" data-seal="' + i + '" aria-label="Befund ' + i + '">' + i + "</button>";
+    }
+    $("seals").innerHTML = h;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-seal]");
+    if (!b) return;
+    var n = Number(b.getAttribute("data-seal"));
+    if (n <= S.open + 1) show(n); else if (S.end) show(n);
+  });
+  function unlock(n) {
+    if (S.open < n) S.open = n;
+    if (n === CH) { S.end = true; if (!S.t1) S.t1 = Date.now(); }
+    save(); renderSeals();
+  }
+  function goNext(n) { show(n < CH ? n + 1 : CH + 1); }
+  function lockMsg(id, ok, text) {
+    var m = $(id); m.className = "lock-msg " + (ok ? "ok" : "bad"); m.textContent = text;
+    if (!ok) { var l = m.closest(".lock"); l.classList.remove("shake"); void l.offsetWidth; l.classList.add("shake"); }
+  }
+  function chk(id, cls, text) { var c = $(id); c.className = "check show " + cls; c.innerHTML = text; }
+
+  /* ---------------------------------------------------- Zeit, Hilfen, Lorbeeren */
+  function fmt(ms) { var s = Math.max(0, Math.floor(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+  function nHints() { return Object.keys(S.hints).length; }
+  function nLaurel() { return Object.keys(S.laurel).length; }
+  function tick() {
+    if (!S.t0) return;
+    $("st-time").textContent = "⏱ " + fmt((S.t1 || Date.now()) - S.t0);
+    $("st-hints").textContent = "💡 " + nHints();
+    $("st-laurel").textContent = "🌿 " + nLaurel();
+  }
+  setInterval(tick, 1000);
+  document.querySelectorAll("details.hint[data-h]").forEach(function (d) {
+    d.addEventListener("toggle", function () { if (d.open) { S.hints[d.getAttribute("data-h")] = 1; save(); tick(); } });
+  });
+  function laurelDone(id) { S.laurel[id] = 1; save(); tick(); var c = $("lc" + id); if (c) c.classList.add("done"); }
+  function laurelMsg(id, ok, text) { var m = $("lmsg" + id); m.className = "fb " + (ok ? "ok" : "bad"); m.textContent = text; if (ok) laurelDone(id); }
+
+  /* ---------------------------------------------------- Auswahlfragen */
+  function mc(container, q, opts, onPick, letters) {
+    var el = typeof container === "string" ? $(container) : container;
+    var h = (q ? "<p>" + q + "</p>" : "") + '<div class="opts">';
+    opts.forEach(function (o, i) {
+      h += '<button class="opt" data-i="' + i + '"><span class="lt">' + (letters ? o.l : String.fromCharCode(65 + i)) + "</span><span>" + o.t + "</span></button>";
+    });
+    h += '</div><div class="fb"></div>';
+    el.innerHTML = h;
+    el.querySelectorAll(".opt").forEach(function (b) {
+      b.addEventListener("click", function () { onPick(Number(b.getAttribute("data-i")), b, el); });
+    });
+  }
+  function markOnly(el, b) { el.querySelectorAll(".opt").forEach(function (x) { x.classList.remove("sel", "ok", "bad"); }); b.classList.add("sel"); }
+  function judge(el, b, ok, text) {
+    el.querySelectorAll(".opt").forEach(function (x) { x.classList.remove("sel", "ok", "bad"); });
+    b.classList.add(ok ? "ok" : "bad");
+    var fb = el.querySelector(".fb"); fb.className = "fb " + (ok ? "ok" : "bad"); fb.textContent = text || (ok ? "Richtig!" : "Noch nicht.");
+  }
+  function judgedMC(cont, q, opts, onOk) {
+    mc(cont, q, opts, function (k, b, el) { judge(el, b, !!opts[k].ok, opts[k].fb); if (opts[k].ok && onOk) onOk(); });
+  }
+  function laurelMC(id, opts) { judgedMC("l" + id, "", opts, function () { laurelDone(id); }); }
+  function quiz(container, prefix, Q) {
+    var h = "";
+    Q.forEach(function (_, i) { h += '<div class="q" id="' + prefix + i + '"></div>'; });
+    $(container).innerHTML = h;
+    Q.forEach(function (item, i) { mc(prefix + i, (i + 1) + ". " + item.q, item.o, function (k, b, el) { markOnly(el, b); }, true); });
+  }
+
+  /* ---------------------------------------------------- Beschriften mit Nummern (Röntgenbild, Schnitt) */
+  // items: [{nr, x, y, ok, why}] (x, y in Prozent des Bildes), opts: Auswahlliste, key: S.vals-Schlüssel
+  function labeler(cfg) {
+    var pins = $(cfg.pins), labs = $(cfg.labs), old = (S.vals[cfg.key + "a"] || {});
+    var hp = "", hl = "";
+    cfg.items.forEach(function (it) {
+      hp += '<button class="pin" type="button" data-nr="' + it.nr + '" style="left:' + it.x + "%;top:" + it.y + '%" aria-label="Nummer ' + it.nr + '">' + it.nr + "</button>";
+      hl += '<div class="lab" id="' + cfg.key + "r" + it.nr + '"><span class="nr">' + it.nr + '</span><select data-nr="' + it.nr + '" aria-label="Begriff zu Nummer ' + it.nr + '"><option value="">– wählen –</option>' +
+        cfg.opts.map(function (o) { return '<option' + (old[it.nr] === o ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + '</select><span class="why"></span></div>';
+    });
+    pins.innerHTML = hp; labs.innerHTML = hl;
+    function hlNr(nr) {
+      pins.querySelectorAll(".pin").forEach(function (p) { p.classList.toggle("hl", p.getAttribute("data-nr") === String(nr)); });
+      labs.querySelectorAll(".lab").forEach(function (l) { l.classList.toggle("hl", l.id === cfg.key + "r" + nr); });
+    }
+    pins.querySelectorAll(".pin").forEach(function (p) {
+      p.addEventListener("click", function () { var nr = p.getAttribute("data-nr"); hlNr(nr); var s = labs.querySelector('select[data-nr="' + nr + '"]'); s.focus(); });
+    });
+    labs.querySelectorAll("select").forEach(function (s) {
+      s.addEventListener("focus", function () { hlNr(s.getAttribute("data-nr")); });
+      s.addEventListener("change", function () {
+        var a = S.vals[cfg.key + "a"] || {}; a[s.getAttribute("data-nr")] = s.value; S.vals[cfg.key + "a"] = a; save();
+        var row = s.closest(".lab"); row.classList.remove("ok", "bad"); row.querySelector(".why").textContent = "";
+        pins.querySelector('[data-nr="' + s.getAttribute("data-nr") + '"]').classList.remove("ok");
+      });
+    });
+    function check(quiet) {
+      var right = 0, empty = 0;
+      cfg.items.forEach(function (it) {
+        var s = labs.querySelector('select[data-nr="' + it.nr + '"]'), row = s.closest(".lab"), ok = s.value === it.ok;
+        row.classList.remove("ok", "bad");
+        if (!s.value) { empty++; return; }
+        row.classList.add(ok ? "ok" : "bad");
+        row.querySelector(".why").textContent = ok ? it.why : "";
+        pins.querySelector('[data-nr="' + it.nr + '"]').classList.toggle("ok", ok);
+        if (ok) right++;
+      });
+      if (right === cfg.items.length) {
+        S.vals[cfg.key] = 1; save();
+        chk(cfg.fb, "ok", cfg.okText);
+        $(cfg.lock).classList.remove("hidden");
+        return true;
+      }
+      if (!quiet) chk(cfg.fb, "bad", right + " von " + cfg.items.length + " richtig." + (empty ? " " + empty + " " + (empty === 1 ? "Nummer ist" : "Nummern sind") + " noch leer." : " Rot heißt: noch einmal überlegen."));
+      return false;
+    }
+    $(cfg.check).addEventListener("click", function () { check(false); });
+    if (S.vals[cfg.key]) check(true);
+  }
+
+  var SK = [
+    { nr: 1, x: 50.0, y: 17.33, name: "Kopfgelenk (1. und 2. Halswirbel)", typ: "Drehgelenk", why: "Hier dreht sich der Kopf beim Nein-Schütteln.", whyT: "Zapfen im Ring: nur drehen." },
+    { nr: 2, x: 33.67, y: 22.5, name: "Schultergelenk", typ: "Kugelgelenk", why: "Verbindet Oberarmknochen und Schulterblatt.", whyT: "Arm kreisen: alle Richtungen." },
+    { nr: 3, x: 70.0, y: 39.33, name: "Ellenbogengelenk", typ: "Scharniergelenk", why: "Oberarmknochen, Elle und Speiche treffen sich.", whyT: "Nur beugen und strecken." },
+    { nr: 4, x: 27.33, y: 53.67, name: "Handgelenk", typ: "Eigelenk", why: "Verbindet Unterarm und Handwurzel.", whyT: "Kippen nach oben, unten und zur Seite." },
+    { nr: 5, x: 76.33, y: 56.0, name: "Daumensattelgelenk", typ: "Sattelgelenk", why: "Damit könnt ihr greifen und den kleinen Finger berühren.", whyT: "Zwei Richtungen, gekreuzte Sättel." },
+    { nr: 6, x: 42.67, y: 56.5, name: "Hüftgelenk", typ: "Kugelgelenk", why: "Verbindet Becken und Oberschenkelknochen.", whyT: "Kugel tief in der Pfanne." },
+    { nr: 7, x: 58.67, y: 79.0, name: "Kniegelenk", typ: "Scharniergelenk", why: "Das größte Gelenk des Körpers.", whyT: "Beugen und strecken (fast nur)." }
+  ];
+
+  /* ==================================================== 1 Gelenke am Skelett */
+  labeler({ key: "map1", pins: "pins1", labs: "labs1", check: "check1", fb: "fb1", lock: "lock1",
+    items: SK.map(function (g) { return { nr: g.nr, x: g.x, y: g.y, ok: g.name, why: g.why }; }),
+    opts: ["Daumensattelgelenk", "Ellenbogengelenk", "Handgelenk", "Hüftgelenk", "Kniegelenk", "Kopfgelenk (1. und 2. Halswirbel)", "Schultergelenk", "Sprunggelenk"],
+    okText: "Alle sieben Gelenke gefunden! Jetzt geht ihr zum Klassenskelett." });
+  quiz("quiz1", "q1_", [
+    { q: "Bewegt am Skelett vorsichtig den Unterarm im Ellenbogengelenk. Wie bewegt er sich?", o: [
+      { l: "L", t: "in alle Richtungen, wie ein Joystick" }, { l: "K", t: "nur beugen und strecken, wie eine Tür" }, { l: "T", t: "gar nicht, das Gelenk ist fest verwachsen" }] },
+    { q: "Bewegt den Oberarm im Schultergelenk. Wie bewegt er sich?", o: [
+      { l: "N", t: "nach vorn, nach hinten, zur Seite und im Kreis" }, { l: "A", t: "nur nach vorn und nach hinten" }, { l: "U", t: "nur drehen, wie ein Schlüssel im Schloss" }] },
+    { q: "Wie viele Knochen treffen im Ellenbogengelenk zusammen? Schaut genau hin.", o: [
+      { l: "O", t: "zwei Knochen" }, { l: "R", t: "vier Knochen" }, { l: "I", t: "drei Knochen: Oberarmknochen, Elle und Speiche" }] },
+    { q: "Vergleicht Hüfte und Schulter. Wo steckt die Gelenkkugel tiefer in ihrer Pfanne?", o: [
+      { l: "S", t: "im Schultergelenk" }, { l: "E", t: "im Hüftgelenk" }, { l: "M", t: "in beiden gleich tief" }] }
+  ]);
+  laurelMC("1", [
+    { t: "Die Hüfte ist beweglicher als die Schulter.", fb: "Probiert es aus: Den Arm könnt ihr viel weiter kreisen als das Bein." },
+    { t: "Die Schulter ist beweglicher, kann aber leichter auskugeln. Die Hüfte ist stabiler.", ok: 1, fb: "Genau! Die flache Schulterpfanne erlaubt riesige Bewegungen, dafür springt die Kugel leichter heraus. Die tiefe Hüftpfanne trägt sicher das Körpergewicht." },
+    { t: "Beide Gelenke können gleich leicht auskugeln.", fb: "Die Form der Pfanne macht einen großen Unterschied. Welche Kugel kann leichter herausrutschen?" }
+  ]);
+
+  /* ==================================================== 2 Gelenktypen */
+  labeler({ key: "typ2", pins: "pins2", labs: "labs2", check: "check2", fb: "fb2", lock: "lock2",
+    items: SK.map(function (g) { return { nr: g.nr, x: g.x, y: g.y, ok: g.typ, why: g.name.replace(/ \(.*\)/, "") + ": " + g.whyT }; }),
+    opts: ["Drehgelenk", "Eigelenk", "Kugelgelenk", "Sattelgelenk", "Scharniergelenk"],
+    okText: "Alle Gelenktypen richtig! Beantwortet jetzt die vier Fragen." });
+  quiz("quiz2", "q2_", [
+    { q: "Ihr schüttelt den Kopf für „Nein“. Welches Gelenk arbeitet?", o: [
+      { l: "B", t: "ein Kugelgelenk im Kiefer" }, { l: "D", t: "das Drehgelenk zwischen 1. und 2. Halswirbel" }, { l: "P", t: "ein Scharniergelenk im Nacken" }] },
+    { q: "Warum könnt ihr mit der Daumenspitze die Spitze des kleinen Fingers berühren?", o: [
+      { l: "R", t: "Das Daumensattelgelenk bewegt sich in zwei Richtungen." }, { l: "L", t: "Der Daumen hat ein Kugelgelenk wie die Schulter." }, { l: "U", t: "Der Daumen hat gar kein Gelenk, er ist einfach biegsam." }] },
+    { q: "Welcher Gegenstand funktioniert wie ein Kugelgelenk?", o: [
+      { l: "A", t: "ein Türscharnier" }, { l: "O", t: "eine Schublade" }, { l: "E", t: "ein Joystick" }] },
+    { q: "Warum knickt euer Knie nicht zur Seite weg wie das Bein in der Hüfte?", o: [
+      { l: "H", t: "Das Knie ist ein Scharniergelenk: nur beugen und strecken." }, { l: "N", t: "Das Knie hat keine Gelenkflächen." }, { l: "G", t: "Die Kniescheibe blockiert jede Bewegung." }] }
+  ]);
+  laurelMC("2", [
+    { t: "Damit der Anhänger in Kurven und auf Hügeln in alle Richtungen mitgehen kann.", ok: 1, fb: "Richtig! Wie euer Hüftgelenk: Kugel und Pfanne erlauben Bewegung in alle Richtungen, und der Anhänger bleibt trotzdem fest verbunden." },
+    { t: "Damit der Anhänger nur geradeaus fahren kann.", fb: "Dann käme das Auto mit Anhänger um keine Kurve." },
+    { t: "Weil eine Kugel am billigsten ist.", fb: "Es geht um die Bewegung. Wie viele Richtungen erlaubt ein Kugelgelenk?" }
+  ]);
+
+  /* ==================================================== 3 Aufbau */
+  labeler({ key: "auf3", pins: "pins3", labs: "labs3", check: "check3", fb: "fb3", lock: "lock3",
+    items: [
+      { nr: 1, x: 50.0, y: 37.5, ok: "Gelenkkopf", why: "gewölbt, passt in die Pfanne" },
+      { nr: 2, x: 50.0, y: 81.88, ok: "Gelenkpfanne", why: "die Mulde für den Gelenkkopf" },
+      { nr: 3, x: 60.35, y: 60.26, ok: "Gelenkknorpel", why: "glatt, elastisch, dämpft Stöße" },
+      { nr: 4, x: 37.94, y: 62.46, ok: "Gelenkspalt mit Gelenkschmiere", why: "verringert die Reibung, ernährt den Knorpel" },
+      { nr: 5, x: 81.82, y: 46.88, ok: "Gelenkkapsel", why: "umschließt das Gelenk, hält die Schmiere drin" },
+      { nr: 6, x: 11.82, y: 46.88, ok: "Band", why: "verbindet Knochen mit Knochen" }
+    ],
+    opts: ["Band", "Gelenkkapsel", "Gelenkknorpel", "Gelenkkopf", "Gelenkpfanne", "Gelenkspalt mit Gelenkschmiere", "Knochenmark", "Sehne"],
+    okText: "Alles richtig beschriftet! Jetzt vergleicht ihr mit dem Klassenskelett." });
+  quiz("quiz3", "q3_", [
+    { q: "Welche Aufgabe hat der Gelenkknorpel?", o: [
+      { l: "B", t: "Er ist glatt und elastisch und dämpft Stöße." }, { l: "K", t: "Er bildet das Blut." }, { l: "W", t: "Er verbindet Muskeln mit Knochen." }] },
+    { q: "Welche Aufgabe hat die Gelenkschmiere?", o: [
+      { l: "F", t: "Sie lässt die Knochen wachsen." }, { l: "O", t: "Sie macht die Knochen hart." }, { l: "A", t: "Sie verringert die Reibung und ernährt den Knorpel." }] },
+    { q: "Was verbinden die Bänder?", o: [
+      { l: "N", t: "Knochen mit Knochen, damit das Gelenk stabil bleibt" }, { l: "T", t: "Muskel mit Muskel" }, { l: "S", t: "Haut mit Knochen" }] },
+    { q: "Am Klassenskelett halten Draht, Schrauben oder Federn die Knochen zusammen. Welche Teile eines echten Gelenks ersetzen sie?", o: [
+      { l: "L", t: "Knorpel und Gelenkschmiere" }, { l: "D", t: "Bänder und Gelenkkapsel" }, { l: "M", t: "Gelenkkopf und Gelenkpfanne" }] }
+  ]);
+  laurelMC("3", [
+    { t: "Über eigene kleine Blutgefäße im Knorpel.", fb: "Im Steckbrief steht: Knorpel hat keine Blutgefäße." },
+    { t: "Gar nicht, Knorpel braucht keine Nährstoffe.", fb: "Jedes lebende Gewebe braucht Nährstoffe." },
+    { t: "Bei Bewegung wird er wie ein Schwamm zusammengedrückt und saugt danach frische Gelenkschmiere auf.", ok: 1, fb: "Genau! Druck und Entlastung im Wechsel pumpen Nährstoffe in den Knorpel. Darum brauchen Gelenke Bewegung." }
+  ]);
+
+  /* ==================================================== 4 Sprechstunde */
+  [["p1", { q: "Was ist bei Leon vermutlich verletzt?", o: [
+      { l: "R", t: "Die Gelenkschmiere ist ausgelaufen." }, { l: "F", t: "Ein Band im Knie, zum Beispiel ein Kreuzband." }, { l: "M", t: "Sein Oberschenkelknochen ist zu kurz." }] }],
+   ["p2", { q: "Welche Form muss Ilses künstliches Hüftgelenk haben?", o: [
+      { l: "I", t: "eine Kugel in einer Pfanne" }, { l: "A", t: "eine Walze in einer Rinne" }, { l: "O", t: "ein Zapfen in einem Ring" }] }],
+   ["p3", { q: "Was sagt ihr Mia?", o: [
+      { l: "E", t: "„Dabei brechen jedes Mal kleine Knochenstücke ab.“" }, { l: "S", t: "„Dabei reißen jedes Mal deine Bänder.“" }, { l: "T", t: "„In der Gelenkschmiere entsteht schlagartig ein Gasbläschen. Das ist meist harmlos.“" }] }]
+  ].forEach(function (p) { mc(p[0], p[1].q, p[1].o, function (k, b, el) { markOnly(el, b); }, true); });
+  $("l4check").addEventListener("click", function () {
+    var x = num($("l4in").value), ok = x >= 295 && x <= 305;
+    laurelMsg("4", ok, ok ? "Richtig: 75 kg · 4 = 300 kg. Das ist so viel wie vier Erwachsene! Knorpel und Menisken halten das ein Leben lang aus, wenn man sie pflegt." : "Noch nicht. Rechnet 75 kg · 4.");
+  });
+
+  /* ---- Schlösser (Codes) */
+  var LOCKS = {
+    1: { ok: ["KNIE"], gate: function () { if (!S.vals.map1) { lockMsg("msg1", false, "Beschriftet zuerst oben das Röntgenbild."); return false; } return true; } },
+    2: { ok: ["DREH"], gate: function () { if (!S.vals.typ2) { lockMsg("msg2", false, "Ordnet zuerst oben die Gelenktypen zu."); return false; } return true; } },
+    3: { ok: ["BAND"], gate: function () { if (!S.vals.auf3) { lockMsg("msg3", false, "Beschriftet zuerst oben den Schnitt."); return false; } return true; } },
+    4: { ok: ["FIT"] }
+  };
+  function checkLock(n) {
+    var L = LOCKS[n], v = norm($("code" + n).value);
+    if (L.gate && !L.gate()) return;
+    if (L.ok.indexOf(v) >= 0) {
+      lockMsg("msg" + n, true, n < CH ? "Befund abgeschlossen! Der nächste Befund öffnet sich …" : "Befund abgeschlossen! Alle vier Befunde geschafft …");
+      unlock(n); setTimeout(function () { goNext(n); }, 1100);
+    } else lockMsg("msg" + n, false, v ? "Dieser Code passt nicht. Prüft eure Antworten noch einmal." : "Bitte einen Code eintippen.");
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-lock]"); if (b) checkLock(Number(b.getAttribute("data-lock"))); });
+  [1, 2, 3, 4].forEach(function (n) { $("code" + n).addEventListener("keydown", function (e) { if (e.key === "Enter") checkLock(n); }); });
+
+  /* ---- Gelenkquiz (vor dem Zertifikat) */
+  // Keine Schülernamen im (öffentlichen) Quelltext: Klassenliste über #namen=Vorname1,Vorname2,…
+  // (oder die gespeicherte Liste aus Duftwerkstatt/Nahrungsmittelrallye auf diesem iPad). Ohne Liste freie Namensfelder.
+  var NAMEN = (function () {
+    var KEYN = "nawi-extra-gelenke-klassenliste", m = /[#&]namen=([^&]*)/.exec(location.hash), list = [];
+    try {
+      if (m) {
+        list = decodeURIComponent(m[1]).split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x; });
+        localStorage.setItem(KEYN, JSON.stringify(list));
+        history.replaceState(null, "", location.pathname + location.search);
+      } else list = JSON.parse(localStorage.getItem(KEYN) || localStorage.getItem("nawi10-klassenliste") || localStorage.getItem("nawi07-klassenliste") || "[]");
+    } catch (e) {}
+    return list.sort(function (a, b) { return a.localeCompare(b, "de"); });
+  })();
+  var LQ_MIN = 6;
+  var LQ_TEILE = { 1: "🦴 Skelett und Gelenktypen", 2: "🔬 Aufbau eines Gelenks", 3: "🩺 Gesunde Gelenke" };
+  // erste Antwort richtig, Reihenfolge je iPad einmal gemischt und gespeichert
+  var LQ = [
+    { s: 1, q: "Was ist ein Gelenk?", o: ["eine bewegliche Verbindung zwischen Knochen", "ein besonders harter Knochen", "ein Muskel, der die Knochen bewegt", "eine feste Verbindung wie im Schädel"], w: "Gelenke verbinden Knochen beweglich. Die Schädelknochen sind dagegen fest verwachsen." },
+    { s: 1, q: "Welche beiden Gelenke sind Kugelgelenke?", o: ["Schultergelenk und Hüftgelenk", "Kniegelenk und Ellenbogengelenk", "Handgelenk und Kniegelenk", "Schultergelenk und Ellenbogengelenk"], w: "Schulter und Hüfte: Kugel in Pfanne, Bewegung in alle Richtungen." },
+    { s: 1, q: "Welcher Gelenktyp erlaubt nur Beugen und Strecken?", o: ["Scharniergelenk", "Kugelgelenk", "Sattelgelenk", "Eigelenk"], w: "Das Scharniergelenk bewegt sich wie eine Tür, zum Beispiel im Ellenbogen." },
+    { s: 1, q: "Wo sitzt ein Sattelgelenk?", o: ["am Daumen, an der Handwurzel", "im Knie", "in der Hüfte", "zwischen 1. und 2. Halswirbel"], w: "Das Daumensattelgelenk bewegt sich in zwei Richtungen. So können wir greifen." },
+    { s: 1, q: "Mit welchem Gelenktyp schüttelt ihr den Kopf für „Nein“?", o: ["Drehgelenk", "Kugelgelenk", "Scharniergelenk", "Eigelenk"], w: "Zwischen 1. und 2. Halswirbel dreht sich ein Zapfen in einem Ring." },
+    { s: 2, q: "Welche Schicht überzieht Gelenkkopf und Gelenkpfanne?", o: ["Gelenkknorpel", "Gelenkkapsel", "Bänder", "Sehnen"], w: "Der Gelenkknorpel ist glatt und elastisch und dämpft Stöße." },
+    { s: 2, q: "Welche Aufgabe hat die Gelenkschmiere?", o: ["Sie verringert die Reibung und ernährt den Knorpel.", "Sie macht die Knochen hart.", "Sie verbindet Muskeln mit Knochen.", "Sie bildet das Blut."], w: "Die Gelenkschmiere im Gelenkspalt wirkt wie Öl und versorgt den Knorpel." },
+    { s: 2, q: "Was verbindet im Gelenk Knochen mit Knochen und hält es stabil?", o: ["Bänder", "Gelenkschmiere", "Gelenkknorpel", "Gelenkspalt"], w: "Bänder sind feste Gurte. Reißt ein Band, wird das Gelenk wackelig." },
+    { s: 3, q: "Warum ist Bewegung gut für die Gelenke?", o: ["Der Knorpel wird nur durch Bewegung gut mit Gelenkschmiere versorgt.", "Bei Bewegung wachsen neue Gelenke.", "Bewegung macht die Knochen weicher.", "Bewegung füllt den Gelenkspalt mit Blut."], w: "Knorpel hat keine Blutgefäße. Er saugt bei Bewegung Gelenkschmiere auf wie ein Schwamm." },
+    { s: 3, q: "Beim Treppabgehen trägt das Knie etwa das 3-Fache des Körpergewichts. Ein Kind wiegt 40 kg. Wie viel trägt sein Knie?", o: ["so viel wie etwa 120 kg", "so viel wie etwa 43 kg", "so viel wie etwa 13 kg", "so viel wie etwa 400 kg"], w: "40 kg · 3 = 120 kg." }
+  ];
+
+  /* ---- Gelenkquiz: Ablauf (Baustein aus der Nahrungsmittelrallye) */
+  var lqTimer = null;
+  function LQS() { if (!S.vals.lq) S.vals.lq = { ans: {} }; return S.vals.lq; }
+  function lqLeft() { var d = LQS(); return d.t0 ? LQ_MIN * 60000 - (Date.now() - d.t0) : LQ_MIN * 60000; }
+  function lqOptions(sel, list, ph) { sel.innerHTML = '<option value="">' + ph + "</option>" + list.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join(""); }
+  function renderLQ() {
+    var d = LQS();
+    $("lqSetup").classList.toggle("hidden", !!d.t0);
+    $("lqRun").classList.toggle("hidden", !d.t0);
+    $("lqDone").classList.toggle("hidden", !d.done);
+    if (!d.t0) {
+      [0, 1, 2].forEach(function (i) {
+        var sel = $("lqN" + i);
+        if (!NAMEN.length) {
+          if (sel.tagName === "SELECT") {
+            var inp = document.createElement("input");
+            inp.id = sel.id; inp.maxLength = 24; inp.autocomplete = "off"; inp.placeholder = i < 2 ? "Vorname" : "Vorname (optional)";
+            sel.parentNode.replaceChild(inp, sel); sel = inp;
+            if (S.names[i]) sel.value = S.names[i].trim();
+          }
+          return;
+        }
+        if (!sel.options.length) lqOptions(sel, NAMEN, i < 2 ? "– Name wählen –" : "– niemand –");
+        if (!sel.value && S.names[i]) {
+          var t = S.names[i].trim().toLowerCase();
+          var hit = NAMEN.filter(function (n) { return n.toLowerCase() === t; })[0] || NAMEN.filter(function (n) { return t && n.toLowerCase().indexOf(t) === 0; })[0];
+          if (hit) sel.value = hit;
+        }
+      });
+      return d;
+    }
+    $("lqTeam").textContent = "👥 " + d.team.join(" & ");
+    if (!$("lqQs").childNodes.length) {
+      var hq = "", last = 0;
+      LQ.forEach(function (q, i) {
+        if (q.s !== last) { hq += '<p class="lq-part">' + LQ_TEILE[q.s] + "</p>"; last = q.s; }
+        hq += '<div class="q" id="lq_' + i + '"></div>';
+      });
+      $("lqQs").innerHTML = hq;
+      LQ.forEach(function (q, i) {
+        mc("lq_" + i, (i + 1) + ". " + q.q, d.order[i].map(function (k) { return { t: q.o[k] }; }), function (pos, b, el) {
+          if (LQS().done) return;
+          markOnly(el, b); LQS().ans[i] = d.order[i][pos]; save(); lqCount();
+        });
+      });
+    }
+    LQ.forEach(function (q, i) {
+      var el = $("lq_" + i), pick = d.ans[i];
+      el.querySelectorAll(".opt").forEach(function (b, pos) {
+        var k = d.order[i][pos];
+        b.classList.remove("sel", "ok", "bad");
+        if (d.done) { b.disabled = true; if (k === 0) b.classList.add("ok"); else if (k === pick) b.classList.add("bad"); }
+        else if (k === pick) b.classList.add("sel");
+      });
+      var fb = el.querySelector(".fb");
+      if (d.done) { var ok = pick === 0; fb.className = "fb " + (ok ? "ok" : "bad"); fb.textContent = (ok ? "Richtig! " : (pick == null ? "Nicht beantwortet. " : "Leider nicht. ")) + q.w; }
+      else { fb.className = "fb"; fb.textContent = ""; }
+    });
+    $("lqSubmit").classList.toggle("hidden", !!d.done);
+    lqCount();
+    if (d.done) {
+      $("lqScore").textContent = "📋 " + d.score + " von " + LQ.length + " Punkten";
+      $("lqTimer").textContent = "fertig"; $("lqTimerBox").classList.remove("low");
+      if (lqTimer) { clearInterval(lqTimer); lqTimer = null; }
+    } else if (!lqTimer) { lqTimer = setInterval(lqTick, 1000); lqTick(); }
+    return d;
+  }
+  function lqCount() { var d = LQS(), n = Object.keys(d.ans).length; $("lqCount").textContent = d.done ? "" : n + " von " + LQ.length + " beantwortet"; }
+  function lqTick() {
+    var d = LQS(); if (d.done || !d.t0) return;
+    var left = lqLeft();
+    $("lqTimer").textContent = "⏱ " + fmt(Math.max(0, left));
+    $("lqTimerBox").classList.toggle("low", left < 60000);
+    if (left <= 0) lqSubmit(true);
+  }
+  function lqSubmit(auto) {
+    var d = LQS(); if (d.done) return;
+    var n = Object.keys(d.ans).length;
+    if (!auto && n < LQ.length && d.warned !== n) {
+      d.warned = n; chk("lqFb", "warn", "Ihr habt erst " + n + " von " + LQ.length + " Fragen beantwortet. Fehlende zählen als falsch. Tippt noch einmal auf Abgeben, wenn ihr wirklich fertig seid.");
+      return;
+    }
+    d.done = true; d.t1 = Date.now();
+    d.score = LQ.reduce(function (s, q, i) { return s + (d.ans[i] === 0 ? 1 : 0); }, 0);
+    save();
+    chk("lqFb", auto ? "warn" : "ok", auto ? "Die Zeit ist um, eure Antworten wurden abgegeben." : "Abgegeben! Greta hat eure Antworten geprüft.");
+    fillEnd();
+    $("lqDone").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("lqSubmit").addEventListener("click", function () { lqSubmit(false); });
+  $("lqStart").addEventListener("click", function () {
+    var d = LQS();
+    var team = [0, 1, 2].map(function (i) { return $("lqN" + i).value.trim(); }).filter(function (x) { return x; });
+    if (!$("lqN0").value.trim()) { chk("lqSetupFb", "bad", "Wählt mindestens ein Teammitglied aus."); return; }
+    if (team.length !== new Set(team.map(function (x) { return x.toLowerCase(); })).size) { chk("lqSetupFb", "bad", "Jeder Name darf nur einmal vorkommen."); return; }
+    d.team = team;
+    d.order = LQ.map(function (q) { return shuffle(q.o.map(function (_, k) { return k; })); });
+    d.ans = {}; d.t0 = Date.now(); save();
+    $("lqSetupFb").className = "check";
+    renderLQ();
+    $("lqRun").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* ---- Fun Facts (Schnellläufer:innen, zählen nicht) */
+  (function () {
+    var F = [
+      { q: "Wie viele Knochen hat ein neugeborenes Baby ungefähr?", o: [{ t: "etwa 100", fb: "Leider nicht. Es sind fast 300." }, { t: "fast 300, viele wachsen später zusammen", ok: 1, fb: "Richtig! Zum Beispiel wachsen Schädelknochen und Teile des Beckens zusammen. Am Ende bleiben 206." }, { t: "genau 206, wie bei Erwachsenen", fb: "Leider nicht. Babys haben mehr Knochenteile." }] },
+      { q: "Wo sitzt der kleinste Knochen des Menschen?", o: [{ t: "im kleinen Zeh", fb: "Leider nicht. Er sitzt im Ohr." }, { t: "im Ohr: der Steigbügel, nur etwa 3 mm groß", ok: 1, fb: "Richtig! Der Steigbügel überträgt den Schall. Auch zwischen den winzigen Gehörknöchelchen sitzen Gelenke." }, { t: "in der Nasenspitze", fb: "Leider nicht. Die Nasenspitze ist aus Knorpel." }] },
+      { q: "Warum seid ihr morgens etwa 1 cm größer als abends?", o: [{ t: "Die Knochen wachsen nachts.", fb: "Leider nicht. Es liegt an den Bandscheiben." }, { t: "Die Muskeln sind morgens länger.", fb: "Leider nicht. Es liegt an den Bandscheiben." }, { t: "Die Bandscheiben zwischen den Wirbeln werden tagsüber zusammengedrückt und saugen sich nachts wieder voll.", ok: 1, fb: "Richtig! Die Bandscheiben sind Knorpelpolster. Im Liegen nehmen sie wieder Flüssigkeit auf, genau wie der Gelenkknorpel." }] }
+    ];
+    var h = ""; F.forEach(function (_, i) { h += '<div class="q" id="fun' + i + '"></div>'; }); $("fun").innerHTML = h;
+    F.forEach(function (f, i) { judgedMC("fun" + i, f.q, f.o); });
+  })();
+
+  /* ---- Zertifikat als Vektor-PDF (AirDrop über das Teilen-Menü) */
+  // ---------- Vektor-PDF aus Canvas-Zeichenbefehlen (Baustein aus Rosas Säurelabor; hier zusätzlich Titel/Subject als UTF-16, Subject = Teamdaten als JSON für erzeugen.py) ----------
+  // vecPdf(draw, w, h, titel): ruft draw(canvas) mit einem aufzeichnenden Kontext auf und schreibt die Befehle als
+  // PDF-Vektorgrafik (Pfade, Linien, Text in den eingebauten Schriften Helvetica, Courier, Times; nichts eingebettet).
+  // Griechisch (α, β, Δ …) und ≤ ≥ − → über die Schrift Symbol, Zeichen wie ✓ ✗ ▸ ★ ☐ als Vektorpfade; nur Zeichen ohne Entsprechung (z. B. ł, ı in Namen)
+  // kommen als hochaufgelöstes Bild in die Datei. Die Vorschau auf dem Canvas nutzt dieselben Schriften, damit beides gleich aussieht.
+  const PDF_SANS = 'Helvetica, Arial, sans-serif', PDF_MONO = 'Courier, "Courier New", monospace', PDF_SERIF = 'Times, "Times New Roman", serif';
+  function P2D(d){ const p = new Path2D(d); p.d = d; return p; }
+  function vecPdf(draw, wPx, hPx, title, subject){
+    const PW = 841.89, PH = PW * hPx / wPx, k = PW / wPx;
+    const n = v => (Math.round(v * 1000) / 1000).toString();
+    const mc = document.createElement('canvas').getContext('2d');
+    const out = [], imgs = [], fontsUsed = [];
+    let S = { m:[1, 0, 0, 1, 0, 0], fill:'#000', stroke:'#000', lw:1, font:'10px sans-serif', align:'left', ls:0, dash:[], cap:0, join:0, alpha:1 };
+    const stack = []; let path = [], cur = null, start = null;
+    const T = (x, y) => [S.m[0] * x + S.m[2] * y + S.m[4], S.m[1] * x + S.m[3] * y + S.m[5]];
+    const sc = () => Math.sqrt(Math.abs(S.m[0] * S.m[3] - S.m[1] * S.m[2]));
+    const D = (x, y) => { const [u, v] = T(x, y); return n(u * k) + ' ' + n((hPx - v) * k); };
+    const mul = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
+    function col(c){
+      let r = 0, g = 0, b = 0, a = 1; c = String(c).trim();
+      if (c[0] === '#'){ if (c.length === 4) c = '#' + [...c.slice(1)].map(x => x + x).join(''); r = parseInt(c.slice(1, 3), 16); g = parseInt(c.slice(3, 5), 16); b = parseInt(c.slice(5, 7), 16); }
+      else { const m = c.match(/rgba?\(([^)]+)\)/); if (m){ const p = m[1].split(',').map(parseFloat); [r, g, b] = p; if (p.length > 3) a = p[3]; } else if (c === '#fff' || c === 'white') r = g = b = 255; }
+      a *= S.alpha;   // Transparenz auf weißem Grund vorab mischen
+      return [r, g, b].map(v => n(1 - a * (1 - v / 255))).join(' ');
+    }
+    function fontInfo(css){
+      const m = css.match(/^(.*?)(\d*\.?\d+)px\s+(.+)$/) || ['', '', '10', 'sans-serif'];
+      const pre = m[1], size = parseFloat(m[2]), fam = m[3];
+      const bold = /bold|[6-9]00/.test(pre), ital = /italic|oblique/.test(pre);
+      const base = /courier|menlo|mono/i.test(fam) ? 'mono' : /times|serif|cursive|script|snell|chancery/i.test(fam) && !/sans-serif/i.test(fam) ? 'serif' : 'sans';
+      const name = base === 'mono' ? 'Courier' + (bold || ital ? '-' + (bold ? 'Bold' : '') + (ital ? 'Oblique' : '') : '')
+        : base === 'serif' ? 'Times-' + (bold && ital ? 'BoldItalic' : bold ? 'Bold' : ital ? 'Italic' : 'Roman')
+        : 'Helvetica' + (bold || ital ? '-' + (bold ? 'Bold' : '') + (ital ? 'Oblique' : '') : '');
+      const cssStd = `${ital ? 'italic ' : ''}${bold ? 'bold ' : ''}${size}px ${base === 'mono' ? PDF_MONO : base === 'serif' ? PDF_SERIF : PDF_SANS}`;
+      return { size, name, cssStd };
+    }
+    const width = (s, f) => { mc.font = f.cssStd; return mc.measureText(s).width + S.ls * [...s].length; };
+    const WA = { '€':0x80, '‚':0x82, '„':0x84, '…':0x85, '‘':0x91, '’':0x92, '“':0x93, '”':0x94, '•':0x95, '–':0x96, '—':0x97 };
+    // Griechisch und Mathezeichen über die eingebaute Schrift Symbol
+    const GR = {}; [...'αβγδεζηθικλμνξοπρςστυφχψω'].forEach((c, i) => { GR[c] = 'abgdezhqiklmnxoprVstufcyw'.charCodeAt(i); });
+    [...'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ'].forEach((c, i) => { GR[c] = 'ABGDEZHQIKLMNXOPRSTUFCYW'.charCodeAt(i); });
+    Object.assign(GR, { '−':0x2D, '≤':0xA3, '≥':0xB3, '≈':0xBB, '≠':0xB9, '∞':0xA5, '→':0xAE, '←':0xAC, '↔':0xAB, '⇒':0xDE, '∙':0xD7, '√':0xD6, '∑':0xE5 });
+    const waCode = ch => { const c = ch.codePointAt(0); return c < 0x80 || (c >= 0xA0 && c <= 0xFF) ? c : WA[ch] || null; };
+    // Symbole als Vektorpfade im Em-Quadrat (x nach rechts, y nach oben, Grundlinie 0)
+    const SYM = {
+      '✓':{ s:[[.1, .38, .36, .1, .9, .72]] }, '✔':{ s:[[.1, .38, .36, .1, .9, .72]] },
+      '✗':{ s:[[.15, .1, .8, .7], [.15, .7, .8, .1]] }, '✘':{ s:[[.15, .1, .8, .7], [.15, .7, .8, .1]] },
+      '▸':{ f:[[.18, .1, .18, .62, .72, .36]] }, '▶':{ f:[[.12, 0, .12, .72, .85, .36]] },
+      '☐':{ s:[[.1, -.02, .78, -.02, .78, .66, .1, .66, .1, -.02]] },
+      '★':{ f:[[.5, .78, .61, .47, .94, .46, .68, .26, .77, -.06, .5, .13, .23, -.06, .32, .26, .06, .46, .39, .47]] },
+      '→':{ s:[[.08, .3, .86, .3], [.6, .52, .86, .3, .6, .08]] }
+    };
+    function addFont(name){ if (!fontsUsed.includes(name)) fontsUsed.push(name); return 'F' + (fontsUsed.indexOf(name) + 1); }
+    function fillText(s, x, y){
+      const f = fontInfo(S.font), total = width(s, f);
+      let x0 = S.align === 'center' ? x - total / 2 : S.align === 'right' || S.align === 'end' ? x - total : x;
+      const runs = []; for (const ch of s){ const t = waCode(ch) != null ? 'w' : GR[ch] ? 'g' : SYM[ch] ? 's' : 'r'; const last = runs[runs.length - 1]; if (last && last.t === t && t !== 's') last.s += ch; else runs.push({ t, s:ch }); }
+      const em = f.size * sc() * k, c = col(S.fill);
+      for (const r of runs){
+        const w = width(r.s, f), [u, v] = T(x0, y), X = u * k, Y = (hPx - v) * k;
+        if (r.t === 'w' || r.t === 'g'){
+          const g = r.t === 'g', hex = [...r.s].map(ch => (g ? GR[ch] : waCode(ch)).toString(16).padStart(2, '0')).join('');
+          out.push(`BT /${addFont(g ? 'Symbol' : f.name)} ${n(em)} Tf ${n(S.ls * sc() * k)} Tc ${c} rg 1 0 0 1 ${n(X)} ${n(Y)} Tm <${hex}> Tj ET`);
+        } else if (r.t === 's'){
+          const g = SYM[r.s], ox = X + (w * sc() * k - .9 * em) / 2, P = (a, b) => n(ox + a * em) + ' ' + n(Y + b * em);
+          for (const pl of g.s || []){ let d = `${P(pl[0], pl[1])} m`; for (let i = 2; i < pl.length; i += 2) d += ` ${P(pl[i], pl[i + 1])} l`; out.push(`${c} RG ${n(em * .1)} w 1 J 1 j [] 0 d ${d} S`); }
+          for (const pl of g.f || []){ let d = `${P(pl[0], pl[1])} m`; for (let i = 2; i < pl.length; i += 2) d += ` ${P(pl[i], pl[i + 1])} l`; out.push(`${c} rg ${d} h f`); }
+        } else {
+          // Rückfall: dieser Abschnitt als Bild (etwa 24 Pixel pro Millimeter)
+          const cvx = document.createElement('canvas'), pxMm = wPx / (PW / 72 * 25.4);
+          const res = 24 * sc() / pxMm, wpx = Math.ceil((w + f.size * .2) * res), hpx = Math.ceil(f.size * 1.45 * res);
+          cvx.width = wpx; cvx.height = hpx; const cc = cvx.getContext('2d'); cc.fillStyle = '#fff'; cc.fillRect(0, 0, wpx, hpx);
+          cc.scale(res, res); cc.font = f.cssStd; cc.fillStyle = S.fill; cc.fillText(r.s, f.size * .1, f.size * 1.1);
+          const bin = atob(cvx.toDataURL('image/jpeg', .95).split(',')[1]), jpg = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) jpg[i] = bin.charCodeAt(i);
+          imgs.push({ jpg, w:wpx, h:hpx });
+          const [ul, vt] = T(x0 - f.size * .1, y - f.size * 1.1), bw = wpx / res * sc() * k, bh = hpx / res * sc() * k;
+          out.push(`q ${n(bw)} 0 0 ${n(bh)} ${n(ul * k)} ${n((hPx - vt) * k - bh)} cm /Im${imgs.length} Do Q`);
+        }
+        x0 += w;
+      }
+    }
+    // SVG-Pfaddaten (für Path2D-Formen) in Pfadbefehle übersetzen
+    function svgPath(d){
+      const tok = d.match(/[a-zA-Z]|-?\d*\.?\d+(?:e[-+]?\d+)?/g) || [], res = [];
+      let i = 0, cmd = '', x = 0, y = 0, sx = 0, sy = 0, cx = 0, cy = 0;
+      const num = () => parseFloat(tok[i++]);
+      while (i < tok.length){
+        if (/[a-zA-Z]/.test(tok[i])) cmd = tok[i++];
+        const rel = cmd === cmd.toLowerCase(), C = cmd.toUpperCase(), ox = rel ? x : 0, oy = rel ? y : 0;
+        if (C === 'M'){ x = ox + num(); y = oy + num(); sx = x; sy = y; res.push(`${D(x, y)} m`); cmd = rel ? 'l' : 'L'; }
+        else if (C === 'L'){ x = ox + num(); y = oy + num(); res.push(`${D(x, y)} l`); }
+        else if (C === 'H'){ x = (rel ? x : 0) + num(); res.push(`${D(x, y)} l`); }
+        else if (C === 'V'){ y = (rel ? y : 0) + num(); res.push(`${D(x, y)} l`); }
+        else if (C === 'C'){ const a = [ox + num(), oy + num(), ox + num(), oy + num(), ox + num(), oy + num()]; res.push(`${D(a[0], a[1])} ${D(a[2], a[3])} ${D(a[4], a[5])} c`); cx = a[2]; cy = a[3]; x = a[4]; y = a[5]; continue; }
+        else if (C === 'S'){ const a = [2 * x - cx, 2 * y - cy, ox + num(), oy + num(), ox + num(), oy + num()]; res.push(`${D(a[0], a[1])} ${D(a[2], a[3])} ${D(a[4], a[5])} c`); cx = a[2]; cy = a[3]; x = a[4]; y = a[5]; continue; }
+        else if (C === 'Q'){ const qx = ox + num(), qy = oy + num(), ex = ox + num(), ey = oy + num(); res.push(`${D(x + 2 / 3 * (qx - x), y + 2 / 3 * (qy - y))} ${D(ex + 2 / 3 * (qx - ex), ey + 2 / 3 * (qy - ey))} ${D(ex, ey)} c`); x = ex; y = ey; }
+        else if (C === 'Z'){ res.push('h'); x = sx; y = sy; }
+        else i++;
+        cx = x; cy = y;
+      }
+      return res.join(' ');
+    }
+    const strokeState = () => `${col(S.stroke)} RG ${n(S.lw * sc() * k)} w ${S.cap} J ${S.join} j [${S.dash.map(d => n(d * sc() * k)).join(' ')}] 0 d`;
+    function arcTo(x, y, r, a0, a1, ccw){
+      let sweep = a1 - a0;
+      if (!ccw && sweep < 0) sweep = sweep % (2 * Math.PI) + 2 * Math.PI; if (ccw && sweep > 0) sweep = sweep % (2 * Math.PI) - 2 * Math.PI;
+      if (Math.abs(sweep) > 2 * Math.PI) sweep = Math.sign(sweep) * 2 * Math.PI;
+      const segs = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2))), da = sweep / segs, h = 4 / 3 * Math.tan(da / 4);
+      const p0 = [x + r * Math.cos(a0), y + r * Math.sin(a0)];
+      path.push(`${D(p0[0], p0[1])} ${cur ? 'l' : 'm'}`); if (!cur) start = p0;
+      let a = a0;
+      for (let s = 0; s < segs; s++){
+        const b = a + da, c1 = [x + r * (Math.cos(a) - h * Math.sin(a)), y + r * (Math.sin(a) + h * Math.cos(a))], c2 = [x + r * (Math.cos(b) + h * Math.sin(b)), y + r * (Math.sin(b) - h * Math.cos(b))], e = [x + r * Math.cos(b), y + r * Math.sin(b)];
+        path.push(`${D(c1[0], c1[1])} ${D(c2[0], c2[1])} ${D(e[0], e[1])} c`); a = b; cur = e;
+      }
+    }
+    const ctx = {
+      get fillStyle(){ return S.fill; }, set fillStyle(v){ S.fill = v; },
+      get strokeStyle(){ return S.stroke; }, set strokeStyle(v){ S.stroke = v; },
+      get lineWidth(){ return S.lw; }, set lineWidth(v){ S.lw = v; },
+      get font(){ return S.font; }, set font(v){ S.font = v; },
+      get textAlign(){ return S.align; }, set textAlign(v){ S.align = v; },
+      get letterSpacing(){ return S.ls + 'px'; }, set letterSpacing(v){ S.ls = parseFloat(v) || 0; },
+      get lineCap(){ return S.cap; }, set lineCap(v){ S.cap = { butt:0, round:1, square:2 }[v] || 0; },
+      get lineJoin(){ return S.join; }, set lineJoin(v){ S.join = { miter:0, round:1, bevel:2 }[v] || 0; },
+      get globalAlpha(){ return S.alpha; }, set globalAlpha(v){ S.alpha = v; },
+      textBaseline:'alphabetic',
+      save(){ stack.push({ ...S, m:S.m.slice(), dash:S.dash.slice() }); },
+      restore(){ if (stack.length) S = stack.pop(); },
+      setTransform(a, b, c, d, e, f){ S.m = [a, b, c, d, e, f]; },
+      transform(a, b, c, d, e, f){ S.m = mul(S.m, [a, b, c, d, e, f]); },
+      translate(x, y){ S.m = mul(S.m, [1, 0, 0, 1, x, y]); },
+      scale(x, y){ S.m = mul(S.m, [x, 0, 0, y, 0, 0]); },
+      rotate(a){ const c = Math.cos(a), s = Math.sin(a); S.m = mul(S.m, [c, s, -s, c, 0, 0]); },
+      setLineDash(a){ S.dash = (a || []).slice(); }, getLineDash(){ return S.dash.slice(); },
+      beginPath(){ path = []; cur = null; },
+      moveTo(x, y){ path.push(`${D(x, y)} m`); cur = start = [x, y]; },
+      lineTo(x, y){ path.push(`${D(x, y)} ${cur ? 'l' : 'm'}`); if (!cur) start = [x, y]; cur = [x, y]; },
+      bezierCurveTo(a, b, c, d, e, f){ path.push(`${D(a, b)} ${D(c, d)} ${D(e, f)} c`); cur = [e, f]; },
+      quadraticCurveTo(qx, qy, x, y){ const [px, py] = cur || [qx, qy]; path.push(`${D(px + 2 / 3 * (qx - px), py + 2 / 3 * (qy - py))} ${D(x + 2 / 3 * (qx - x), y + 2 / 3 * (qy - y))} ${D(x, y)} c`); cur = [x, y]; },
+      closePath(){ path.push('h'); cur = start; },
+      rect(x, y, w, h){ path.push(`${D(x, y)} m ${D(x + w, y)} l ${D(x + w, y + h)} l ${D(x, y + h)} l h`); cur = start = [x, y]; },
+      roundRect(x, y, w, h, r){
+        r = Math.min(Array.isArray(r) ? r[0] : (r || 0), Math.abs(w) / 2, Math.abs(h) / 2); const q = r * (1 - .5523);
+        path.push(`${D(x + r, y)} m ${D(x + w - r, y)} l ${D(x + w - q, y)} ${D(x + w, y + q)} ${D(x + w, y + r)} c ${D(x + w, y + h - r)} l ${D(x + w, y + h - q)} ${D(x + w - q, y + h)} ${D(x + w - r, y + h)} c ${D(x + r, y + h)} l ${D(x + q, y + h)} ${D(x, y + h - q)} ${D(x, y + h - r)} c ${D(x, y + r)} l ${D(x, y + q)} ${D(x + q, y)} ${D(x + r, y)} c h`);
+        cur = start = [x, y];
+      },
+      arc(x, y, r, a0, a1, ccw){ arcTo(x, y, Math.max(r, 0), a0, a1, ccw); },
+      ellipse(x, y, rx, ry, rot, a0, a1, ccw){ ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.scale(rx, ry); arcTo(0, 0, 1, a0, a1, ccw); ctx.restore(); },
+      fill(p){ const d = p && p.d ? svgPath(p.d) : path.join(' '); if (d) out.push(`${col(S.fill)} rg ${d} f`); },
+      stroke(p){ const d = p && p.d ? svgPath(p.d) : path.join(' '); if (d) out.push(`${strokeState()} ${d} S`); },
+      fillRect(x, y, w, h){ out.push(`${col(S.fill)} rg ${D(x, y)} m ${D(x + w, y)} l ${D(x + w, y + h)} l ${D(x, y + h)} l h f`); },
+      strokeRect(x, y, w, h){ out.push(`${strokeState()} ${D(x, y)} m ${D(x + w, y)} l ${D(x + w, y + h)} l ${D(x, y + h)} l h S`); },
+      clearRect(){},
+      fillText(s, x, y){ fillText(String(s), x, y); },
+      measureText(s){ return { width:width(String(s), fontInfo(S.font)) }; }
+    };
+    draw({ width:wPx, height:hPx, getContext:() => ctx });
+    // Datei zusammensetzen
+    const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+    const add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+    const obj = (i, body) => { offs[i] = len; add(`${i} 0 obj\n${body}\nendobj\n`); };
+    const content = out.join('\n'), nF = fontsUsed.length, img0 = 5 + nF;
+    add('%PDF-1.4\n'); add(new Uint8Array([37, 199, 236, 143, 162, 10]));
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(PW)} ${n(PH)}] /Resources << /Font << ${fontsUsed.map((f, i) => `/F${i + 1} ${5 + i} 0 R`).join(' ')} >>${imgs.length ? ' /XObject << ' + imgs.map((m, i) => `/Im${i + 1} ${img0 + i} 0 R`).join(' ') + ' >>' : ''} >> /Contents 4 0 R >>`);
+    obj(4, `<< /Length ${enc.encode(content).length} >>\nstream\n${content}\nendstream`);
+    fontsUsed.forEach((f, i) => obj(5 + i, `<< /Type /Font /Subtype /Type1 /BaseFont /${f}${f === 'Symbol' ? '' : ' /Encoding /WinAnsiEncoding'} >>`));
+    imgs.forEach((m, i) => { offs[img0 + i] = len; add(`${img0 + i} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${m.w} /Height ${m.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${m.jpg.length} >>\nstream\n`); add(m.jpg); add('\nendstream\nendobj\n'); });
+    const info = img0 + imgs.length;
+    const u16 = t => '<FEFF' + [...String(t)].map(ch => { const c = ch.codePointAt(0); return c > 0xFFFF ? '' : c.toString(16).padStart(4, '0'); }).join('').toUpperCase() + '>';
+    obj(info, `<< /Title ${u16(title || '')}${subject ? ' /Subject ' + u16(subject) : ''} /Creator (Gelenk-Sprechstunde Greta Gelenkig) >>`);
+    const xref = len;
+    add(`xref\n0 ${info + 1}\n0000000000 65535 f \n` + Array.from({ length:info }, (_, i) => String(offs[i + 1]).padStart(10, '0') + ' 00000 n \n').join(''));
+    add(`trailer\n<< /Size ${info + 1} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+    return new Blob(parts, { type:'application/pdf' });
+  }
+  function certTeam() { var d = S.vals.lq; return d && d.team && d.team.length ? d.team.slice() : S.names.filter(function (x) { return x; }); }
+  function aufzDe(l) { return l.length < 2 ? (l[0] || "Unser Team") : l.slice(0, -1).join(", ") + " und " + l[l.length - 1]; }
+  var LEAF = P2D("M0 -2.1 C1.6 -1 1.6 1 0 2.1 C-1.6 1 -1.6 -1 0 -2.1 Z");
+  function fallText() { return S.open >= 4 ? "Leon, Ilse und Mia ✓" : "–"; }
+  function zeile(k, text) { return S.vals[k] ? text : "–"; }
+  function drawCert(cv) {
+    var c = cv.getContext("2d"), u = cv.width / 297, team = certTeam(), d = S.vals.lq || {}, nl = nLaurel();
+    var TEAL = "#138a8a", TEALD = "#0b5f60", ROT = "#b3262e", ZART = "#cfe7e4", TINTE = "#22302f", TW = "#55615f", KN = "#f6eedc", KR = "#7a6448";
+    var SANS = PDF_SANS, MONO = PDF_MONO;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#fff"; c.fillRect(0, 0, cv.width, cv.height); c.setTransform(u, 0, 0, u, 0, 0);
+    c.lineJoin = "round"; c.lineCap = "round";
+    function rr(x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+    function T(s, x, y, size, col, font, align, weight) { c.font = (weight || "") + " " + size + "px " + font; c.fillStyle = col; c.textAlign = align || "center"; c.fillText(s, x, y); }
+    rr(10, 10, 277, 190, 5); c.strokeStyle = TEAL; c.lineWidth = 0.56; c.stroke();
+    rr(11.8, 11.8, 273.4, 186.4, 3.5); c.strokeStyle = ROT; c.lineWidth = 0.22; c.stroke();
+    // Kugelgelenk als Siegel: Pfanne, Kugel, Knochen; daneben Herzschlaglinie und Kreuz
+    c.beginPath(); c.moveTo(134, 35); c.lineTo(134, 30); c.lineTo(138, 30); c.arc(143, 30, 5, Math.PI, 0, true); c.lineTo(152, 30); c.lineTo(152, 35); c.closePath();
+    c.fillStyle = KN; c.fill(); c.strokeStyle = KR; c.lineWidth = 0.45; c.stroke();
+    c.beginPath(); c.moveTo(143, 28.5); c.lineTo(147.5, 17.5); c.strokeStyle = KR; c.lineWidth = 3.4; c.stroke(); c.strokeStyle = KN; c.lineWidth = 2.5; c.stroke();
+    c.beginPath(); c.arc(143, 29.2, 3.9, 0, 2 * Math.PI); c.fillStyle = KN; c.fill(); c.strokeStyle = KR; c.lineWidth = 0.45; c.stroke();
+    c.beginPath(); c.moveTo(118, 27); c.lineTo(124, 27); c.lineTo(126, 22); c.lineTo(128.5, 31); c.lineTo(130.5, 27); c.lineTo(131.5, 27); c.strokeStyle = TEAL; c.lineWidth = 0.7; c.stroke();
+    c.beginPath(); c.moveTo(155, 27); c.lineTo(156, 27); c.lineTo(158, 22); c.lineTo(160.5, 31); c.lineTo(162.5, 27); c.lineTo(168, 27); c.stroke();
+    c.beginPath(); c.arc(175, 27, 4.2, 0, 2 * Math.PI); c.fillStyle = "#eaf6f4"; c.fill(); c.strokeStyle = TEALD; c.lineWidth = 0.45; c.stroke();
+    c.beginPath(); c.moveTo(175, 24.6); c.lineTo(175, 29.4); c.moveTo(172.6, 27); c.lineTo(177.4, 27); c.strokeStyle = ROT; c.lineWidth = 0.9; c.stroke();
+    c.save(); c.letterSpacing = "1px"; T("MEDIZINZERTIFIKAT", 148.5, 44, 3.5, TW, MONO, "center", "bold"); c.restore();
+    T("Gelenk-Expert:innen", 148.5, 56, 10.5, TEALD, SANS, "center", "bold");
+    var wer = aufzDe(team), fs = 9; c.font = "bold " + fs + "px " + SANS;
+    while (c.measureText(wer).width > 240 && fs > 5) { fs -= 0.25; c.font = "bold " + fs + "px " + SANS; }
+    T(wer, 148.5, 68, fs, TINTE, SANS, "center", "bold");
+    var verb = team.length > 1 ? "haben" : "hat";
+    T(verb + " Gelenke am Skelett gefunden, Gelenktypen unterschieden, den Aufbau eines Gelenks erklärt", 148.5, 76.5, 4.1, TINTE, SANS);
+    T("und in der Sprechstunde von Dr. Greta Gelenkig drei Diagnosen gestellt.", 148.5, 82, 4.1, TINTE, SANS);
+    var rows = [["Röntgenbild", zeile("map1", "7 von 7 Gelenken benannt ✓")], ["Gelenktypen", zeile("typ2", "Kugel, Scharnier, Sattel, Dreh, Ei ✓")],
+      ["Blick ins Gelenk", zeile("auf3", "6 von 6 Teilen beschriftet ✓")], ["Sprechstunde", fallText()], ["Hilfen", String(nHints())], ["Lorbeeren", ""],
+      ["Gelenkquiz", d.done ? d.score + " von " + LQ.length + " Punkten" : "–"]];
+    rows.forEach(function (r, i) {
+      var y = 94 + i * 7;
+      T(r[0], 52, y, 3.8, TW, SANS, "left");
+      if (r[0] === "Lorbeeren") {
+        T(nl + " von 4", 102, y, 3.8, TINTE, MONO, "left", "bold");
+        for (var j = 0; j < 4; j++) {
+          var an = j < nl;
+          c.save(); c.translate(124 + j * 3.8, y - 1.3);
+          c.fillStyle = an ? "#e8f5ec" : "#ffffff"; c.fill(LEAF); c.strokeStyle = an ? "#2e7d4f" : "#cfc6b6"; c.lineWidth = 0.4; c.stroke(LEAF);
+          c.beginPath(); c.moveTo(0, -1.4); c.lineTo(0, 1.4); c.lineWidth = 0.25; c.stroke();
+          c.restore();
+        }
+      } else {
+        var s = r[1], f2 = 3.8; c.font = "bold " + f2 + "px " + MONO;
+        while (c.measureText(s).width > 140 && f2 > 2.4) { f2 -= 0.1; c.font = "bold " + f2 + "px " + MONO; }
+        T(s, 102, y, f2, TINTE, MONO, "left", "bold");
+      }
+      c.beginPath(); c.moveTo(50, y + 2.3); c.lineTo(247, y + 2.3); c.strokeStyle = ZART; c.lineWidth = 0.25; c.stroke();
+    });
+    rr(30, 148, 237, 18, 3); c.setLineDash([1.4, 1]); c.strokeStyle = TEAL; c.lineWidth = 0.3; c.stroke(); c.setLineDash([]);
+    T("Gelenke lieben Bewegung: Knorpel dämpft, Gelenkschmiere schmiert, Bänder halten zusammen.", 148.5, 155.5, 3.9, TINTE, SANS);
+    T("Lösungswort BEWEGUNG · Kugel-, Scharnier-, Sattel-, Dreh- und Eigelenk.", 148.5, 161.5, 3.9, TINTE, SANS);
+    var datum = new Date().toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+    T("Berlin, " + datum, 22, 187, 3.6, TW, SANS, "left");
+    T("Naturwissenschaften · Extra-Lernpfad · Gelenk-Sprechstunde", 22, 192.5, 3.6, TW, SANS, "left");
+    T("Greta Gelenkig", 245, 185.5, 10, TEALD, PDF_SERIF, "center", "italic bold");
+    c.beginPath(); c.moveTo(208, 188.5); c.lineTo(282, 188.5); c.strokeStyle = TW; c.lineWidth = 0.2; c.stroke();
+    T("Dr. Greta Gelenkig, Orthopädin der Sportklinik", 245, 193.5, 3.6, TW, SANS, "center");
+    c.textAlign = "left";
+  }
+  function certPdf() {
+    var team = certTeam(), d = S.vals.lq || {};
+    var name = "Medizinzertifikat " + (team.length ? team.join(" ") : "Gelenk-Sprechstunde") + ".pdf";
+    var daten = JSON.stringify({ team: team, lorbeeren: nLaurel(), hilfen: nHints(), punkte: d.done ? d.score : null, fragen: LQ.length, befunde: S.open });
+    return new File([vecPdf(drawCert, 1188, 840, name.replace(/\.pdf$/, ""), daten)], name, { type: "application/pdf" });
+  }
+  window.__gelenke = { certPdf: certPdf };
+  function certDownload(file) {
+    var url = URL.createObjectURL(file), a = document.createElement("a");
+    a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    $("certPdfMsg").textContent = "Gespeichert als „" + file.name + "“ (Dateien/Downloads). Von dort per AirDrop senden.";
+  }
+  $("certPdf").addEventListener("click", function () {
+    var file = certPdf(), m = $("certPdfMsg");
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: "Medizinzertifikat" })
+        .then(function () { m.textContent = "Gesendet! Danke, liebe Gelenk-Expert:innen."; })
+        .catch(function (e) { if (e && e.name === "AbortError") m.textContent = "Abgebrochen. Tippt noch einmal auf den Knopf."; else certDownload(file); });
+    } else certDownload(file);
+  });
+
+  /* ---- Abschluss */
+  function fillEnd() {
+    var dq = renderLQ();
+    $("cert").classList.toggle("hidden", !dq.done);
+    $("certNames").textContent = dq.team && dq.team.length ? dq.team.join(" & ") : (S.names.filter(function (x) { return x; }).join(" & ") || "Unser Team");
+    $("certMap").textContent = zeile("map1", "7 von 7 Gelenken benannt ✓");
+    $("certTyp").textContent = zeile("typ2", "Kugel, Scharnier, Sattel, Dreh, Ei ✓");
+    $("certAuf").textContent = zeile("auf3", "6 von 6 Teilen beschriftet ✓");
+    $("certFall").textContent = fallText();
+    $("certHints").textContent = String(nHints());
+    $("certLaurel").textContent = nLaurel() + " von 4";
+    $("certQuiz").textContent = dq.done ? dq.score + " von " + LQ.length + " Punkten" : "–";
+    var cf = $("confetti"), COL = ["#138a8a", "#b3262e", "#f5c542", "#2f8fe0", "#f6eedc"];
+    if (!cf.childNodes.length) for (var i = 0; i < 26; i++) {
+      var f = document.createElement("i");
+      f.style.left = (Math.random() * 100).toFixed(1) + "%"; f.style.animationDuration = (6 + Math.random() * 7).toFixed(1) + "s";
+      f.style.animationDelay = (-Math.random() * 10).toFixed(1) + "s"; f.style.background = COL[i % COL.length];
+      cf.appendChild(f);
+    }
+  }
+
+  /* ---- Start */
+  function renderStart() {
+    $("name1").value = S.names[0] || ""; $("name2").value = S.names[1] || ""; $("name3").value = S.names[2] || "";
+    $("s0state").textContent = S.end ? "✓ alle Befunde · Lösungswort BEWEGUNG" : (S.open ? "Befund " + S.open + " von 4 geschafft" : "");
+    $("start0").textContent = S.t0 ? (S.end ? "🩺 Zum Zertifikat" : "🩺 Weiterarbeiten") : "🩺 Sprechstunde starten";
+  }
+  $("start0").addEventListener("click", function () {
+    S.names = [$("name1").value.trim(), $("name2").value.trim(), $("name3").value.trim()];
+    if (!S.t0) S.t0 = Date.now();
+    save();
+    show(S.end ? CH + 1 : Math.max(1, Math.min(CH, S.open + 1)));
+  });
+
+  /* ---- Spielleitung */
+  if (/[?&]spielleitung\b/.test(location.search)) {
+    var p = $("slPanel"); p.classList.remove("hidden");
+    var pin = document.createElement("div");
+    pin.innerHTML = '<div class="lock-row" id="slPin"><input id="slPinIn" type="password" placeholder="PIN" style="font-family:JetBrains Mono,monospace;padding:0.5rem;border-radius:10px;border:2px solid #8a5cf0"><button class="btn ghost" id="slPinBtn">Öffnen</button></div>';
+    Array.prototype.forEach.call(p.children, function (c) { if (c.tagName !== "H3") c.classList.add("hidden"); });
+    p.appendChild(pin);
+    var openSL = function () {
+      if (norm($("slPinIn").value) === "KNOCHEN") { Array.prototype.forEach.call(p.children, function (c) { c.classList.remove("hidden"); }); pin.remove(); }
+    };
+    $("slPinBtn").addEventListener("click", openSL);
+    $("slPinIn").addEventListener("keydown", function (e) { if (e.key === "Enter") openSL(); });
+    $("slSkip").addEventListener("click", function () {
+      if (S.cur < 1 || S.cur > CH) return;
+      if (GATE[S.cur]) S.vals[GATE[S.cur]] = 1;
+      unlock(S.cur); goNext(S.cur);
+    });
+    $("slLq").addEventListener("click", function () { delete S.vals.lq; save(); $("lqQs").innerHTML = ""; $("lqFb").className = "check"; if (lqTimer) { clearInterval(lqTimer); lqTimer = null; } if (S.cur > CH) fillEnd(); });
+    $("slReset").addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) {} location.href = location.pathname + "?spielleitung"; });
+  }
+
+  /* ---- Laden */
+  if (LOADED) {
+    Object.keys(S.laurel).forEach(function (id) { var c = $("lc" + id); if (c) c.classList.add("done"); });
+    if (!S.names[2]) S.names[2] = "";
+  }
+  renderStart();
+  if (S.t0 && S.cur > 0) show(S.cur);
+})();
+
+// Vorlese-Knöpfe (falls vorhanden): ein Klick spielt, zweiter Klick stoppt; nur eine Stimme gleichzeitig
+(() => {
+  const player = new Audio(); let active = null;
+  const reset = () => { if (active) { active.classList.remove('playing'); active.textContent = '🔊'; } active = null; };
+  player.addEventListener('ended', reset);
+  document.querySelectorAll('.say').forEach(btn => btn.addEventListener('click', () => {
+    if (active === btn) { player.pause(); reset(); return; }
+    reset(); player.src = btn.dataset.audio; player.currentTime = 0;
+    player.play().then(() => { active = btn; btn.classList.add('playing'); btn.textContent = '⏸'; }).catch(reset);
+  }));
+})();
+</script>
+</body>
+</html>
