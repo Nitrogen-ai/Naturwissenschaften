@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 222" width="310" height="222">
+<path d="M10,20 L58,30 L58,62 A26,26 0 0,0 58,98 L58,130 L10,150 Z" fill="#f6eedc" stroke="#7a6448" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M58.5,64 A24,24 0 0,0 58.5,96" fill="none" stroke="#4f97c4" stroke-width="4.5"/>
+<path d="M80,80 L104,178" stroke="#7a6448" stroke-width="26" stroke-linecap="round"/><path d="M80,80 L104,178" stroke="#f6eedc" stroke-width="21" stroke-linecap="round"/>
+<circle cx="80" cy="80" r="24" fill="#f6eedc" stroke="#7a6448" stroke-width="2.4"/>
+<path d="M88,104 L101,170" stroke="#f6eedc" stroke-width="21" stroke-linecap="round"/>
+<path d="M170,10 L300,10 L300,120 L262,120 L262,104 A32,32 0 1,0 206,104 L206,120 L170,120 Z" fill="#f6eedc" stroke="#7a6448" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M209,100 A29,29 0 1,1 259,100" fill="none" stroke="#4f97c4" stroke-width="4.5"/>
+<path d="M234,84 L252,120 L236,190" fill="none" stroke="#7a6448" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M234,84 L252,120 L236,190" fill="none" stroke="#f6eedc" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="234" cy="84" r="25" fill="#f6eedc" stroke="#7a6448" stroke-width="2.4"/>
+<path d="M244,104 L252,120 L240,180" fill="none" stroke="#f6eedc" stroke-width="21" stroke-linecap="round"/>
+<path d="M206,104 L206,120 L262,120 L262,104" fill="none" stroke="#7a6448" stroke-width="0"/>
+<text x="64" y="214" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#f6eedc">Schultergelenk</text>
+<text x="236" y="214" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#f6eedc">Hüftgelenk</text>
+</svg>

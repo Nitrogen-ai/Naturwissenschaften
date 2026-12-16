@@ -9,7 +9,7 @@
   Extra-Lernpfad Gelenk-Sprechstunde (Naturwissenschaften 5/6, Körper und Bewegung), eine Sitzung (45 Minuten)
   Master: iCloud …/Naturwissenschaften/Extra/Gelenke-Sprechstunde/Digital/gelenk-sprechstunde.html (+ gelenke-img/, Grafiken aus grafiken.py)
   Kopie im Repo: lernpfade/Extra/gelenk-sprechstunde.html (+ gelenke-img/)
-  Vier Befunde: KNIE (Röntgenbild + Klassenskelett) · DREH (Gelenktypen) · BAND (Aufbau) · FIT (Sprechstunde) → Lösungswort BEWEGUNG,
+  Vier Befunde: KNIE (Röntgenbild + Bewegungs-Labor) · DREH (Gelenktypen) · BAND (Aufbau) · FIT (Sprechstunde) → Lösungswort BEWEGUNG,
   danach Gelenkquiz (10 Fragen, 6 Minuten) und Medizinzertifikat (Vektor-PDF per AirDrop).
   Spielleitung: ?spielleitung, PIN KNOCHEN · Klassenliste für das Quiz: #namen=Vorname1,Vorname2,… (QR in der QR-Link-Übersicht, nur iCloud)
 -->
@@ -330,6 +330,15 @@ body { background: #f2f6f4; background-image:
 .info h3 { color: var(--teal-edge); margin-bottom: 0.35rem; }
 .info .voicebox { display: flex; align-items: flex-start; gap: 0.8rem; }
 .info .voicebox > .vtext { flex: 1; }
+.labs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+@media (max-width: 680px) { .labs-grid { grid-template-columns: 1fr; } }
+.sim h4 { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; margin-bottom: 0.4rem; }
+.simpic svg { display: block; width: 100%; height: auto; }
+#elFore { transition: transform 0.15s ease; }
+.wiggle { animation: wig 0.5s; }
+@keyframes wig { 0%,100% { transform: translateX(0); } 25%,75% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+.rg { display: grid; gap: 0.2rem; font-weight: 700; font-size: 0.9rem; margin-top: 0.6rem; }
+.rg input { width: 100%; accent-color: var(--teal); min-height: 32px; }
 .skel { display: flex; gap: 0.6rem; align-items: flex-start; background: #fff1f1; border: 1.5px dashed #d77a7a; border-radius: 14px; padding: 0.7rem 0.9rem; margin-top: 0.8rem; font-size: 0.95rem; }
 .cert { border-color: var(--teal); background: radial-gradient(circle at 50% 0%, #fbfffe 0%, #ddf1ee 70%); }
 .cert h2 { color: var(--teal-edge); }
@@ -420,7 +429,7 @@ body { background: #f2f6f4; background-image:
       <li>Wenn ihr nicht weiterkommt: Öffnet die <b>Hilfen</b> 💡 von oben nach unten. Nehmt nur so viele, wie ihr braucht.</li>
       <li>Ihr seid schnell? Die grünen <b>Lorbeer-Aufgaben</b> 🌿 sind für echte Profis. Sie sind freiwillig.</li>
       <li>Euer <b>Medizinjournal</b> auf Papier füllt ihr nebenbei aus. Das blaue Zeichen 📝 sagt euch, wann.</li>
-      <li>Das rote Zeichen 🦴 heißt: Jetzt <b>geht ihr zum Klassenskelett</b>. Bewegt es nur <b>langsam und vorsichtig</b>, zieht nicht an den Knochen und nehmt nichts ab.</li>
+      <li>Im <b>Bewegungs-Labor</b> 🦾 bewegt ihr Gelenke mit Reglern. Macht die Bewegungen mit eurem eigenen Körper mit.</li>
       <li>Am Ende wartet das <b>Gelenkquiz</b>. Danach erscheint euer <b>Medizinzertifikat</b>.</li>
     </ul>
   </div>
@@ -462,9 +471,44 @@ body { background: #f2f6f4; background-image:
     </div>
   </div>
   <div class="card task">
-    <h3>🦴 Untersuchung am Klassenskelett</h3>
-    <div class="skel">🦴 <span>Geht zum <b>Klassenskelett</b>. Sucht dort die sieben Gelenke und bewegt sie <b>langsam</b>. Beantwortet dabei die vier Fragen. Jede Antwort hat einen <b>Buchstaben</b>, die vier Buchstaben ergeben der Reihe nach den Code.</span></div>
-    <div class="journal">📝 <span><b>Medizinjournal, Aufgabe 1:</b> Beschriftet die sieben Gelenke am Skelett.</span></div>
+    <h3>🦾 Das Bewegungs-Labor</h3>
+    <p>Hier bewegt ihr Gelenke selbst. Probiert alle Regler und Knöpfe aus und macht die Bewegung mit eurem eigenen Arm mit. Beantwortet dann die vier Fragen. Jede Antwort hat einen <b>Buchstaben</b>, die vier Buchstaben ergeben der Reihe nach den Code.</p>
+    <div class="journal">📝 <span><b>Medizinjournal, Aufgabe 1:</b> Beschriftet die sieben Gelenke am Skelett und notiert, wie sich Ellenbogen und Schulter bewegen.</span></div>
+  </div>
+  <div class="card">
+    <div class="labs-grid">
+      <div class="sim">
+        <h4>💪 Ellenbogengelenk <span class="small">(Arm von der Seite)</span></h4>
+        <div class="pic dark simpic"><svg viewBox="0 0 240 260" id="simEl" aria-label="Arm von der Seite mit beweglichem Unterarm">
+          <path d="M70,250 L70,40" stroke="#2c4a54" stroke-width="2" stroke-dasharray="5 5"/>
+          <g id="elFore"><path d="M70,140 L70,236" stroke="#7a6448" stroke-width="17" stroke-linecap="round"/><path d="M70,140 L70,236" stroke="#f6eedc" stroke-width="12.5" stroke-linecap="round"/>
+            <ellipse cx="70" cy="244" rx="13" ry="10" fill="#f6eedc" stroke="#7a6448" stroke-width="2.4"/></g>
+          <path d="M70,34 L70,140" stroke="#7a6448" stroke-width="20" stroke-linecap="round"/><path d="M70,34 L70,140" stroke="#f6eedc" stroke-width="15.5" stroke-linecap="round"/>
+          <circle cx="70" cy="140" r="11" fill="#f6eedc" stroke="#7a6448" stroke-width="2.4"/><circle cx="70" cy="140" r="3" fill="#7a6448"/>
+          <circle cx="70" cy="30" r="15" fill="#f6eedc" stroke="#7a6448" stroke-width="2.4"/>
+          <text x="232" y="22" text-anchor="end" fill="#9fd3f2" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" id="elDeg">0°</text>
+        </svg></div>
+        <label class="rg">Unterarm beugen und strecken<input type="range" id="elR" min="0" max="145" value="0"></label>
+        <div class="lock-row"><button class="btn ghost" id="elSide" type="button">↔ Unterarm zur Seite drücken</button></div>
+        <div class="check" id="elFb"></div>
+      </div>
+      <div class="sim">
+        <h4>🏋️ Schultergelenk <span class="small">(Oberkörper von vorn)</span></h4>
+        <div class="pic dark simpic"><svg viewBox="0 0 300 270" id="simSh" aria-label="Oberkörper von vorn mit beweglichem Arm"><path d="M230,122 L230,266" stroke="#2c4a54" stroke-width="10" stroke-linecap="round"/><path d="M230,138 L178,134" stroke="#7a6448" stroke-width="9" stroke-linecap="round"/><path d="M230,138 L178,134" stroke="#f6eedc" stroke-width="5.5" stroke-linecap="round"/><path d="M230,166 C192,166 186,214 230,214 M230,190 C196,190 192,240 230,242" fill="none" stroke="#3c5f6a" stroke-width="5"/><circle cx="230" cy="94" r="24" fill="#2c4a54"/><polyline id="shTrail" fill="none" stroke="#f5c542" stroke-width="2.5" stroke-dasharray="4 4" points=""/><path id="shArmR" d="M170,138 L170,256" stroke="#7a6448" stroke-width="20" stroke-linecap="round"/><path id="shArm" d="M170,138 L170,256" stroke="#f6eedc" stroke-width="15.5" stroke-linecap="round"/><circle id="shHand" cx="170" cy="256" r="12" fill="#f6eedc" stroke="#7a6448" stroke-width="2.4"/><circle cx="170" cy="138" r="12" fill="#f6eedc" stroke="#7a6448" stroke-width="2.4"/></svg></div>
+        <label class="rg">Arm zur Seite heben<input type="range" id="shA" min="0" max="170" value="0"></label>
+        <label class="rg">Arm nach vorn (rechts) oder hinten (links)<input type="range" id="shF" min="-50" max="170" value="0"></label>
+        <div class="lock-row"><button class="btn ghost" id="shCirc" type="button">⟳ Arm kreisen lassen</button></div>
+        <div class="check" id="shFb"></div>
+      </div>
+    </div>
+    <div class="labs-grid" style="margin-top:0.8rem">
+      <div class="sim"><h4>🔍 Lupe: Ellenbogengelenk von vorn</h4>
+        <div class="pic dark" style="max-width:220px;margin:0 auto"><img src="gelenke-img/lupe-ellenbogen.svg" alt="Vergrößertes Ellenbogengelenk: oben ein Knochen, unten zwei Knochen"></div>
+        <p class="small" style="margin-top:0.4rem">Zählt die Knochen, die hier zusammentreffen.</p></div>
+      <div class="sim"><h4>🔍 Lupe: Schulter und Hüfte im Vergleich</h4>
+        <div class="pic dark"><img src="gelenke-img/lupe-schulter-huefte.svg" alt="Schultergelenk mit flacher Pfanne und Hüftgelenk mit tiefer Pfanne"></div>
+        <p class="small" style="margin-top:0.4rem">Blau ist der Knorpel der Gelenkpfanne. Wie tief steckt die Kugel jeweils?</p></div>
+    </div>
   </div>
   <div class="card" id="quiz1"></div>
   <div class="lock hidden" id="lock1">
@@ -475,7 +519,7 @@ body { background: #f2f6f4; background-image:
   </div>
   <p class="hints-title">💡 Hilfen · Journal Aufgabe 1 <span class="small">(Impuls für Impuls öffnen, im Journal ankreuzen)</span></p>
   <details class="hint" data-h="c1a"><summary>Impuls 1 · Denkanstoß · Euer eigener Körper</summary><div class="hint-body">
-    <p>Bewegt euch selbst: Wo knickt euer Arm ein, wo euer Bein? Wo dreht sich euer Kopf? Genau an diesen Stellen sitzen auch am Skelett die Gelenke.</p>
+    <p>Bewegt euch selbst: Wo knickt euer Arm ein, wo euer Bein? Wo dreht sich euer Kopf? Genau an diesen Stellen sitzen auch im Röntgenbild die Gelenke. Im Bewegungs-Labor könnt ihr Ellenbogen und Schulter ausprobieren.</p>
     <details class="hint" data-h="c1b"><summary>Impuls 2 · Werkzeug · Von oben nach unten</summary><div class="hint-body">
       <p>Geht das Skelett von oben nach unten durch: Kopf und Hals, Schulter, Ellenbogen, Hand, Daumen, Hüfte, Knie. Das Ellenbogengelenk verbindet drei Knochen: den Oberarmknochen, die Elle und die Speiche.</p>
       <details class="hint" data-h="c1c"><summary>Impuls 3 · Lösungsweg</summary><div class="hint-body">
@@ -584,8 +628,11 @@ body { background: #f2f6f4; background-image:
     <div class="journal">📝 <span><b>Medizinjournal, Aufgabe 3:</b> Beschriftet den Schnitt und notiert die Aufgaben von Knorpel, Gelenkschmiere und Bändern.</span></div>
   </div>
   <div class="card task">
-    <h3>🦴 Modell und Wirklichkeit</h3>
-    <div class="skel">🦴 <span>Schaut euch am <b>Klassenskelett</b> das Knie oder den Ellenbogen ganz genau an. Was hält dort die Knochen zusammen? Was fehlt im Vergleich zu einem echten Gelenk? Dann beantwortet die vier Fragen.</span></div>
+    <h3>🔍 Modell und Wirklichkeit</h3>
+    <div class="two" style="align-items:center">
+      <div class="pic dark" style="max-width:200px;margin:0 auto"><img src="gelenke-img/modell-knie.svg" alt="Knie eines Kunststoff-Modellskeletts mit Metallschiene, zwei Schrauben, Draht und Feder"></div>
+      <p>So sieht das <b>Knie eines Modellskeletts aus Kunststoff</b> aus, wie es in vielen Schulsammlungen steht. Vergleicht es mit eurem Schnitt durch ein echtes Gelenk: Was hält hier die Knochen zusammen? Was fehlt im Vergleich zum echten Gelenk? Dann beantwortet die vier Fragen.</p>
+    </div>
   </div>
   <div class="card" id="quiz3"></div>
   <div class="lock hidden" id="lock3">
@@ -742,7 +789,7 @@ body { background: #f2f6f4; background-image:
   <p class="small">Nur für die Lehrperson. Geöffnet über <span class="mono">?spielleitung</span> und PIN.</p>
   <table>
     <tr><th>Befund</th><th>Inhalt</th><th>Code</th></tr>
-    <tr><td>1</td><td>7 Gelenke im Röntgenbild benennen, 4 Fragen am Klassenskelett</td><td class="mono">KNIE</td></tr>
+    <tr><td>1</td><td>7 Gelenke im Röntgenbild benennen, Bewegungs-Labor, 4 Fragen</td><td class="mono">KNIE</td></tr>
     <tr><td>2</td><td>Gelenktypen zuordnen, 4 Fragen</td><td class="mono">DREH</td></tr>
     <tr><td>3</td><td>Schnitt beschriften (6 Teile), 4 Fragen</td><td class="mono">BAND</td></tr>
     <tr><td>4</td><td>3 Patientenfälle</td><td class="mono">FIT</td></tr>
@@ -932,15 +979,15 @@ body { background: #f2f6f4; background-image:
   labeler({ key: "map1", pins: "pins1", labs: "labs1", check: "check1", fb: "fb1", lock: "lock1",
     items: SK.map(function (g) { return { nr: g.nr, x: g.x, y: g.y, ok: g.name, why: g.why }; }),
     opts: ["Daumensattelgelenk", "Ellenbogengelenk", "Handgelenk", "Hüftgelenk", "Kniegelenk", "Kopfgelenk (1. und 2. Halswirbel)", "Schultergelenk", "Sprunggelenk"],
-    okText: "Alle sieben Gelenke gefunden! Jetzt geht ihr zum Klassenskelett." });
+    okText: "Alle sieben Gelenke gefunden! Jetzt geht ihr ins Bewegungs-Labor." });
   quiz("quiz1", "q1_", [
-    { q: "Bewegt am Skelett vorsichtig den Unterarm im Ellenbogengelenk. Wie bewegt er sich?", o: [
+    { q: "Bewegt im Labor den Unterarm im Ellenbogengelenk und drückt ihn auch zur Seite. Wie bewegt er sich?", o: [
       { l: "L", t: "in alle Richtungen, wie ein Joystick" }, { l: "K", t: "nur beugen und strecken, wie eine Tür" }, { l: "T", t: "gar nicht, das Gelenk ist fest verwachsen" }] },
-    { q: "Bewegt den Oberarm im Schultergelenk. Wie bewegt er sich?", o: [
+    { q: "Bewegt den Arm im Schultergelenk mit beiden Reglern und lasst ihn kreisen. Wie bewegt er sich?", o: [
       { l: "N", t: "nach vorn, nach hinten, zur Seite und im Kreis" }, { l: "A", t: "nur nach vorn und nach hinten" }, { l: "U", t: "nur drehen, wie ein Schlüssel im Schloss" }] },
-    { q: "Wie viele Knochen treffen im Ellenbogengelenk zusammen? Schaut genau hin.", o: [
+    { q: "Schaut durch die Lupe: Wie viele Knochen treffen im Ellenbogengelenk zusammen?", o: [
       { l: "O", t: "zwei Knochen" }, { l: "R", t: "vier Knochen" }, { l: "I", t: "drei Knochen: Oberarmknochen, Elle und Speiche" }] },
-    { q: "Vergleicht Hüfte und Schulter. Wo steckt die Gelenkkugel tiefer in ihrer Pfanne?", o: [
+    { q: "Vergleicht die Lupenbilder von Schulter und Hüfte. Wo steckt die Gelenkkugel tiefer in ihrer Pfanne?", o: [
       { l: "S", t: "im Schultergelenk" }, { l: "E", t: "im Hüftgelenk" }, { l: "M", t: "in beiden gleich tief" }] }
   ]);
   laurelMC("1", [
@@ -948,6 +995,40 @@ body { background: #f2f6f4; background-image:
     { t: "Die Schulter ist beweglicher, kann aber leichter auskugeln. Die Hüfte ist stabiler.", ok: 1, fb: "Genau! Die flache Schulterpfanne erlaubt riesige Bewegungen, dafür springt die Kugel leichter heraus. Die tiefe Hüftpfanne trägt sicher das Körpergewicht." },
     { t: "Beide Gelenke können gleich leicht auskugeln.", fb: "Die Form der Pfanne macht einen großen Unterschied. Welche Kugel kann leichter herausrutschen?" }
   ]);
+
+
+  /* ---- Bewegungs-Labor (ersetzt das Klassenskelett) */
+  (function () {
+    var elR = $("elR"), fore = $("elFore");
+    function el() { var a = Number(elR.value); fore.setAttribute("transform", "rotate(" + (-a) + " 70 140)"); $("elDeg").textContent = a + "°"; }
+    elR.addEventListener("input", el); el();
+    $("elSide").addEventListener("click", function () {
+      var svg = $("simEl"); svg.classList.remove("wiggle"); void svg.offsetWidth; svg.classList.add("wiggle");
+      chk("elFb", "warn", "Das Ellenbogengelenk sperrt: Zur Seite lässt sich der Unterarm nicht bewegen. Es geht nur beugen und strecken, wie bei einer Tür.");
+    });
+    var S0 = [170, 138], L = 112, trail = [], timer = null;
+    function arm(a, f, spur) {
+      var ar = a * Math.PI / 180, fr = f * Math.PI / 180;
+      var x = -Math.sin(ar) * Math.cos(fr), y = Math.cos(ar) * Math.cos(fr), z = Math.sin(fr);
+      var ex = S0[0] + L * x, ey = S0[1] + L * y, d = "M" + S0[0] + "," + S0[1] + " L" + ex.toFixed(1) + "," + ey.toFixed(1);
+      $("shArm").setAttribute("d", d); $("shArmR").setAttribute("d", d);
+      $("shArm").setAttribute("stroke-width", (15.5 + 4 * z).toFixed(1)); $("shArmR").setAttribute("stroke-width", (20 + 4 * z).toFixed(1));
+      $("shHand").setAttribute("cx", ex.toFixed(1)); $("shHand").setAttribute("cy", ey.toFixed(1)); $("shHand").setAttribute("r", (12 + 4 * z).toFixed(1));
+      if (spur) { trail.push(ex.toFixed(1) + "," + ey.toFixed(1)); if (trail.length > 140) trail.shift(); $("shTrail").setAttribute("points", trail.join(" ")); }
+    }
+    function sh() { if (timer) { clearInterval(timer); timer = null; } trail = []; $("shTrail").setAttribute("points", ""); arm(Number($("shA").value), Number($("shF").value)); }
+    $("shA").addEventListener("input", sh); $("shF").addEventListener("input", sh); sh();
+    $("shCirc").addEventListener("click", function () {
+      if (timer) clearInterval(timer);
+      trail = []; var t = 0;
+      timer = setInterval(function () {
+        t += 0.08; var a = 70 + 45 * Math.cos(t), f = 55 * Math.sin(t);
+        $("shA").value = Math.round(a); $("shF").value = Math.round(f); arm(a, f, true);
+        if (t > 4 * Math.PI) { clearInterval(timer); timer = null; }
+      }, 40);
+      chk("shFb", "ok", "Der Arm kann kreisen: nach vorn, nach hinten, zur Seite und im Kreis. Die gelbe Spur zeigt den Weg der Hand.");
+    });
+  })();
 
   /* ==================================================== 2 Gelenktypen */
   labeler({ key: "typ2", pins: "pins2", labs: "labs2", check: "check2", fb: "fb2", lock: "lock2",
@@ -981,7 +1062,7 @@ body { background: #f2f6f4; background-image:
       { nr: 6, x: 11.82, y: 46.88, ok: "Band", why: "verbindet Knochen mit Knochen" }
     ],
     opts: ["Band", "Gelenkkapsel", "Gelenkknorpel", "Gelenkkopf", "Gelenkpfanne", "Gelenkspalt mit Gelenkschmiere", "Knochenmark", "Sehne"],
-    okText: "Alles richtig beschriftet! Jetzt vergleicht ihr mit dem Klassenskelett." });
+    okText: "Alles richtig beschriftet! Jetzt vergleicht ihr mit dem Modellskelett." });
   quiz("quiz3", "q3_", [
     { q: "Welche Aufgabe hat der Gelenkknorpel?", o: [
       { l: "B", t: "Er ist glatt und elastisch und dämpft Stöße." }, { l: "K", t: "Er bildet das Blut." }, { l: "W", t: "Er verbindet Muskeln mit Knochen." }] },
@@ -989,7 +1070,7 @@ body { background: #f2f6f4; background-image:
       { l: "F", t: "Sie lässt die Knochen wachsen." }, { l: "O", t: "Sie macht die Knochen hart." }, { l: "A", t: "Sie verringert die Reibung und ernährt den Knorpel." }] },
     { q: "Was verbinden die Bänder?", o: [
       { l: "N", t: "Knochen mit Knochen, damit das Gelenk stabil bleibt" }, { l: "T", t: "Muskel mit Muskel" }, { l: "S", t: "Haut mit Knochen" }] },
-    { q: "Am Klassenskelett halten Draht, Schrauben oder Federn die Knochen zusammen. Welche Teile eines echten Gelenks ersetzen sie?", o: [
+    { q: "Beim Modellskelett halten Metallschiene, Schrauben, Draht und Feder die Knochen zusammen. Welche Teile eines echten Gelenks ersetzen sie?", o: [
       { l: "L", t: "Knorpel und Gelenkschmiere" }, { l: "D", t: "Bänder und Gelenkkapsel" }, { l: "M", t: "Gelenkkopf und Gelenkpfanne" }] }
   ]);
   laurelMC("3", [
