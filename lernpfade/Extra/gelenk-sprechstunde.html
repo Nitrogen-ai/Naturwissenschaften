@@ -282,7 +282,7 @@ details.hint[open] > summary::before { transform: rotate(90deg); }
 /* ---------- Abschluss-Duftquiz ---------- */
 .dq { border: 2px solid var(--clove); }
 .dq h3 { color: var(--clove-edge); }
-.dq-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 0.6rem 0 0.9rem; }
+.dq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0.6rem 0 0.9rem; }
 @media (max-width: 640px) { .dq-grid { grid-template-columns: 1fr; } }
 .dq-grid label { display: grid; gap: 0.25rem; font-size: 0.88rem; font-weight: 700; color: var(--ink-soft); }
 .dq-grid select, .dq-grid input { width: 100%; padding: 0.6rem 0.7rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; min-height: 48px; font-weight: 700; color: var(--ink); }
@@ -424,7 +424,7 @@ body { background: #f2f6f4; background-image:
   <div class="card">
     <h3 class="fred" style="margin-bottom:0.3rem">So arbeitet ihr</h3>
     <ul class="l">
-      <li>Ihr arbeitet zu zweit oder zu dritt an <b>einem iPad</b>. Ihr habt etwa <b>45 Minuten</b>.</li>
+      <li>Ihr arbeitet zu zweit, zu dritt oder zu viert an <b>einem iPad</b>. Ihr habt etwa <b>45 Minuten</b>.</li>
       <li>Es gibt <b>vier Befunde</b>. Jeden Befund schließt ihr mit dem richtigen Code ab.</li>
       <li>Wenn ihr nicht weiterkommt: Öffnet die <b>Hilfen</b> 💡 von oben nach unten. Nehmt nur so viele, wie ihr braucht.</li>
       <li>Ihr seid schnell? Die grünen <b>Lorbeer-Aufgaben</b> 🌿 sind für echte Profis. Sie sind freiwillig.</li>
@@ -436,10 +436,11 @@ body { background: #f2f6f4; background-image:
 
   <div class="card">
     <h3 class="fred">Wer arbeitet heute in der Sprechstunde?</h3>
-    <div class="team" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div class="team" style="grid-template-columns:repeat(2,minmax(0,1fr))">
       <input id="name1" placeholder="Vorname 1" autocomplete="off" maxlength="24">
       <input id="name2" placeholder="Vorname 2" autocomplete="off" maxlength="24">
       <input id="name3" placeholder="Vorname 3 (optional)" autocomplete="off" maxlength="24">
+      <input id="name4" placeholder="Vorname 4 (optional)" autocomplete="off" maxlength="24">
     </div>
     <p class="state small" id="s0state" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--teal-edge)"></p>
     <div class="lock-row"><button class="btn acc" id="start0">🩺 Sprechstunde starten</button></div>
@@ -731,7 +732,8 @@ body { background: #f2f6f4; background-image:
       <div class="dq-grid">
         <label>Teammitglied 1<select id="lqN0"></select></label>
         <label>Teammitglied 2<select id="lqN1"></select></label>
-        <label>Teammitglied 3 (nur bei Dreierteams)<select id="lqN2"></select></label>
+        <label>Teammitglied 3 (optional)<select id="lqN2"></select></label>
+        <label>Teammitglied 4 (optional)<select id="lqN3"></select></label>
       </div>
       <div class="lock-row"><button class="btn acc" id="lqStart">⏱ Quiz starten (6 Minuten)</button></div>
       <div class="check" id="lqSetupFb"></div>
@@ -808,7 +810,7 @@ body { background: #f2f6f4; background-image:
 (function () {
   "use strict";
   var KEY = "nawi-extra-gelenke-v1";
-  function fresh() { return { names: ["", "", ""], cur: 0, open: 0, end: false, t0: 0, t1: 0, hints: {}, laurel: {}, vals: {} }; }
+  function fresh() { return { names: ["", "", "", ""], cur: 0, open: 0, end: false, t0: 0, t1: 0, hints: {}, laurel: {}, vals: {} }; }
   var S = fresh();
   function load() { try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.vals) { S = o; return true; } } } catch (e) {} return false; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -1151,7 +1153,7 @@ body { background: #f2f6f4; background-image:
     $("lqRun").classList.toggle("hidden", !d.t0);
     $("lqDone").classList.toggle("hidden", !d.done);
     if (!d.t0) {
-      [0, 1, 2].forEach(function (i) {
+      [0, 1, 2, 3].forEach(function (i) {
         var sel = $("lqN" + i);
         if (!NAMEN.length) {
           if (sel.tagName === "SELECT") {
@@ -1232,7 +1234,7 @@ body { background: #f2f6f4; background-image:
   $("lqSubmit").addEventListener("click", function () { lqSubmit(false); });
   $("lqStart").addEventListener("click", function () {
     var d = LQS();
-    var team = [0, 1, 2].map(function (i) { return $("lqN" + i).value.trim(); }).filter(function (x) { return x; });
+    var team = [0, 1, 2, 3].map(function (i) { return $("lqN" + i).value.trim(); }).filter(function (x) { return x; });
     if (!$("lqN0").value.trim()) { chk("lqSetupFb", "bad", "Wählt mindestens ein Teammitglied aus."); return; }
     if (team.length !== new Set(team.map(function (x) { return x.toLowerCase(); })).size) { chk("lqSetupFb", "bad", "Jeder Name darf nur einmal vorkommen."); return; }
     d.team = team;
@@ -1543,12 +1545,12 @@ body { background: #f2f6f4; background-image:
 
   /* ---- Start */
   function renderStart() {
-    $("name1").value = S.names[0] || ""; $("name2").value = S.names[1] || ""; $("name3").value = S.names[2] || "";
+    $("name1").value = S.names[0] || ""; $("name2").value = S.names[1] || ""; $("name3").value = S.names[2] || ""; $("name4").value = S.names[3] || "";
     $("s0state").textContent = S.end ? "✓ alle Befunde · Lösungswort BEWEGUNG" : (S.open ? "Befund " + S.open + " von 4 geschafft" : "");
     $("start0").textContent = S.t0 ? (S.end ? "🩺 Zum Zertifikat" : "🩺 Weiterarbeiten") : "🩺 Sprechstunde starten";
   }
   $("start0").addEventListener("click", function () {
-    S.names = [$("name1").value.trim(), $("name2").value.trim(), $("name3").value.trim()];
+    S.names = [$("name1").value.trim(), $("name2").value.trim(), $("name3").value.trim(), $("name4").value.trim()];
     if (!S.t0) S.t0 = Date.now();
     save();
     show(S.end ? CH + 1 : Math.max(1, Math.min(CH, S.open + 1)));
@@ -1578,7 +1580,7 @@ body { background: #f2f6f4; background-image:
   /* ---- Laden */
   if (LOADED) {
     Object.keys(S.laurel).forEach(function (id) { var c = $("lc" + id); if (c) c.classList.add("done"); });
-    if (!S.names[2]) S.names[2] = "";
+    while (S.names.length < 4) S.names.push("");
   }
   renderStart();
   if (S.t0 && S.cur > 0) show(S.cur);
